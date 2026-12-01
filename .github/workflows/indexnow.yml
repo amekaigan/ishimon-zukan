@@ -1,0 +1,28 @@
+# 本番に保存されたら、変わったページを IndexNow（Bing など）に知らせる（2026年12月2日追加）
+# サイト生成の自動保存と GitHub Pages の公開を待ってから送るため、少し待ってから動く
+name: 更新したページを検索エンジンに知らせる
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: 公開を待つ
+        run: sleep 150
+      - name: 本番の最新を取り込む
+        run: git fetch --depth=50 origin main
+      - name: IndexNow に知らせる
+        run: python3 .github/scripts/indexnow.py "${{ github.event.before }}" "$(git rev-parse origin/main)"

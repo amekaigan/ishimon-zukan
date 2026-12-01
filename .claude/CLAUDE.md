@@ -61,3 +61,8 @@ Claude Codeが起動時に自動で読むファイル。`.claude/` に置くの�
 - `game/index.html` を本番に保存すると、GitHub Actions（`.github/workflows/tailwind.yml`）が `game/tw.css` を自動で作り直す。新しいクラス名を足したときも手作業は不要。自分で保存するときは同じコマンドで作り直して一緒に保存すると、反映待ちの間も崩れない。
 - アイコンは絵文字ではなく `ISHI_ICONS`＋`<Emo e="…" />`（オリジナルSVG）を使う。レア度の星は `<Stars n={…} />`、文字列の先頭の絵文字は `<EmoText text={…} />`。
 - 重さを常に気にする：背景ぼかし（backdrop-filter）は使わない（半透明の単色で代用）。常に動き続ける演出はむやみに増やさない。
+
+### 検索エンジンへの更新の知らせ（IndexNow、2026年12月2日〜）
+
+- 本番に保存すると `.github/workflows/indexnow.yml` が約2分半待ってから、変わったページ（`sitemap.xml` に載っているものだけ）を IndexNow（Bing など）に知らせる。仕組みは `.github/scripts/indexnow.py`
+- 直下の `bac40fddd48acb1bebaf2cb75179a0f4.txt` は IndexNow の鍵。公開が必要なファイルなので**消さない・名前を変えない**
