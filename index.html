@@ -3,27 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="石の写真を撮ると、AIが世界に1体だけのモンスターを生み出す。旅先・公園・日常のどこでも、石ころが一生の思い出になる図鑑ゲーム。">
-<meta property="og:title" content="石モン図鑑 — この石ころが、一生の宝物になる">
+<meta name="description" content="拾った石をスマホで撮るだけで、AIが世界に1体だけのモンスター「石モン」を生み出す無料の図鑑ゲーム。アプリ・登録不要。公園や旅先の石ころ集めが、家族の冒険と思い出になります。">
+<meta property="og:title" content="石モン図鑑｜石を撮るとAIがモンスターに変える無料図鑑ゲーム">
 <meta property="og:description" content="石の写真を撮ると、AIが世界に1体だけのモンスターを生み出す。旅先・公園・日常のどこでも冒険になる図鑑ゲーム。完全無料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ishimonzukan.com/">
 <meta property="og:image" content="https://ishimonzukan.com/ogp_ishimon.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="石の写真からAIが生み出した石モンたち">
 <meta property="og:site_name" content="石モン図鑑">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="石モン図鑑 — この石ころが、一生の宝物になる">
+<meta name="twitter:title" content="石モン図鑑｜石を撮るとAIがモンスターに変える無料図鑑ゲーム">
 <meta name="twitter:description" content="石の写真を撮ると、AIが世界に1体だけのモンスターを生み出す図鑑ゲーム。完全無料。">
 <meta name="twitter:image" content="https://ishimonzukan.com/ogp_ishimon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>石モン図鑑 — この石ころが、一生の宝物になる</title>
+<title>石モン図鑑｜石を撮るとAIがモンスターに変える無料図鑑ゲーム</title>
 <link rel="canonical" href="https://ishimonzukan.com/">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"石モン図鑑","alternateName":"Ishimon Zukan","url":"https://ishimonzukan.com/game/","description":"石の写真を撮ると、AIが世界に1体だけのモンスターを生み出す図鑑ゲーム。","applicationCategory":"GameApplication","operatingSystem":"iOS, Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"石モン図鑑","url":"https://ishimonzukan.com/","email":"ishimonzukan@gmail.com"},"inLanguage":"ja"}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://ishimonzukan.com/#website","name":"石モン図鑑","alternateName":["いしもんずかん","Ishimon Zukan"],"url":"https://ishimonzukan.com/","inLanguage":"ja"},
+{"@type":"Organization","@id":"https://ishimonzukan.com/#org","name":"石モン図鑑","url":"https://ishimonzukan.com/","logo":"https://ishimonzukan.com/icon-512.png","email":"ishimonzukan@gmail.com","sameAs":["https://x.com/ishimonzukan","https://www.instagram.com/ishimonzukan/"]},
+{"@type":["VideoGame","WebApplication"],"name":"石モン図鑑","alternateName":"Ishimon Zukan","url":"https://ishimonzukan.com/game/","description":"拾った石をスマホで撮るだけで、AIが世界に1体だけのモンスター「石モン」を生み出す無料の図鑑ゲーム。","image":"https://ishimonzukan.com/ogp_ishimon.png","screenshot":"https://ishimonzukan.com/ogp_ishimon.png","genre":["コレクション","図鑑"],"gamePlatform":["iPhone","Android","Web ブラウザ"],"applicationCategory":"GameApplication","operatingSystem":"iOS, Android, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@id":"https://ishimonzukan.com/#org"},"inLanguage":"ja"}
+]}
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "640fc9295b3c49b3ae427b4069a2201e"}'></script><!-- End Cloudflare Web Analytics -->
@@ -53,7 +58,7 @@ body{padding:0!important;}
 .footer-nav .sep{color:rgba(255,255,255,0.25);user-select:none;}
 
 /* ===== NAV ===== */
-nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:rgba(26,10,46,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(199,125,255,0.2);}
+nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:rgba(26,10,46,0.96);border-bottom:1px solid rgba(199,125,255,0.2);}
 .nav-logo img{height:36px;width:auto;display:block;}
 .nav-cta{background:linear-gradient(135deg,var(--gold),var(--ember));color:white;font-weight:700;font-size:13px;padding:10px 20px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(255,107,53,0.4);transition:transform 0.2s,box-shadow 0.2s;white-space:nowrap;}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,53,0.5);}
@@ -70,6 +75,46 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 .hero-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--ember));color:white;font-weight:700;font-size:16px;padding:16px 40px;border-radius:999px;text-decoration:none;border:3px solid rgba(255,255,255,0.5);box-shadow:0 8px 32px rgba(255,107,53,0.5);transition:transform 0.2s,box-shadow 0.2s;animation:fadeUp 0.8s 0.3s ease both;}
 .hero-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 40px rgba(255,107,53,0.6);}
 .hero-note{font-size:11px;color:rgba(255,255,255,0.4);margin-top:12px;animation:fadeUp 0.8s 0.4s ease both;}
+
+
+/* ===== HERO STAGE（石 → 石モン の変身） ===== */
+#hero{justify-content:flex-start;padding-top:76px;}
+@media(max-width:600px){#hero .hero-eyebrow{display:none;}.hero-cta{padding:14px 34px;}}
+.hero-title{font-size:clamp(30px,8.4vw,64px);margin-bottom:4px;}
+.hero-lead{font-size:clamp(14px,3.6vw,18px);font-weight:700;color:rgba(255,255,255,0.78);line-height:1.6;margin:6px auto 0;animation:fadeUp 0.8s 0.15s ease both;}
+.hero-lead b{color:var(--gold);}
+.stage{position:relative;width:min(92vw,440px);height:min(74vw,380px);margin:6px auto 0;animation:fadeUp 0.8s 0.2s ease both;}
+.stage-halo{position:absolute;left:50%;top:48%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.38) 0%,rgba(199,125,255,0.30) 38%,rgba(199,125,255,0) 70%);}
+.stage-rays{position:absolute;left:50%;top:48%;width:96%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,0.10) 0 6deg,rgba(255,255,255,0) 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.stage-mon{position:absolute;left:50%;top:48%;width:min(62%,82vw - 40px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,0.85);box-shadow:0 0 0 6px rgba(199,125,255,0.35),0 16px 50px rgba(0,0,0,0.45),0 0 60px rgba(255,215,0,0.35);background:#2d0f4e;}
+.stage-mon img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
+.stage-rock{position:absolute;left:2%;bottom:2%;width:32%;background:#fff;padding:5px 5px 6px;border-radius:10px;transform:rotate(-8deg);box-shadow:0 10px 24px rgba(0,0,0,0.45);text-decoration:none;}
+.stage-rock img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;}
+.stage-rock span{display:block;font-size:11px;font-weight:700;color:var(--ink);margin-top:4px;}
+.stage-arrow{position:absolute;left:28%;bottom:14%;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--ember));color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 18px rgba(255,107,53,0.6);z-index:2;}
+.stage-tag{position:absolute;right:0;top:6%;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,0.4);transform:rotate(5deg);min-width:118px;}
+.stage-tag .nm{display:block;font-size:15px;font-weight:900;}
+.stage-tag .mt{display:flex;gap:6px;align-items:center;margin-top:3px;}
+.stage-tag .el{font-size:10px;font-weight:700;color:#fff;background:#7b3fb8;border-radius:99px;padding:2px 8px;}
+.stage-tag .rr{font-size:12px;color:#f2a900;letter-spacing:1px;}
+.stage-new{position:absolute;right:6%;bottom:12%;background:var(--ember);color:#fff;font-size:12px;font-weight:900;letter-spacing:0.1em;padding:5px 12px;border-radius:99px;border:2px solid #fff;transform:rotate(-6deg);}
+.stage-sp{position:absolute;color:var(--gold);font-size:22px;pointer-events:none;}
+.stage-sp.a{left:22%;top:6%;}.stage-sp.b{right:14%;top:44%;font-size:16px;color:#fff;}.stage-sp.c{left:10%;top:40%;font-size:14px;}
+.stage-note{position:absolute;right:2%;bottom:0;font-size:10px;color:rgba(255,255,255,0.45);}
+/* 切り替え演出：石が光って、石モンが飛び出す */
+.stage.swap .stage-mon{animation:pop 0.7s cubic-bezier(.2,1.6,.4,1) both;}
+.stage.swap .stage-tag{animation:tagin 0.6s 0.25s ease both;}
+.stage.swap .stage-rock{animation:flash 0.6s ease both;}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0.4);filter:brightness(3);}60%{filter:brightness(1.4);}100%{transform:translate(-50%,-50%) scale(1);filter:none;}}
+@keyframes tagin{from{opacity:0;transform:rotate(5deg) translateY(10px);}to{opacity:1;transform:rotate(5deg);}}
+@keyframes flash{0%{filter:brightness(1);}40%{filter:brightness(2.2);}100%{filter:brightness(1);}}
+.hero-steps{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px auto 14px;flex-wrap:wrap;animation:fadeUp 0.8s 0.25s ease both;}
+.hero-steps li{list-style:none;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18);border-radius:99px;padding:6px 10px;}
+.hero-steps .ar{background:none;border:none;padding:0;color:rgba(255,255,255,0.5);}
+.hero-steps i{font-style:normal;font-size:15px;}
+@media(min-width:900px){.stage{width:520px;height:440px;}.stage-tag .nm{font-size:18px;}}
+@media(prefers-reduced-motion:reduce){.stage-rays{animation:none;}.stage.swap *{animation:none!important;}}
 
 /* ===== TICKER ===== */
 .hero-ticker-wrap{width:100%;overflow:hidden;position:relative;margin-top:48px;padding:16px 0 32px;animation:fadeUp 0.8s 0.5s ease both;}
@@ -197,22 +242,35 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
 <section id="hero">
   <div class="stars" id="stars"></div>
   <p class="hero-eyebrow">Stone Monster Collection</p>
-  <h1 class="hero-title">
-    この石ころが、<br><span>一生の宝物になる</span>
-  </h1>
-  <p class="hero-sub">
-    石の写真を撮るだけで、<br>
-    AIが世界に1体だけの石モンを生み出す。<br><br>
-    旅先でも、公園でも、<br>
-    日常がぜんぶ冒険になる。
-  </p>
+  <h1 class="hero-title">拾った石が、<br><span>モンスターになる。</span></h1>
+  <p class="hero-lead">撮るだけで、AIが<b>世界に1体だけ</b>の<br>「石モン」に変身させる図鑑ゲーム</p>
+
+  <!-- 石 → 石モン の変身ステージ（数秒ごとに入れ替わる） -->
+  <div class="stage" id="stage" aria-live="polite">
+    <div class="stage-halo"></div>
+    <div class="stage-rays"></div>
+    <span class="stage-sp a">✦</span><span class="stage-sp b">✦</span><span class="stage-sp c">✦</span>
+    <div class="stage-mon"><img id="stageMon" src="/images/mon2.webp" alt="ざくろ石から生まれた石モン「エンバーラ」" width="300" height="300" fetchpriority="high"></div>
+    <a class="stage-rock" id="stageRockLink" href="/stones/garnet.html"><img id="stageRock" src="/images/stones/thumb/garnet.webp" alt="ざくろ石の写真" width="320" height="240"><span id="stageRockName">📷 ざくろ石</span></a>
+    <div class="stage-arrow" aria-hidden="true">➜</div>
+    <div class="stage-tag"><span class="nm" id="stageName">エンバーラ</span><span class="mt"><span class="el" id="stageEl">炎</span><span class="rr" id="stageRr">★★★★</span></span></div>
+    <span class="stage-new">NEW!</span>
+    <span class="stage-note">※イメージ</span>
+  </div>
+
+  <ol class="hero-steps" aria-label="あそびかた">
+    <li><i>📷</i>石を撮る</li><li class="ar" aria-hidden="true">›</li>
+    <li><i>✨</i>AIが変身</li><li class="ar" aria-hidden="true">›</li>
+    <li><i>📖</i>図鑑に登録</li>
+  </ol>
+
   <a href="/game/" class="hero-cta">🪨 今すぐ石モンをつくる</a>
-  <p class="hero-note">完全無料・アカウント不要で始められます</p>
+  <p class="hero-note">完全無料・アプリも登録も不要</p>
 
   <!-- 無限オートスクロール ticker -->
   <div class="hero-ticker-wrap">
     <div class="hero-ticker">
-<img class="ticker-mon" src="/images/mon1.webp" alt="石モン1" loading="eager">
+<img class="ticker-mon" src="/images/mon1.webp" alt="石モン1" loading="lazy">
 <img class="ticker-mon" src="/images/mon2.webp" alt="石モン2" loading="lazy">
 <img class="ticker-mon" src="/images/mon3.webp" alt="石モン3" loading="lazy">
 <img class="ticker-mon" src="/images/mon4.webp" alt="石モン4" loading="lazy">
@@ -220,7 +278,7 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
 <img class="ticker-mon" src="/images/mon6.webp" alt="石モン6" loading="lazy">
 <img class="ticker-mon" src="/images/mon7.webp" alt="石モン7" loading="lazy">
 <img class="ticker-mon" src="/images/mon8.webp" alt="石モン8" loading="lazy">
-<img class="ticker-mon" src="/images/mon1.webp" alt="石モン1" loading="eager">
+<img class="ticker-mon" src="/images/mon1.webp" alt="石モン1" loading="lazy">
 <img class="ticker-mon" src="/images/mon2.webp" alt="石モン2" loading="lazy">
 <img class="ticker-mon" src="/images/mon3.webp" alt="石モン3" loading="lazy">
 <img class="ticker-mon" src="/images/mon4.webp" alt="石モン4" loading="lazy">
@@ -459,8 +517,34 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
 </footer>
 
 <script>
+// 変身ステージ：石と石モンの組み合わせを順番に見せる
+(function(){
+  const P=[
+    ['garnet','ざくろ石','mon2','エンバーラ','炎',4],
+    ['quartz','水晶','mon8','サンダーボルト','雷',5],
+    ['basalt','玄武岩','mon4','ロッカー','岩',2],
+    ['agate','めのう','mon5','ドラゴラ','竜',4],
+    ['calcite','方解石','mon3','クラウディア','雲',5],
+    ['sandstone','砂岩','mon7','サンドスパイク','砂',3],
+    ['granite','花こう岩','mon1','クリスタルン','石',3]
+  ];
+  P.forEach(p=>{new Image().src='/images/'+p[2]+'.webp';});
+  const st=document.getElementById('stage'),$=id=>document.getElementById(id);
+  if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0;
+  setInterval(()=>{
+    if(document.hidden)return;
+    i=(i+1)%P.length;const p=P[i];
+    $('stageRock').src='/images/stones/thumb/'+p[0]+'.webp';$('stageRock').alt=p[1]+'の写真';
+    $('stageRockLink').href='/stones/'+p[0]+'.html';$('stageRockName').textContent='📷 '+p[1];
+    $('stageMon').src='/images/'+p[2]+'.webp';$('stageMon').alt=p[1]+'から生まれた石モン「'+p[3]+'」';
+    $('stageName').textContent=p[3];$('stageEl').textContent=p[4];$('stageRr').textContent='★'.repeat(p[5]);
+    st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
+  },3200);
+})();
+
 const starsEl = document.getElementById('stars');
-for(let i=0;i<60;i++){
+for(let i=0;i<36;i++){
   const s=document.createElement('div');
   s.className='star';
   const size=Math.random()*3+1;
