@@ -1,0 +1,215 @@
+/* =============================================
+   石モン図鑑 - 記事ページの明るいデザイン（2026-12〜）
+   トップページと同じ「青空と日差し」の配色・大きめの文字。
+   common.css（と stones.css）の後に読み込む。トップページ（index.html）では読み込まない。
+   ※ 片側だけ色の付いた線（左だけ・上だけのアクセント線）は使わない
+   ============================================= */
+
+:root {
+  --ink: #1a1028;
+  --text: #33304a;
+  --muted: #6a7080;
+  --sky: #2b7fd6;
+  --sky-line: rgba(43,127,214,0.2);
+  --pink: #e6309f;
+  --pop: linear-gradient(90deg, #ff7a1a, #e6309f);
+  --sun: linear-gradient(135deg, #FFD84D 0%, #FF9A3C 55%, #FF6B35 100%);
+  --shadow: 0 10px 30px rgba(40,90,160,0.16);
+}
+
+body {
+  background: linear-gradient(180deg, #7fd0ff 0%, #b8e8ff 30%, #e9f7ff 60%, #fff3c4 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  padding: 0 12px 64px;
+  line-height: 1.9;
+}
+
+/* ---------- 上部バー（トップページと同じ白いメニュー） ---------- */
+.site-bar {
+  margin: 0 -12px 18px;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid rgba(26,16,40,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-bar-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-bar-logo img { display: block; height: 34px; width: auto; }
+.site-bar-play {
+  display: inline-block;
+  background: var(--sun);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(255,107,53,0.35);
+  white-space: nowrap;
+}
+
+/* ---------- 白いカード ---------- */
+.container {
+  border-radius: 24px;
+  padding: 30px 22px 36px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- パンくず・ラベル・日付 ---------- */
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.breadcrumb a { color: var(--sky); }
+.section-label-tag {
+  background: #e8f5ff;
+  color: var(--sky);
+  border: 1.5px solid var(--sky-line);
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 6px 16px;
+}
+.article-meta { font-size: 13px; color: var(--muted); }
+.article-header { border-bottom: 2px dashed rgba(43,127,214,0.18); }
+
+/* ---------- 見出し ---------- */
+h1.article-title,
+.article-title { font-size: 30px; color: var(--ink); line-height: 1.4; }
+h2 {
+  font-size: 24px;
+  color: var(--ink);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 18px;
+}
+.zukan-section h3 { font-size: 19px; color: var(--ink); }
+@media (max-width: 480px) {
+  h1.article-title,
+  .article-title { font-size: 26px; }
+  h2 { font-size: 22px; }
+}
+
+/* ---------- 本文 ---------- */
+.prose p { font-size: 17px; color: var(--text); line-height: 2; margin-bottom: 20px; }
+.prose strong { color: var(--pink); }
+.prose a { color: var(--pink); border-bottom-color: rgba(230,48,159,0.3); }
+.prose .quote { font-size: 21px; color: var(--ink); }
+.highlight-box {
+  background: #fff8db;
+  border: 1.5px solid #ffe08a;
+}
+.highlight-box p { font-size: 17px; color: #4a3200; }
+.divider { background: linear-gradient(90deg, transparent, rgba(43,127,214,0.3), transparent); }
+.sign { font-size: 14px; color: var(--muted); }
+
+/* ---------- 石の図鑑：冒頭・データ表・チェック ---------- */
+.stone-hero img { background: #eef7ff; }
+.stone-hero figcaption { font-size: 12px; color: var(--muted); }
+.stone-lead {
+  font-size: 18px;
+  color: var(--ink);
+  background: #fff8db;
+  border: 1.5px solid #ffe08a;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.stone-data { font-size: 16px; }
+.stone-data th { color: var(--sky); }
+.stone-data td { color: var(--text); }
+.check-list li { font-size: 16px; color: var(--text); }
+.check-list li b { color: var(--ink); }
+.compare-table { font-size: 15px; }
+.compare-table thead th { background: #e8f5ff; color: var(--sky); }
+.compare-table tbody th { color: var(--ink); }
+.caution-box .caution-title { font-size: 16px; }
+.caution-box ul { font-size: 16px; color: var(--text); }
+
+/* ---------- 「石モンにしてみよう」のカード（トップの最後の呼びかけと同じ青） ---------- */
+.ishimon-card {
+  background: linear-gradient(135deg, #3da5f5, #5b8cff 55%, #9b6cff);
+  box-shadow: 0 10px 28px rgba(91,140,255,0.35);
+}
+.ishimon-card .ic-label { color: #fff36b; font-size: 12px; }
+.ishimon-card .ic-title { font-size: 22px; }
+.ishimon-card p { font-size: 16px; color: rgba(255,255,255,0.95); }
+.ishimon-card .ic-pair figcaption { font-size: 13px; color: rgba(255,255,255,0.9); }
+.ishimon-card .ic-arrow { color: #fff36b; }
+.ishimon-card .cta-sub { color: rgba(255,255,255,0.85); }
+
+/* ---------- ボタン（トップの「今すぐ遊ぶ」と同じオレンジ） ---------- */
+.cta-btn {
+  background: var(--sun);
+  font-size: 18px;
+  padding: 16px 40px;
+  box-shadow: 0 6px 0 rgba(200,80,20,0.35), 0 10px 24px rgba(255,107,53,0.35);
+}
+.cta-btn:hover { box-shadow: 0 8px 0 rgba(200,80,20,0.35), 0 12px 28px rgba(255,107,53,0.45); }
+.cta-sub { font-size: 13px; color: var(--muted); }
+
+/* ---------- 石の名前のボタン・目次 ---------- */
+.related-links a,
+.related-links span,
+.cat-nav a { font-size: 15px; padding: 9px 16px; }
+.related-links a,
+.cat-nav a {
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--sky-line);
+  box-shadow: 0 3px 10px rgba(40,90,160,0.10);
+}
+.related-links a:hover,
+.cat-nav a:hover { color: var(--pink); background: #fff; }
+.zukan-count { font-size: 16px; color: var(--sky); }
+.cat-desc { font-size: 14px; color: var(--muted); }
+.zukan-photo-note { font-size: 13px; color: var(--muted); }
+
+/* ---------- 一覧の石カード ---------- */
+.stone-card { border: 1.5px solid var(--sky-line); box-shadow: 0 4px 14px rgba(40,90,160,0.08); }
+.stone-card img,
+.stone-card .sc-thumb { background: #eef7ff; }
+.stone-card .sc-name { font-size: 17px; color: var(--ink); }
+.stone-card .sc-desc { font-size: 14px; color: var(--muted); }
+
+/* ---------- 前後の記事 ---------- */
+.story-nav a {
+  background: #fff;
+  border: 1.5px solid var(--sky-line);
+  box-shadow: 0 4px 14px rgba(40,90,160,0.08);
+  font-size: 17px;
+  color: var(--ink);
+}
+.story-nav a:hover { background: #f4faff; }
+.story-nav a .nav-label { font-size: 13px; color: var(--sky); }
+
+/* ---------- フッター（トップと同じ2列のボタン） ---------- */
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  border-top: 1px solid rgba(43,127,214,0.15);
+  padding-top: 24px;
+}
+.footer-nav a {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  background: #f4faff;
+  border: 1px solid var(--sky-line);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  width: auto;
+}
+.footer-nav a:hover { color: var(--pink); background: #fff; }
+.footer-nav .sep { display: none; }
+@media (max-width: 480px) {
+  .footer-nav { display: grid; grid-template-columns: 1fr 1fr; padding-top: 20px; }
+  .footer-nav a { padding: 12px 6px; }
+}
+.meta-footer { font-size: 12px; color: var(--muted); }
