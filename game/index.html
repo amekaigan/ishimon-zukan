@@ -4006,6 +4006,7 @@ function IshimonZukan() {
     confirmGacha: true,        // ガチャ確認ダイアログ
     shadowEnabled: true,        // シャドウエフェクト（古いiPhoneはOFFで軽量化）
     imageEngine: 'ishimon', // 'ishimon'(本命LoRA) | 'turbo' | 'pollinations' | 'huggingface'
+    textModel: 'claude-haiku-4-5-20251001', // v2.110.0: 文章のAI（オーナーだけ切替可。Haiku 5.5 の試験用）
     devCoopMode: false,        // 開発協力モード（石の写真・位置情報を改善に活用）。window._devCoopMode に同期(v2.31.0)
   });
   // オーナーモード: localStorageに保存し、再読み込み後も維持（この端末のみ）
@@ -4994,7 +4995,8 @@ function IshimonZukan() {
       const base64Data = base64Match[2];
 
       const visionPayload = {
-        model: 'claude-haiku-4-5-20251001',
+        // v2.110.0: オーナーは設定で Haiku 5.5 を試せる。一般の人は 4.5 のまま
+        model: (window._currentUid === window.OWNER_UID && settings.textModel) || 'claude-haiku-4-5-20251001',
         max_tokens: 1200,
         messages: [{
           role: 'user',
@@ -10695,6 +10697,28 @@ function IshimonZukan() {
                       ⚠️ 混雑時は生成に30秒〜かかる場合があります
                     </div>
                   )}
+                </div>
+
+                {/* 📝 文章のAI（v2.110.0: Haiku 5.5 の試験用） */}
+                <div className="mb-3">
+                  <div className="text-white/60 text-[10px] font-black tracking-widest mb-2">📝 文章のAI（石を読んで名前・設定を作る）</div>
+                  <div className="flex gap-2">
+                    {[
+                      { id: 'claude-haiku-4-5-20251001', label: 'Haiku 4.5', desc: 'いまの本番' },
+                      { id: 'claude-haiku-5-5', label: 'Haiku 5.5', desc: '約1/10の費用・試験中' },
+                    ].map(e => (
+                      <button key={e.id} onClick={() => updateSetting('textModel', e.id)}
+                        className="flex-1 py-2 px-2 rounded-xl text-center active:scale-95 transition-transform"
+                        style={{
+                          background: (settings.textModel || 'claude-haiku-4-5-20251001') === e.id ? 'rgba(255,224,102,0.25)' : 'rgba(255,255,255,0.06)',
+                          border: `1.5px solid ${(settings.textModel || 'claude-haiku-4-5-20251001') === e.id ? '#FFD700' : 'rgba(255,255,255,0.15)'}`,
+                        }}>
+                        <div className="text-white font-black text-xs">{e.label}</div>
+                        <div className="text-white/50 text-[10px]">{e.desc}</div>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="text-white/40 text-[10px] leading-relaxed mt-1">オーナーの撮影だけに効きます。20体ほど試して、名前の味とJSONの崩れを見てください</div>
                 </div>
 
                 {/* 🧪 タイプ テスト生成(オーナー) */}
