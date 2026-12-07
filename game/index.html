@@ -897,7 +897,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.109.1'; // v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.110.0'; // v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -994,6 +994,18 @@ const _genQuotaKey = () => {
 const getGenCountToday = () => { try { return parseInt(localStorage.getItem(_genQuotaKey()) || '0', 10) || 0; } catch (_) { return 0; } };
 const bumpGenCountToday = () => { try { localStorage.setItem(_genQuotaKey(), String(getGenCountToday() + 1)); } catch (_) {} };
 const genRemainingToday = () => Math.max(0, DAILY_FREE_GEN - getGenCountToday());
+
+// ===== v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（翌朝に生まれる） =====
+//   AIの費用を月1000円以内に収めるため。タマゴは朝にまとめて描くのでウォームアップも1日1回で済む。
+//   Step2で Worker 側の1日予算（全体30円）と1人あたりの数え方を厳格化する予定。
+const FREE_INSTANT_BIRTHS = 3; // その場で生まれる数（はじめて遊ぶ人だけ・一生に1回）
+const DAILY_EGG_LIMIT = 3;     // 1日に受け取れるタマゴの数
+const EGG_HATCH_HOUR = 6;      // タマゴが生まれる時刻（翌朝）
+const _eggQuotaKey = () => _genQuotaKey().replace('ishimon-gen-', 'ishimon-egg-');
+const getEggCountToday = () => { try { return parseInt(localStorage.getItem(_eggQuotaKey()) || '0', 10) || 0; } catch (_) { return 0; } };
+const bumpEggCountToday = () => { try { localStorage.setItem(_eggQuotaKey(), String(getEggCountToday() + 1)); } catch (_) {} };
+const eggRemainingToday = () => Math.max(0, DAILY_EGG_LIMIT - getEggCountToday());
+const nextEggHatchAt = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(EGG_HATCH_HOUR, 0, 0, 0); return d.getTime(); };
 
 // AIエンジンのウォームアップ（コールドスタート対策）
 // Replicate(ishimon)は眠っていると起動に40〜60秒。撮影ボタンを押した瞬間にダミー生成を1発投げ、
@@ -3150,7 +3162,7 @@ function CollectionView({ collection, collectionFilter, collectionSort, collecti
                     {m.imagePending ? (
                       <div className="w-full h-24 flex flex-col items-center justify-center gap-0.5" style={{ background: `${t.dark}66` }}>
                         <span className="text-3xl"><Emo e={m.imageForce ? '🎨' : '🥚'} /></span>
-                        <span className="text-[9px] font-black text-white/90">{m.imageForce ? '作成中' : m.imageBirth ? 'もうすぐ誕生' : 'しんかちゅう'}</span>
+                        <span className="text-[9px] font-black text-white/90">{m.imageForce ? '作成中' : m.egg ? 'あさ うまれる' : m.imageBirth ? 'もうすぐ誕生' : 'しんかちゅう'}</span>
                       </div>
                     ) : m.imageDataUrl ? (
                       <MonThumb mon={m} className="w-full h-24 object-cover" />
@@ -3417,7 +3429,7 @@ function HomeView({ authLoading, claimableMissions, collection, fileRef, firebas
                       {m.imagePending ? (
                         <div className="w-full h-24 flex flex-col items-center justify-center gap-0.5" style={{ background: `${t.dark}66` }}>
                           <span className="text-3xl"><Emo e={m.imageForce ? '🎨' : '🥚'} /></span>
-                          <span className="text-[9px] font-black text-white/90">{m.imageForce ? '作成中' : m.imageBirth ? 'もうすぐ誕生' : 'しんかちゅう'}</span>
+                          <span className="text-[9px] font-black text-white/90">{m.imageForce ? '作成中' : m.egg ? 'あさ うまれる' : m.imageBirth ? 'もうすぐ誕生' : 'しんかちゅう'}</span>
                         </div>
                       ) : m.imageDataUrl ? (
                         <MonThumb mon={m} className="w-full h-24 object-cover" />
@@ -3925,6 +3937,7 @@ function IshimonZukan() {
     name: 'トレーナー',
     level: 1, exp: 0, gems: 0,
     stoneFragments: 50,  // 石のかけら（撮影・進化に使用）
+    instantBirths: 0,    // v2.110.0: その場で生まれた数（FREE_INSTANT_BIRTHS まで）
     inventory: [],
     inventorySlots: 20,  // 持ち物の上限（将来の課金で拡張・Step1では未制限）
     inventoryNew: [],  // 新規入手で未確認の装備ID（バッジ用）
@@ -4379,7 +4392,7 @@ function IshimonZukan() {
         if (!r.fromCache && !mon.imageBirth && window._currentUid !== window.OWNER_UID) bumpGenCountToday();
         // v2.76.0: 進化は時間が来るまで姿を隠す（絵はできていても imagePending のまま保持）
         const hidden = !!(mon.revealAt && Date.now() < mon.revealAt);
-        const patch = { imageDataUrl: r.image, imagePending: hidden, imageReady: hidden, imageForce: false, imageBirth: false };
+        const patch = { imageDataUrl: r.image, imagePending: hidden, imageReady: hidden, imageForce: false, imageBirth: false, egg: false };
         const finalMon = { ...mon, ...patch };
         setCollection(prev => {
           const next = prev.map(c => c.id === finalMon.id ? { ...c, ...patch } : c);
@@ -4428,15 +4441,16 @@ function IshimonZukan() {
       return;
     }
     // (2) 絵がまだ → 1体ずつ裏で描く
-    const needImage = collection.find(m => m && m.imagePending && !m.imageReady);
+    const needImage = collection.find(m => m && m.imagePending && !m.imageReady && !(m.eggHatchAt && now < m.eggHatchAt)); // v2.110.0: タマゴは朝まで描かない
     if (needImage) {
       const t = setTimeout(() => runPendingImageJob(needImage), 1500);
       return () => clearTimeout(t);
     }
     // (3) 絵はできていて時間待ち → 時間が来たら見に来る
     const waiting = collection.filter(m => m && m.imagePending && m.imageReady && m.revealAt);
-    if (waiting.length === 0) return;
-    const delay = Math.max(1000, Math.min(...waiting.map(m => m.revealAt)) - now);
+    const eggsWaiting = collection.filter(m => m && m.imagePending && !m.imageReady && m.eggHatchAt && now < m.eggHatchAt); // v2.110.0
+    if (waiting.length === 0 && eggsWaiting.length === 0) return;
+    const delay = Math.max(1000, Math.min(...waiting.map(m => m.revealAt), ...eggsWaiting.map(m => m.eggHatchAt)) - now);
     const t2 = setTimeout(() => setPendingTick(v => v + 1), Math.min(delay, 60000));
     return () => clearTimeout(t2);
   }, [collection, pendingTick, initialLoading]);
@@ -4937,13 +4951,23 @@ function IshimonZukan() {
       setShowQuotaOver(true);
       return;
     }
+    // v2.110.0: はじめの3体はその場で。そのあとはタマゴ（1日3こまで）
+    const _isOwnerCap = window._currentUid === window.OWNER_UID;
+    const _asEgg = !_isOwnerCap && (player.instantBirths || 0) >= FREE_INSTANT_BIRTHS;
+    if (_asEgg && eggRemainingToday() <= 0) {
+      setPreviewImage(null);
+      setShowQuotaOver(true);
+      return;
+    }
     // 石のかけら コストチェック
     if ((player.stoneFragments || 0) < CAPTURE_COST) {
       setError(`石のかけらが 足りません！（${CAPTURE_COST}個 必要 / 現在 ${player.stoneFragments || 0}個）`);
       return;
     }
     // コスト消費
-    const updatedPlayer = { ...player, stoneFragments: (player.stoneFragments || 0) - CAPTURE_COST };
+    const updatedPlayer = { ...player, stoneFragments: (player.stoneFragments || 0) - CAPTURE_COST,
+      ...((!_asEgg && !_isOwnerCap) ? { instantBirths: (player.instantBirths || 0) + 1 } : {}) };
+    if (_asEgg) bumpEggCountToday();
     setPlayer(updatedPlayer);
     savePlayer(updatedPlayer);
     if (window._currentUid !== window.OWNER_UID) bumpGenCountToday(); // 1日の生成枠を1消費（撮影＝1回）
@@ -5115,10 +5139,14 @@ function IshimonZukan() {
       }
 
       // === AI画像生成（キャッシュ優先、なければAnonymous Tierで生成） ===
-      setLoadingMsg('AIで キャラを 描いています...');
       // idを先に確定させてキャッシュキーが正しく機能するようにする
       mon.id = mon.id || `mon-${Date.now()}`;
-      const { image: aiImage, seed: imgSeed, prompt: imgPrompt } = await getOrGenerateMonImage(mon);
+      // v2.110.0: タマゴは絵を描かない（翌朝 runPendingImageJob が描く）
+      let aiImage = null, imgSeed, imgPrompt;
+      if (!_asEgg) {
+        setLoadingMsg('AIで キャラを 描いています...');
+        ({ image: aiImage, seed: imgSeed, prompt: imgPrompt } = await getOrGenerateMonImage(mon));
+      }
 
       // 位置情報を取得待機（最大3秒）
       const location = await Promise.race([
@@ -5140,19 +5168,27 @@ function IshimonZukan() {
         imageSeed: imgSeed,   // テイスト記録用
         imagePrompt: imgPrompt, // テイスト記録用
         needsImageRegen: !aiImage, // AI画像未取得フラグ
+        ...(_asEgg ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ
       };
             if (window._gmark) window._gmark('完了');
       if (window._currentUid === window.OWNER_UID && window._gt) {
         setToast('⏱ ' + window._gt.join(' / '));
         setTimeout(() => setToast(''), 12000);
       }
-      setPendingMon(entry); // v2.18.0: すぐ出さず「会いに行く」待ち
+      if (entry.egg) {
+        // v2.110.0: タマゴは「会いに行く」を出さず、図鑑に入れてお知らせだけ
+        setPreviewImage(null);
+        setToast(`🥚 ${entry.name} の タマゴを みつけた！ あしたの あさ うまれるよ`);
+        setTimeout(() => setToast(''), 5000);
+      } else {
+        setPendingMon(entry); // v2.18.0: すぐ出さず「会いに行く」待ち
+      }
       const updated = [entry, ...collection];
       setCollection(updated);
       saveCollection(updated); // 保存は裏で実行（UIを待たせない）。Replicate完了後の待ち対策。
       addPlayerExp(15 + (entry.rarity || 1) * 5); // v2.45.0: 石モン作成でプレイヤーEXP（★で増量）
       grantPlaceReward(entry, collection); // v2.62.0: 初めて塗った市区町村/県のごほうび
-      if (!entry.needsImageRegen) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
+      if (!entry.needsImageRegen && !entry.egg) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
       updateMission('capture');
       grantTitlesIfAny('photo', { mon: entry }, null, updated);
       // ユーザー番号発行＋playerへ反映＋創世記称号チェック
@@ -5178,15 +5214,19 @@ function IshimonZukan() {
         window._recentTypes = collection.slice(-20).map(m => m && m.type).filter(Boolean);
         const color = await analyzeImageColor(imageDataUrl);
         const mon = fallbackMon(color, settings.difficulty);
-        setLoadingMsg('AIで キャラを 描いています...');
-        const { image: aiImage, seed: imgSeed, prompt: imgPrompt } = await getOrGenerateMonImage(mon);
+        mon.id = mon.id || `mon-${Date.now()}`;
+        let aiImage = null, imgSeed, imgPrompt;
+        if (!_asEgg) { // v2.110.0: タマゴは翌朝に描く
+          setLoadingMsg('AIで キャラを 描いています...');
+          ({ image: aiImage, seed: imgSeed, prompt: imgPrompt } = await getOrGenerateMonImage(mon));
+        }
         const location = await Promise.race([
           locationPromise,
           new Promise(resolve => setTimeout(() => resolve(null), 1000)),
         ]);
         const entry = {
-          id: `mon-${Date.now()}`,
           ...mon,
+          id: mon.id,
           level: 1, exp: 0, wins: 0, losses: 0, equipped: {},
           imageDataUrl: aiImage || makeDummyImage(mon.type, mon.stage || 1, mon.name),
           originalPhoto: imageDataUrl,
@@ -5195,12 +5235,19 @@ function IshimonZukan() {
           imageSeed: imgSeed,
           needsImageRegen: !aiImage,
           imagePrompt: imgPrompt,
+        ...(_asEgg ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ
         };
-        setPendingMon(entry); // v2.18.0: すぐ出さず「会いに行く」待ち
+        if (entry.egg) {
+          setPreviewImage(null);
+          setToast(`🥚 ${entry.name} の タマゴを みつけた！ あしたの あさ うまれるよ`);
+          setTimeout(() => setToast(''), 5000);
+        } else {
+          setPendingMon(entry); // v2.18.0: すぐ出さず「会いに行く」待ち
+        }
         const updated = [entry, ...collection];
         setCollection(updated);
         await saveCollection(updated);
-        if (!entry.needsImageRegen) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
+        if (!entry.needsImageRegen && !entry.egg) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
         updateMission('capture');
         grantTitlesIfAny('photo', { mon: entry }, null, updated);
         if (window._currentUid) assignUserNumber(window._currentUid);
@@ -8959,7 +9006,7 @@ function IshimonZukan() {
                 <div className="absolute inset-0 rounded-2xl flex flex-col items-center justify-center gap-2"
                   style={{ background: 'rgba(0,0,0,0.72)', border: '2px solid #FFD700' }}>
                   <div className="text-6xl" style={{ animation: mon.imageForce ? 'none' : 'eggwob 1.6s ease-in-out infinite' }}><Emo e={mon.imageForce ? '🎨' : '🥚'} /></div>
-                  <div className="text-white font-black text-sm">{mon.imageForce ? '新しい絵を描いています…' : <><Emo e="🥚" /> {mon.imageBirth ? 'もうすぐ生まれます…' : '進化中…'}</>}</div>
+                  <div className="text-white font-black text-sm">{mon.imageForce ? '新しい絵を描いています…' : <><Emo e="🥚" /> {mon.egg ? 'あしたの あさ 生まれるよ' : mon.imageBirth ? 'もうすぐ生まれます…' : '進化中…'}</>}</div>
                   <PendingCountdown until={mon.imageForce ? null : mon.revealAt} />
                   <style>{`@keyframes eggwob { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }`}</style>
                 </div>
@@ -11313,7 +11360,9 @@ function IshimonZukan() {
             </div>
             {window._currentUid !== window.OWNER_UID && (
               <div className="text-white/90 text-[12px] font-black mb-1 bg-black/30 rounded-full px-3 py-1" style={{ border: '1px solid rgba(255,255,255,0.25)' }}>
-                ✨ きょうの のこり {genRemainingToday()} / {DAILY_FREE_GEN} かい
+                {(player.instantBirths || 0) < FREE_INSTANT_BIRTHS
+                  ? <><Emo e="✨" /> すぐ うまれる のこり {FREE_INSTANT_BIRTHS - (player.instantBirths || 0)} かい</>
+                  : <><Emo e="🥚" /> きょうの タマゴ のこり {eggRemainingToday()} / {DAILY_EGG_LIMIT} こ（あしたの あさ うまれる）</>}
               </div>
             )}
             <div className="flex items-center gap-8">
@@ -11368,7 +11417,7 @@ function IshimonZukan() {
               <div className="text-6xl mb-3" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }}>🌙</div>
               <div className="text-white font-black text-xl mb-2 leading-relaxed" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.4)' }}>きょうは たくさんの<br/>石モンに 会えたね！</div>
               <div className="text-yellow-100 font-bold text-sm mb-1">また あした あそびに きてね</div>
-              <div className="text-white/60 text-xs font-bold mb-5">（1日 {DAILY_FREE_GEN}回まで あそべるよ）</div>
+              <div className="text-white/60 text-xs font-bold mb-5">{(player.instantBirths || 0) >= FREE_INSTANT_BIRTHS && window._currentUid !== window.OWNER_UID ? `（タマゴは 1日 ${DAILY_EGG_LIMIT}こ まで もらえるよ）` : `（1日 ${DAILY_FREE_GEN}回まで あそべるよ）`}</div>
               <button onClick={() => setShowQuotaOver(false)}
                 className="w-full text-purple-900 font-black text-base py-3 rounded-full active:scale-95"
                 style={{ background: 'linear-gradient(135deg, #FFE066, #FFD700)' }}>おやすみ 🌟</button>
