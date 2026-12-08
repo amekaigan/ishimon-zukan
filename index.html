@@ -53,10 +53,10 @@ body{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino K
 body{padding:0!important;}
 
 /* ===== FOOTER NAV (text-link style) ===== */
-.footer-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0;font-size:12px;}
-.footer-nav a{color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;}
-.footer-nav a:hover{color:rgba(255,255,255,0.9);}
-.footer-nav .sep{color:rgba(255,255,255,0.25);user-select:none;}
+.footer-nav{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px!important;max-width:720px;margin:20px auto 8px!important;padding:0!important;border:none!important;}
+.footer-nav a{display:block;color:var(--ink)!important;font-size:15px!important;font-weight:700;text-decoration:none;background:#fff;border:1px solid rgba(43,127,214,0.14);border-radius:12px;padding:12px 8px!important;width:auto!important;transition:color 0.2s;}
+.footer-nav a:hover{color:#e6309f!important;}
+.footer-nav .sep{display:none!important;}
 
 /* ===== NAV ===== */
 nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:rgba(255,255,255,0.96);border-bottom:1px solid rgba(26,16,40,0.08);}
@@ -83,14 +83,14 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 .hero-sub{font-size:clamp(14px,2.5vw,18px);font-weight:700;color:rgba(255,255,255,0.7);line-height:1.7;max-width:480px;margin:0 auto 32px;animation:fadeUp 0.8s 0.2s ease both;}
 .hero-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--ember));color:white;font-weight:700;font-size:16px;padding:16px 40px;border-radius:999px;text-decoration:none;border:3px solid rgba(255,255,255,0.5);box-shadow:0 8px 32px rgba(255,107,53,0.5);transition:transform 0.2s,box-shadow 0.2s;animation:fadeUp 0.8s 0.3s ease both;}
 .hero-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 40px rgba(255,107,53,0.6);}
-.hero-note{font-size:11px;color:#6a6080;margin-top:12px;animation:fadeUp 0.8s 0.4s ease both;}
+.hero-note{font-size:13px;color:#6a6080;margin-top:12px;animation:fadeUp 0.8s 0.4s ease both;}
 
 
 /* ===== HERO STAGE（石 → 石モン の変身） ===== */
 #hero{justify-content:flex-start;padding-top:76px;}
 @media(max-width:600px){#hero .hero-eyebrow{display:none;}.hero-cta{padding:14px 34px;}}
 .hero-title{font-size:clamp(30px,8.4vw,64px);margin-bottom:4px;}
-.hero-lead{font-size:clamp(14px,3.6vw,18px);font-weight:700;color:#3a3150;line-height:1.6;margin:6px auto 0;animation:fadeUp 0.8s 0.15s ease both;}
+.hero-lead{font-size:clamp(16px,4.3vw,21px);font-weight:700;color:#3a3150;line-height:1.6;margin:6px auto 0;animation:fadeUp 0.8s 0.15s ease both;}
 .hero-lead b{color:#e6309f;}
 .stage{position:relative;width:min(92vw,440px);height:min(74vw,380px);margin:6px auto 0;animation:fadeUp 0.8s 0.2s ease both;}
 .stage-halo{position:absolute;left:50%;top:48%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,120,0.95) 0%,rgba(255,214,90,0.55) 38%,rgba(255,214,90,0) 70%);}
@@ -100,7 +100,7 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 .stage-mon img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .stage-rock{position:absolute;left:2%;bottom:2%;width:32%;background:#fff;padding:5px 5px 6px;border-radius:10px;transform:rotate(-8deg);box-shadow:0 10px 24px rgba(40,90,160,0.30);text-decoration:none;}
 .stage-rock img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;}
-.stage-rock span{display:block;font-size:11px;font-weight:700;color:var(--ink);margin-top:4px;}
+.stage-rock span{display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700;color:var(--ink);margin-top:4px;}
 .stage-arrow{position:absolute;left:28%;bottom:14%;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--ember));color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 18px rgba(255,107,53,0.6);z-index:2;}
 .stage-tag{position:absolute;right:0;top:6%;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;text-align:left;box-shadow:0 10px 24px rgba(40,90,160,0.30);transform:rotate(5deg);min-width:118px;}
 .stage-tag .nm{display:block;font-size:15px;font-weight:900;}
@@ -118,11 +118,21 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 @keyframes tagin{from{opacity:0;transform:rotate(5deg) translateY(10px);}to{opacity:1;transform:rotate(5deg);}}
 @keyframes flash{0%{filter:brightness(1);}40%{filter:brightness(2.2);}100%{filter:brightness(1);}}
 .hero-steps{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px auto 14px;flex-wrap:wrap;animation:fadeUp 0.8s 0.25s ease both;}
-.hero-steps li{list-style:none;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;border:1px solid rgba(43,127,214,0.18);box-shadow:0 3px 10px rgba(40,90,160,0.12);border-radius:99px;padding:6px 10px;}
+.hero-steps li{list-style:none;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid rgba(43,127,214,0.18);box-shadow:0 3px 10px rgba(40,90,160,0.12);border-radius:99px;padding:6px 10px;}
 .hero-steps .ar{background:none;border:none;box-shadow:none;padding:0;color:#7a90b0;}
 .hero-steps i{font-style:normal;font-size:15px;}
 @media(min-width:900px){.stage{width:520px;height:440px;}.stage-tag .nm{font-size:18px;}}
+@media(max-width:420px){.hero-steps{gap:3px;}.hero-steps li{padding:6px 8px;gap:3px;font-size:13.5px;}.hero-steps .ar{padding:0;}}
 @media(prefers-reduced-motion:reduce){.stage-rays{animation:none;}.stage.swap *{animation:none!important;}}
+
+/* ===== イラスト（オリジナルSVG） ===== */
+.ico{width:1.25em;height:1.25em;display:inline-block;vertical-align:-0.25em;overflow:visible;flex-shrink:0;}
+.ico.sm{width:1.1em;height:1.1em;}
+.ico.lg{width:64px;height:64px;}
+.step-icon .ico.lg{width:72px;height:72px;}
+.step-icon.illust img{display:block;width:min(100%,260px);height:auto;margin:0 auto;}
+.hero-cta .ico,.cta-btn .ico{width:1.4em;height:1.4em;}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;}
 
 /* ===== TICKER ===== */
 .hero-ticker-wrap{width:100%;overflow:hidden;position:relative;margin-top:48px;padding:16px 0 32px;animation:fadeUp 0.8s 0.5s ease both;}
@@ -139,15 +149,15 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 
 /* ===== STEPS ===== */
 #steps{background:white;padding:80px 24px;}
-.section-label{text-align:center;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--glow);text-transform:uppercase;margin-bottom:12px;}
-.section-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:clamp(24px,4vw,40px);text-align:center;color:var(--ink);margin-bottom:48px;line-height:1.3;}
+.section-label{text-align:center;font-size:13px;font-weight:700;letter-spacing:0.3em;color:var(--glow);text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:clamp(22px,6vw,42px);text-align:center;color:var(--ink);margin-bottom:48px;line-height:1.3;}
 .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;max-width:960px;margin:0 auto;}
 .step-card{background:var(--bg);border-radius:24px;padding:32px 24px;text-align:center;border:2px solid rgba(199,125,255,0.15);transition:transform 0.3s,box-shadow 0.3s;}
 .step-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(199,125,255,0.15);}
-.step-num{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--glow);background:rgba(199,125,255,0.1);border-radius:999px;padding:4px 12px;margin-bottom:16px;}
-.step-icon{font-size:48px;margin-bottom:12px;}
-.step-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:18px;color:var(--ink);margin-bottom:8px;}
-.step-desc{font-size:14px;line-height:1.7;color:var(--stone);}
+.step-num{display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.2em;color:var(--glow);background:rgba(199,125,255,0.1);border-radius:999px;padding:4px 12px;margin-bottom:16px;}
+.step-icon{margin-bottom:12px;}
+.step-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:22px;color:var(--ink);margin-bottom:8px;}
+.step-desc{font-size:17px;line-height:1.7;color:var(--stone);}
 
 /* ===== GALLERY ===== */
 #gallery{background:linear-gradient(180deg,#e6fbe9,#d3f1ff);padding:80px 0;}
@@ -171,11 +181,11 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 .mon-card:nth-child(7) .mon-card-img{animation-delay:-0.3s;}
 .mon-card:nth-child(8) .mon-card-img{animation-delay:-0.8s;}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-.mon-card-name{font-size:13px;font-weight:700;color:var(--ink);text-align:center;}
+.mon-card-name{font-size:16px;font-weight:700;color:var(--ink);text-align:center;}
 .mon-card-meta{display:flex;align-items:center;gap:5px;justify-content:center;}
-.mon-card-el{font-size:10px;font-weight:700;background:#7b3fb8;color:#fff;padding:2px 8px;border-radius:99px;}
-.mon-card-rarity{font-size:10px;color:#f2a900;letter-spacing:1px;}
-.gallery-hint{text-align:center;font-size:11px;color:#5f7a8a;margin-top:4px;padding:0 24px;}
+.mon-card-el{font-size:12px;font-weight:700;background:#7b3fb8;color:#fff;padding:2px 8px;border-radius:99px;}
+.mon-card-rarity{font-size:13px;color:#f2a900;letter-spacing:1px;}
+.gallery-hint{text-align:center;font-size:13px;color:#5f7a8a;margin-top:4px;padding:0 24px;}
 
 /* ===== FEATURES ===== */
 #features{background:white;padding:80px 24px;}
@@ -186,19 +196,20 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 .feature-card.gold{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);}
 .feature-card.ember{background:rgba(255,107,53,0.08);border-color:rgba(255,107,53,0.25);}
 .feature-card.sky{background:rgba(61,165,245,0.08);border-color:rgba(61,165,245,0.25);}
-.feature-icon{font-size:36px;margin-bottom:12px;}
-.feature-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:16px;color:var(--ink);margin-bottom:6px;}
-.feature-desc{font-size:13px;line-height:1.7;color:var(--stone);}
+.feature-icon{margin-bottom:12px;}
+.feature-icon.illust img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;}
+.feature-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:20px;color:var(--ink);margin-bottom:6px;}
+.feature-desc{font-size:16px;line-height:1.7;color:var(--stone);}
 
 /* ===== COMMUNITY ===== */
 #community{background:var(--bg);padding:80px 24px;}
 .community-inner{max-width:640px;margin:0 auto;text-align:center;}
-.coming-soon-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--ember);background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);border-radius:999px;padding:5px 14px;margin-bottom:16px;}
+.coming-soon-badge{display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.2em;color:var(--ember);background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);border-radius:999px;padding:5px 14px;margin-bottom:16px;}
 .community-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:32px;}
 .community-card{background:white;border-radius:20px;padding:24px 16px;border:2px dashed rgba(199,125,255,0.3);text-align:center;}
-.community-card-icon{font-size:32px;margin-bottom:8px;}
-.community-card-title{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:4px;}
-.community-card-desc{font-size:12px;color:var(--stone);line-height:1.6;}
+.community-card-icon{margin-bottom:8px;}
+.community-card-title{font-weight:700;font-size:18px;color:var(--ink);margin-bottom:4px;}
+.community-card-desc{font-size:15px;color:var(--stone);line-height:1.6;}
 .mon-placeholder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px auto 0;max-width:320px;}
 .mon-ph-item{aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,rgba(199,125,255,0.15),rgba(255,215,0,0.1));border:2px dashed rgba(199,125,255,0.25);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(199,125,255,0.4);}
 
@@ -207,22 +218,22 @@ nav:not(.footer-nav){position:fixed;top:0;left:0;right:0;z-index:100;display:fle
 #cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.35),transparent 60%);}
 .cta-title{font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", YuGothic, Meiryo, sans-serif;font-weight:700;font-size:clamp(24px,5vw,48px);color:white;margin-bottom:16px;line-height:1.3;position:relative;}
 .cta-title span{background:linear-gradient(90deg,#fff36b,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.cta-sub{color:rgba(255,255,255,0.92);font-size:15px;font-weight:700;margin-bottom:32px;position:relative;}
+.cta-sub{color:rgba(255,255,255,0.92);font-size:18px;font-weight:700;margin-bottom:32px;position:relative;}
 .cta-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--ember));color:white;font-weight:700;font-size:18px;padding:18px 48px;border-radius:999px;text-decoration:none;border:3px solid rgba(255,255,255,0.5);box-shadow:0 8px 40px rgba(255,107,53,0.5);transition:transform 0.2s,box-shadow 0.2s;position:relative;}
 .cta-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 50px rgba(255,107,53,0.7);}
-.cta-note{color:rgba(255,255,255,0.8);font-size:12px;margin-top:12px;position:relative;}
+.cta-note{color:rgba(255,255,255,0.9);font-size:14px;margin-top:12px;position:relative;}
 
 /* ===== FOOTER ===== */
-footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px solid rgba(199,125,255,0.15);}
+footer{background:linear-gradient(180deg,#eaf6ff,#f8f4ff);padding:44px 20px 32px;text-align:center;}
 .footer-logo{margin-bottom:20px;}
-.footer-logo img{height:40px;width:auto;}
+.footer-logo img{height:44px;width:auto;}
 .footer-sns{display:flex;gap:14px;justify-content:center;margin-bottom:20px;}
-.footer-sns-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(199,125,255,0.25);color:rgba(255,255,255,0.8);font-size:18px;text-decoration:none;transition:transform 0.2s,background 0.2s,border-color 0.2s;}
-.footer-sns-link:hover{transform:translateY(-3px) scale(1.08);background:rgba(199,125,255,0.18);border-color:var(--glow);}
+.footer-sns-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid rgba(43,127,214,0.18);box-shadow:0 4px 12px rgba(40,90,160,0.12);color:var(--ink);font-size:18px;text-decoration:none;transition:transform 0.2s,background 0.2s,border-color 0.2s;}
+.footer-sns-link:hover{transform:translateY(-3px) scale(1.08);color:#e6309f;}
 .footer-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
 .footer-links a{color:rgba(255,255,255,0.4);font-size:12px;text-decoration:none;transition:color 0.2s;}
 .footer-links a:hover{color:rgba(255,255,255,0.8);}
-.footer-copy{color:rgba(255,255,255,0.2);font-size:11px;}
+.footer-copy{color:#7a8090;font-size:12px;margin-top:8px;}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:600px){
@@ -237,6 +248,8 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
 </style>
 </head>
 <body>
+<!-- オリジナルのイラスト（ゲームの ISHI_ICONS と同じ絵） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cam" viewBox="4 4 56 56"><path d="M6 19 L20 19 L25 11 L39 11 L44 19 L58 19 L58 55 L6 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 24 A13 13 0 1 1 31.9 24Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 31 A6 6 0 1 1 31.9 31Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 24 L53 24 L53 29 L47 29Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 19 L20 19 L25 11 L39 11 L44 19 L58 19 L58 55 L6 55Z" fill="#3D6FD6" stroke="#14306A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 24 A13 13 0 1 1 31.9 24Z" fill="#DFF3FF" stroke="#14306A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 31 A6 6 0 1 1 31.9 31Z" fill="#14306A" stroke="#14306A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 24 L53 24 L53 29 L47 29Z" fill="#FFD23F" stroke="#14306A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-spark" viewBox="4 4 56 56"><path d="M30 6C32 24 40 31 57 33C40 35 32 42 30 60C28 42 20 35 4 33C20 31 28 24 30 6Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 18C31 27 34 31 42 33C34 34 31 38 30 47C29 38 26 34 18 33C26 31 29 27 30 18Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 5C51 10 53 12 58 13C53 14 51 16 50 21C49 16 47 14 42 13C47 12 49 10 50 5Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 6C32 24 40 31 57 33C40 35 32 42 30 60C28 42 20 35 4 33C20 31 28 24 30 6Z" fill="#FF6FB5" stroke="#8A1E52" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 18C31 27 34 31 42 33C34 34 31 38 30 47C29 38 26 34 18 33C26 31 29 27 30 18Z" fill="#FFD6EA" stroke="#8A1E52" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 5C51 10 53 12 58 13C53 14 51 16 50 21C49 16 47 14 42 13C47 12 49 10 50 5Z" fill="#FFE066" stroke="#8A1E52" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-book" viewBox="4 4 56 56"><path d="M3 18 L3 58 C14 55 24 55 32 60 C40 55 50 55 61 58 L61 18Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 15 C24 9 13 9 7 12 L7 52 C13 49 24 49 32 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 15 C40 9 51 9 57 12 L57 52 C51 49 40 49 32 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 22 C18 20 23 21 26 23" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 30 C18 28 23 29 26 31" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 23 C41 21 46 20 51 22" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 31 C41 29 46 28 51 30" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 18 L3 58 C14 55 24 55 32 60 C40 55 50 55 61 58 L61 18Z" fill="#3D6FD6" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 15 C24 9 13 9 7 12 L7 52 C13 49 24 49 32 55Z" fill="#FFF6E0" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 15 C40 9 51 9 57 12 L57 52 C51 49 40 49 32 55Z" fill="#FFF6E0" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 22 C18 20 23 21 26 23" fill="none" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 30 C18 28 23 29 26 31" fill="none" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 23 C41 21 46 20 51 22" fill="none" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 31 C41 29 46 28 51 30" fill="none" stroke="#1E3470" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-rock" viewBox="4 4 56 56"><path d="M9 44L16 23L30 11L47 15L57 34L52 52L22 56Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 23L30 11L47 15L28 31Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 31L47 15L57 34L52 52L36 54Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 44L16 23L30 11L47 15L57 34L52 52L22 56Z" fill="#B88550" stroke="#5A3D15" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 23L30 11L47 15L28 31Z" fill="#E2BB87" stroke="#5A3D15" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 31L47 15L57 34L52 52L36 54Z" fill="#9A6C3A" stroke="#5A3D15" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-land" viewBox="4 4 56 56"><path d="M4 10 L60 10 L60 55 L4 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 46 L20 25 L31 39 L42 29 L60 46 L60 55 L4 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 55 C26 48 36 48 42 55Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 15 A5 5 0 1 1 47.9 15Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 10 L60 10 L60 55 L4 55Z" fill="#BDEBFF" stroke="#2E5A10" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 46 L20 25 L31 39 L42 29 L60 46 L60 55 L4 55Z" fill="#6CC24A" stroke="#2E5A10" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 55 C26 48 36 48 42 55Z" fill="#3DA5F5" stroke="#2E5A10" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 15 A5 5 0 1 1 47.9 15Z" fill="#FFD23F" stroke="#2E5A10" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-wand" viewBox="4 4 56 56"><path d="M7 53 L39 21 L45 27 L13 59Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 25 L39 21 L45 27 L41 31Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.0 2.0 L52.9 10.0 L61.4 10.3 L54.8 15.5 L57.1 23.7 L50.0 19.0 L42.9 23.7 L45.2 15.5 L38.6 10.3 L47.1 10.0Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.0 5.0 L26.3 9.7 L31.0 11.0 L26.3 12.3 L25.0 17.0 L23.7 12.3 L19.0 11.0 L23.7 9.7Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.0 31.5 L58.0 35.0 L61.5 36.0 L58.0 37.0 L57.0 40.5 L56.0 37.0 L52.5 36.0 L56.0 35.0Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 53 L39 21 L45 27 L13 59Z" fill="#3A3260" stroke="#2A1A3A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 25 L39 21 L45 27 L41 31Z" fill="#FFFFFF" stroke="#2A1A3A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.0 2.0 L52.9 10.0 L61.4 10.3 L54.8 15.5 L57.1 23.7 L50.0 19.0 L42.9 23.7 L45.2 15.5 L38.6 10.3 L47.1 10.0Z" fill="#FFD23F" stroke="#2A1A3A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.0 5.0 L26.3 9.7 L31.0 11.0 L26.3 12.3 L25.0 17.0 L23.7 12.3 L19.0 11.0 L23.7 9.7Z" fill="#FFF3B0" stroke="#2A1A3A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.0 31.5 L58.0 35.0 L61.5 36.0 L58.0 37.0 L57.0 40.5 L56.0 37.0 L52.5 36.0 L56.0 35.0Z" fill="#FFF3B0" stroke="#2A1A3A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-pin" viewBox="4 4 56 56"><path d="M32 61 C32 61 11 37 11 24 C11 12 20 3 32 3 C44 3 53 12 53 24 C53 37 32 61 32 61Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16 A8 8 0 1 1 31.9 16Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 61 C32 61 11 37 11 24 C11 12 20 3 32 3 C44 3 53 12 53 24 C53 37 32 61 32 61Z" fill="#FF5A5A" stroke="#7A1010" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16 A8 8 0 1 1 31.9 16Z" fill="#FFFFFF" stroke="#7A1010" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-hand" viewBox="4 4 56 56"><path d="M2 29 L14 23 L22 39 L10 45Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 29 L50 23 L42 39 L54 45Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 29 C20 21 28 19 34 21 L46 25 C50 27 50 31 46 33 L50 37 C52 41 48 45 44 43 C44 47 40 49 36 47 C34 51 28 51 26 47 L18 41Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 35 L40 39" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M29 39 L35 43" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 29 L14 23 L22 39 L10 45Z" fill="#3DA5F5" stroke="#6E3F00" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 29 L50 23 L42 39 L54 45Z" fill="#FF7A45" stroke="#6E3F00" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 29 C20 21 28 19 34 21 L46 25 C50 27 50 31 46 33 L50 37 C52 41 48 45 44 43 C44 47 40 49 36 47 C34 51 28 51 26 47 L18 41Z" fill="#FFD9B8" stroke="#6E3F00" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 35 L40 39" fill="none" stroke="#6E3F00" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M29 39 L35 43" fill="none" stroke="#6E3F00" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-sword" viewBox="4 4 56 56"><path d="M12.7 9.0 L23.2 10.6 L42.5 33.6 L31.8 42.6 L12.5 19.6Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.9 12.8 L35.2 35.8" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.7 45.2 L45.6 31.1 L49.4 35.7 L32.6 49.8Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.3 45.0 L43.7 40.5 L49.5 47.4 L44.1 51.9Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.5 48.1 L52.5 48.7 L51.9 55.7 L44.9 55.1Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.3 9.0 L51.5 19.6 L32.2 42.6 L21.5 33.6 L40.8 10.6Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M48.1 12.8 L28.8 35.8" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.4 31.1 L35.3 45.2 L31.4 49.8 L14.6 35.7Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.3 40.5 L25.7 45.0 L19.9 51.9 L14.5 47.4Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 48.1 L19.1 55.1 L12.1 55.7 L11.5 48.7Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.7 9.0 L23.2 10.6 L42.5 33.6 L31.8 42.6 L12.5 19.6Z" fill="#E4ECF5" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.9 12.8 L35.2 35.8" fill="none" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.7 45.2 L45.6 31.1 L49.4 35.7 L32.6 49.8Z" fill="#FFC42B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.3 45.0 L43.7 40.5 L49.5 47.4 L44.1 51.9Z" fill="#8A5A2B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.5 48.1 L52.5 48.7 L51.9 55.7 L44.9 55.1Z" fill="#FFC42B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.3 9.0 L51.5 19.6 L32.2 42.6 L21.5 33.6 L40.8 10.6Z" fill="#E4ECF5" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M48.1 12.8 L28.8 35.8" fill="none" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.4 31.1 L35.3 45.2 L31.4 49.8 L14.6 35.7Z" fill="#FFC42B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.3 40.5 L25.7 45.0 L19.9 51.9 L14.5 47.4Z" fill="#8A5A2B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 48.1 L19.1 55.1 L12.1 55.7 L11.5 48.7Z" fill="#FFC42B" stroke="#2C3550" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-map" viewBox="4 4 56 56"><path d="M4 14 L22 8 L42 14 L60 8 L60 52 L42 58 L22 52 L4 58Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 8 L42 14 L42 58 L22 52Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 44 C16 34 24 40 30 30 C34 24 38 28 40 24" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 24 L54 32 M54 24 L46 32" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 14 L22 8 L42 14 L60 8 L60 52 L42 58 L22 52 L4 58Z" fill="#F6E3B4" stroke="#5A3800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 8 L42 14 L42 58 L22 52Z" fill="#E8D29C" stroke="#5A3800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 44 C16 34 24 40 30 30 C34 24 38 28 40 24" fill="none" stroke="#5A3800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 24 L54 32 M54 24 L46 32" fill="none" stroke="#5A3800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-card" viewBox="4 4 56 56"><path d="M6.6 22.8 L8.8 18.2 L11.8 14.1 L15.6 10.6 L19.9 7.9 L24.6 6.0 L29.6 5.1 L34.7 5.1 L39.7 6.1 L44.5 8.1 L48.7 10.8 L52.4 14.3 L55.4 18.5 L60.1 15.8 L53.5 27.4 L42.0 26.2 L46.7 23.5 L44.9 20.9 L42.5 18.7 L39.8 16.9 L36.9 15.7 L33.7 15.1 L30.5 15.1 L27.4 15.6 L24.4 16.8 L21.7 18.5 L19.3 20.7 L17.4 23.3 L16.0 26.2Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.4 41.2 L55.2 45.8 L52.2 49.9 L48.4 53.4 L44.1 56.1 L39.4 58.0 L34.4 58.9 L29.3 58.9 L24.3 57.9 L19.5 55.9 L15.3 53.2 L11.6 49.7 L8.6 45.5 L3.9 48.2 L10.5 36.6 L22.0 37.8 L17.3 40.5 L19.1 43.1 L21.5 45.3 L24.2 47.1 L27.1 48.3 L30.3 48.9 L33.5 48.9 L36.6 48.4 L39.6 47.2 L42.3 45.5 L44.7 43.3 L46.6 40.7 L48.0 37.8Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M6.6 22.8 L8.8 18.2 L11.8 14.1 L15.6 10.6 L19.9 7.9 L24.6 6.0 L29.6 5.1 L34.7 5.1 L39.7 6.1 L44.5 8.1 L48.7 10.8 L52.4 14.3 L55.4 18.5 L60.1 15.8 L53.5 27.4 L42.0 26.2 L46.7 23.5 L44.9 20.9 L42.5 18.7 L39.8 16.9 L36.9 15.7 L33.7 15.1 L30.5 15.1 L27.4 15.6 L24.4 16.8 L21.7 18.5 L19.3 20.7 L17.4 23.3 L16.0 26.2Z" fill="#3DA5F5" stroke="#0D3C6C" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.4 41.2 L55.2 45.8 L52.2 49.9 L48.4 53.4 L44.1 56.1 L39.4 58.0 L34.4 58.9 L29.3 58.9 L24.3 57.9 L19.5 55.9 L15.3 53.2 L11.6 49.7 L8.6 45.5 L3.9 48.2 L10.5 36.6 L22.0 37.8 L17.3 40.5 L19.1 43.1 L21.5 45.3 L24.2 47.1 L27.1 48.3 L30.3 48.9 L33.5 48.9 L36.6 48.4 L39.6 47.2 L42.3 45.5 L44.7 43.3 L46.6 40.7 L48.0 37.8Z" fill="#3DA5F5" stroke="#0D3C6C" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></symbol></svg>
 
 <!-- NAV -->
 <nav>
@@ -260,19 +273,19 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
     <div class="stage-rays"></div>
     <span class="stage-sp a">✦</span><span class="stage-sp b">✦</span><span class="stage-sp c">✦</span>
     <div class="stage-mon"><img id="stageMon" src="/images/mon2.webp" alt="ざくろ石から生まれた石モン「エンバーラ」" width="300" height="300" fetchpriority="high"></div>
-    <a class="stage-rock" id="stageRockLink" href="/stones/garnet.html"><img id="stageRock" src="/images/stones/thumb/garnet.webp" alt="ざくろ石の写真" width="320" height="240"><span id="stageRockName">📷 ざくろ石</span></a>
+    <a class="stage-rock" id="stageRockLink" href="/stones/garnet.html"><img id="stageRock" src="/images/stones/thumb/garnet.webp" alt="ざくろ石の写真" width="320" height="240"><span><svg class="ico sm" aria-hidden="true"><use href="#i-cam"/></svg><b id="stageRockName">ざくろ石</b></span></a>
     <div class="stage-arrow" aria-hidden="true">➜</div>
     <div class="stage-tag"><span class="nm" id="stageName">エンバーラ</span><span class="mt"><span class="el" id="stageEl">炎</span><span class="rr" id="stageRr">★★★★</span></span></div>
     <span class="stage-note">※イメージ</span>
   </div>
 
   <ol class="hero-steps" aria-label="あそびかた">
-    <li><i>📷</i>石を撮る</li><li class="ar" aria-hidden="true">›</li>
-    <li><i>✨</i>AIが変身</li><li class="ar" aria-hidden="true">›</li>
-    <li><i>📖</i>図鑑に登録</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg>石を撮る</li><li class="ar" aria-hidden="true">›</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AIが変身</li><li class="ar" aria-hidden="true">›</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>図鑑に登録</li>
   </ol>
 
-  <a href="/game/" class="hero-cta">🪨 今すぐ石モンをつくる</a>
+  <a href="/game/" class="hero-cta"><svg class="ico" aria-hidden="true"><use href="#i-rock"/></svg>今すぐ石モンをつくる</a>
   <p class="hero-note">完全無料・アプリも登録も不要</p>
 
   <!-- 無限オートスクロール ticker -->
@@ -305,19 +318,19 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
   <div class="steps-grid">
     <div class="step-card reveal">
       <span class="step-num">STEP 01</span>
-      <div class="step-icon">📷</div>
+      <div class="step-icon illust"><img src="/images/illust/step1.webp" alt="公園でしゃがんで足元の石をスマホで撮る子ども" width="514" height="520" loading="lazy" decoding="async"></div>
       <h3 class="step-title">石を撮影する</h3>
       <p class="step-desc">公園・海・山・旅先どこでも。石ならなんでもOK。カメラを向けてシャッターを押すだけ。</p>
     </div>
     <div class="step-card reveal">
       <span class="step-num">STEP 02</span>
-      <div class="step-icon">✨</div>
+      <div class="step-icon illust"><img src="/images/illust/step2.webp" alt="光る石からかわいい石モンが飛び出し、スマホを持った子どもが驚いている" width="520" height="520" loading="lazy" decoding="async"></div>
       <h3 class="step-title">AIが石モンに変える</h3>
       <p class="step-desc">石の色・形・質感をAIが読み取り、世界に1体だけのオリジナル石モンが誕生。</p>
     </div>
     <div class="step-card reveal">
       <span class="step-num">STEP 03</span>
-      <div class="step-icon">📖</div>
+      <div class="step-icon illust"><img src="/images/illust/step3.webp" alt="図鑑に石の写真と生まれた石モンが並び、子どもが石をそっと地面に戻している" width="520" height="520" loading="lazy" decoding="async"></div>
       <h3 class="step-title">図鑑に思い出を残す</h3>
       <p class="step-desc">場所・日付が自動記録。石は自然に返して、思い出だけを図鑑に持ち帰ろう。</p>
     </div>
@@ -405,22 +418,22 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
   <h2 class="section-title reveal">石ころが、もっと楽しくなる</h2>
   <div class="features-grid">
     <div class="feature-card purple reveal">
-      <div class="feature-icon">🌍</div>
+      <div class="feature-icon illust"><img src="/images/illust/feat1.webp" alt="海・山・町・公園が広がる景色のあちこちに石モンが隠れていて、子どもが指さしている" width="600" height="592" loading="lazy" decoding="async"></div>
       <h3 class="feature-title">どこでも石モンを発見</h3>
       <p class="feature-desc">公園・海・山・旅先。日常のどこにでも石はある。歩くたびに冒険になる。</p>
     </div>
     <div class="feature-card gold reveal">
-      <div class="feature-icon">🤖</div>
+      <div class="feature-icon illust"><img src="/images/illust/feat2.webp" alt="苔・炎・氷・宝石・星の、色も形もちがう5体の石モン" width="640" height="205" loading="lazy" decoding="async"></div>
       <h3 class="feature-title">AIが1体ずつデザイン</h3>
       <p class="feature-desc">同じ石モンは世界に1体も存在しない。あなただけのオリジナルキャラクター。</p>
     </div>
     <div class="feature-card ember reveal">
-      <div class="feature-icon">📸</div>
+      <div class="feature-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-pin"/></svg></div>
       <h3 class="feature-title">思い出が自動で記録</h3>
       <p class="feature-desc">場所・日付・天気が自動保存。石モン図鑑が旅の記録帳になる。</p>
     </div>
     <div class="feature-card sky reveal">
-      <div class="feature-icon">👨‍👩‍👧</div>
+      <div class="feature-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-hand"/></svg></div>
       <h3 class="feature-title">家族みんなで楽しめる</h3>
       <p class="feature-desc">子供から大人まで。石探しが家族の共通の楽しみになる。</p>
     </div>
@@ -432,22 +445,22 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
   <div class="community-inner">
     <span class="coming-soon-badge reveal">COMING SOON</span>
     <h2 class="section-title reveal">もっと広がる、石モンの世界</h2>
-    <p class="reveal" style="color:var(--stone);font-size:15px;line-height:1.8;margin-bottom:8px;">
+    <p class="reveal" style="color:var(--stone);font-size:17px;line-height:1.8;margin-bottom:8px;">
       バトル・コレクション・育成…<br>石モン図鑑はまだまだ進化中。
     </p>
     <div class="community-cards">
       <div class="community-card reveal">
-        <div class="community-card-icon">⚔️</div>
+        <div class="community-card-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-sword"/></svg></div>
         <h3 class="community-card-title">石モンバトル</h3>
         <p class="community-card-desc">集めた石モンで友達と対戦。属性と戦略が勝敗を分ける。</p>
       </div>
       <div class="community-card reveal">
-        <div class="community-card-icon">🗺️</div>
+        <div class="community-card-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-map"/></svg></div>
         <h3 class="community-card-title">石モンマップ</h3>
         <p class="community-card-desc">みんなが見つけた石モンが地図上に表示。名所巡りが楽しくなる。</p>
       </div>
       <div class="community-card reveal">
-        <div class="community-card-icon">🎴</div>
+        <div class="community-card-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-card"/></svg></div>
         <h3 class="community-card-title">石モン交換</h3>
         <p class="community-card-desc">レアな石モンをトレード。コレクションを完成させよう。</p>
       </div>
@@ -467,7 +480,7 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
   <h2 class="section-title reveal" style="margin-bottom:20px;">
     足元の石ころが、<br>世界に一つの石モンになる。
   </h2>
-  <p class="reveal" style="color:var(--stone);font-size:15px;line-height:1.9;max-width:480px;margin:0 auto 32px;">
+  <p class="reveal" style="color:var(--stone);font-size:17px;line-height:1.9;max-width:480px;margin:0 auto 32px;">
     子どもたちが誇らしげに見せてくれる「ただの石ころ」。<br>
     そこからこのゲームは生まれました。<br>
     開発のきっかけと思い、石モン図鑑が目指すものを綴っています。
@@ -476,16 +489,17 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
     display:inline-block;
     color:#5A1A78;
     font-weight:700;
-    font-size:14px;
+    font-size:16px;
     text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
     padding:12px 28px;
     border-radius:999px;
     border:2px solid rgba(90,26,120,0.3);
     background:rgba(199,125,255,0.08);
     transition:background 0.2s,border-color 0.2s;
-  ">📖 石モン図鑑とは →</a>
+  "><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> 石モン図鑑とは →</a>
   <p class="reveal" style="margin-top:14px;">
-    <a href="/stones/" style="color:#5A1A78;font-weight:700;font-size:14px;text-decoration:none;padding:12px 28px;border-radius:999px;border:2px solid rgba(90,26,120,0.3);background:rgba(199,125,255,0.08);display:inline-block;">🪨 石の図鑑（拾える石の見分け方） →</a>
+    <a href="/stones/" style="color:#5A1A78;font-weight:700;font-size:16px;text-decoration:none;padding:12px 28px;border-radius:999px;border:2px solid rgba(90,26,120,0.3);background:rgba(199,125,255,0.08);display:inline-flex;align-items:center;gap:6px;"><svg class="ico" aria-hidden="true"><use href="#i-rock"/></svg>石の図鑑（拾える石の見分け方） →</a>
   </p>
 </section>
 
@@ -493,7 +507,7 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
 <section id="cta">
   <h2 class="cta-title">さあ、<span>石モン</span>を<br>見つけに行こう</h2>
   <p class="cta-sub">今日から始まる、石ころ冒険。</p>
-  <a href="/game/" class="cta-btn">🪨 無料で始める</a>
+  <a href="/game/" class="cta-btn"><svg class="ico" aria-hidden="true"><use href="#i-rock"/></svg>無料で始める</a>
   <p class="cta-note">完全無料・アカウント不要・インストール不要</p>
 </section>
 
@@ -503,8 +517,8 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
     <img src="/images/logo-color.png" alt="石モン図鑑">
   </div>
   <div class="footer-sns">
-    <a class="footer-sns-link" href="https://x.com/ishimonzukan" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）@ishimonzukan">𝕏</a>
-    <a class="footer-sns-link" href="https://www.instagram.com/ishimonzukan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @ishimonzukan">📷</a>
+    <a class="footer-sns-link" href="https://x.com/ishimonzukan" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）@ishimonzukan"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+    <a class="footer-sns-link" href="https://www.instagram.com/ishimonzukan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @ishimonzukan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></a>
   </div>
   <nav class="footer-nav">
     <a href="/about.html">石モン図鑑とは</a>
@@ -544,7 +558,7 @@ footer{background:#0f0820;padding:40px 24px;text-align:center;border-top:1px sol
     if(document.hidden)return;
     i=(i+1)%P.length;const p=P[i];
     $('stageRock').src='/images/stones/thumb/'+p[0]+'.webp';$('stageRock').alt=p[1]+'の写真';
-    $('stageRockLink').href='/stones/'+p[0]+'.html';$('stageRockName').textContent='📷 '+p[1];
+    $('stageRockLink').href='/stones/'+p[0]+'.html';$('stageRockName').textContent=p[1];
     $('stageMon').src='/images/'+p[2]+'.webp';$('stageMon').alt=p[1]+'から生まれた石モン「'+p[3]+'」';
     $('stageName').textContent=p[3];$('stageEl').textContent=p[4];$('stageRr').textContent='★'.repeat(p[5]);
     st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
