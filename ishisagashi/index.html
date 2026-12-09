@@ -75,6 +75,11 @@ a { color: inherit; }
 h1 { font-size: 30px; line-height: 1.35; color: var(--ink); margin: 12px 0 10px; }
 h1 b { color: #ff6b35; }
 .lead { font-size: 17px; font-weight: 700; color: var(--text); }
+.mons { display: flex; justify-content: center; margin: 18px 0 6px; }
+.mons img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(40,90,160,0.25); margin: 0 -6px; }
+.mons img:nth-child(odd) { transform: translateY(6px) rotate(-6deg); }
+.mons img:nth-child(3) { width: 84px; height: 84px; z-index: 1; transform: none; }
+.mons img:nth-child(even) { transform: rotate(6deg); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
 .chips span { font-size: 13px; font-weight: 700; color: var(--ink); background: #fff8db; border: 1.5px solid #ffe08a; border-radius: 999px; padding: 4px 12px; }
 .preview { display: block; margin: 20px auto 14px; max-width: 420px; }
@@ -125,10 +130,13 @@ h2 { font-size: 23px; color: var(--ink); margin: 40px 0 16px; line-height: 1.4; 
   <span class="tag">冬休みの おでかけ・自由研究に</span>
   <h1>石さがし<b>ビンゴ</b><br>（無料・印刷用）</h1>
   <p class="lead">家で印刷して、公園や川原へ。9つのお題の石を親子で探して、1列そろったらビンゴ！見つけた石はスマホで撮ると「石モン」に変身します。</p>
-  <div class="chips"><span>A4・1枚</span><span>白黒印刷でもOK</span><span>小学校低学年から</span><span>無料</span></div>
+  <div class="mons" aria-hidden="true">
+    <img src="/ishisagashi/mons/blaze.jpg" alt=""><img src="/ishisagashi/mons/knight.jpg" alt=""><img src="/ishisagashi/mons/fire.jpg" alt=""><img src="/ishisagashi/mons/purple.jpg" alt=""><img src="/ishisagashi/mons/dragon.jpg" alt="">
+  </div>
+  <div class="chips"><span>A4・1枚</span><span>カラー印刷がおすすめ</span><span>小学校低学年から</span><span>無料</span></div>
 
   <a class="preview" href="/ishisagashi/ishisagashi-bingo.pdf" onclick="try{gtag('event','download_card',{card:'ishisagashi'})}catch(e){}">
-    <img src="/ishisagashi/preview.webp" alt="石さがしビンゴのカード。白い石・黒い石・赤っぽい石・しま模様の石・キラキラ光る石・まんまるの石・穴がいっぱいの軽い石・ハートや動物に見える石の8マスと、まんなかの「石モンにしよう」のマス" width="720" height="1018">
+    <img src="/ishisagashi/preview.webp" alt="石さがしビンゴのカード。白い石・黒い石・赤っぽい石・しま模様の石・キラキラ光る石・まんまるの石・ざらざらの石・ハートや動物に見える石の8マスと、まんなかの「石モンにしよう」のマス" width="720" height="1018">
   </a>
   <div class="dl">
     <a class="btn main" href="/ishisagashi/ishisagashi-bingo.pdf" onclick="try{gtag('event','download_card',{card:'ishisagashi'})}catch(e){}">PDFをダウンロード（A4）</a>
@@ -151,7 +159,7 @@ h2 { font-size: 23px; color: var(--ink); margin: 40px 0 16px; line-height: 1.4; 
     <a href="/stones/gneiss.html"><b>しましま もようの いし</b><small>片麻岩（へんまがん）かも？</small></a>
     <a href="/stones/mica.html"><b>キラキラ ひかる つぶがある いし</b><small>雲母（うんも）かも？</small></a>
     <div><b>まんまるの いし</b><small>川の水が長い時間をかけて丸くした石</small></div>
-    <a href="/stones/pumice.html"><b>あなが いっぱいの かるい いし</b><small>軽石（かるいし）かも？</small></a>
+    <a href="/stones/sandstone.html"><b>ざらざらの いし</b><small>砂岩（さがん）かも？</small></a>
     <div><b>ハートや どうぶつに みえる いし</b><small>名前をつけて石モンにしよう</small></div>
   </div>
   <p class="note" style="margin-top:10px">まんなかのマスは「見つけた石を1つ石モンにする」。くわしくは<a href="/stones/" style="color:#2b7fd6">石の図鑑</a>へ。</p>
