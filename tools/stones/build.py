@@ -9,6 +9,8 @@
 - sitemap.xml と sitemap.html の図鑑の部分を作り直す
 手書きページ（chert・quartz）は上書きしない。
 日付は石ごとに stones.py の date="YYYY-MM-DD" で持てる（ない石は DATE）。
+あとから書き直した石は updated="YYYY-MM-DD" を足す（公開日はそのまま、更新日だけ変わる）。
+基本データ表のすぐ下に出す特集は feature="…HTML…"（任意）。
 """
 import html
 import json
@@ -28,6 +30,10 @@ CAT = {k: (label, desc) for k, label, desc in CATEGORIES}
 
 def stone_date(s):
     return s.get("date", DATE)
+
+
+def stone_updated(s):
+    return s.get("updated", stone_date(s))
 
 
 def date_ja(d):
@@ -102,6 +108,7 @@ def page(s):
     full_title = f"{s['title']} | 石の図鑑 - 石モン図鑑"
     h1_name = name if name == yomi else f"{name}（{yomi}）"
     d = stone_date(s)
+    updated = f"（{date_ja(stone_updated(s))}更新）" if stone_updated(s) != d else ""
 
     ld = {
         "@context": "https://schema.org",
@@ -112,7 +119,7 @@ def page(s):
                 "description": s["desc"],
                 "image": f"{SITE}/images/stones/{sid}.webp" if sid in PHOTOS else f"{SITE}/ogp_ishimon.png",
                 "datePublished": d,
-                "dateModified": d,
+                "dateModified": stone_updated(s),
                 "inLanguage": "ja",
                 "author": {"@type": "Organization", "name": "石モン図鑑", "url": SITE + "/"},
                 "publisher": {"@type": "Organization", "name": "石モン図鑑", "url": SITE + "/",
@@ -212,7 +219,7 @@ def page(s):
   <header class="article-header">
     <div class="section-label-tag">🪨 石の図鑑 — {cat_label}</div>
     <h1 class="article-title">{h1_name}<br><span style="font-size:0.62em">{s['subtitle']}</span></h1>
-    <div class="article-meta">石モン図鑑 / {date_ja(d)}</div>
+    <div class="article-meta">石モン図鑑 / {date_ja(d)}{updated}</div>
   </header>
 
 {hero_html(sid, name)}
@@ -225,7 +232,7 @@ def page(s):
 {data_rows}
     </tbody>
   </table>
-
+{s.get("feature", "")}
   <section class="zukan-section">
     <h2>{name}の見分け方</h2>
     <ul class="check-list">
@@ -382,11 +389,11 @@ def build_sitemaps():
     urls = "".join(f"""
   <url>
     <loc>{SITE}/stones/{i}.html</loc>
-    <lastmod>{stone_date(ALL[i])}</lastmod>
+    <lastmod>{stone_updated(ALL[i])}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>""" for i in ids)
-    newest = max(stone_date(ALL[i]) for i in ids)
+    newest = max(stone_updated(ALL[i]) for i in ids)
     anchor = f"<loc>{SITE}/stones/</loc>"
     a = src.index(anchor)
     b = src.index("</url>", a) + len("</url>")

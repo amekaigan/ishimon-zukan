@@ -897,7 +897,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.110.0'; // v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.111.0'; // v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -1006,6 +1006,10 @@ const getEggCountToday = () => { try { return parseInt(localStorage.getItem(_egg
 const bumpEggCountToday = () => { try { localStorage.setItem(_eggQuotaKey(), String(getEggCountToday() + 1)); } catch (_) {} };
 const eggRemainingToday = () => Math.max(0, DAILY_EGG_LIMIT - getEggCountToday());
 const nextEggHatchAt = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(EGG_HATCH_HOUR, 0, 0, 0); return d.getTime(); };
+// v2.111.0: Worker の「1日の予算（全員で30円）」を使い切ったら、翌朝までは描かずにタマゴにする
+const _budgetHitUntil = () => { try { return parseInt(localStorage.getItem('ishimon-budget-hit') || '0', 10) || 0; } catch (_) { return 0; } };
+const budgetOver = () => window._currentUid !== window.OWNER_UID && Date.now() < _budgetHitUntil();
+const markBudgetOver = () => { try { localStorage.setItem('ishimon-budget-hit', String(nextEggHatchAt())); } catch (_) {} };
 
 // AIエンジンのウォームアップ（コールドスタート対策）
 // Replicate(ishimon)は眠っていると起動に40〜60秒。撮影ボタンを押した瞬間にダミー生成を1発投げ、
@@ -1022,6 +1026,7 @@ const warmUpIshimon = () => {
   // 全員LoRA: エンジン切替はオーナー専用。非オーナーは保存値に関わらず常にishimonに固定。
   if (window._currentUid !== window.OWNER_UID) engine = 'ishimon'; // v2.36.0: 非オーナーはishimon固定（uid判定）
     if (engine !== 'ishimon') return;              // ishimonの時だけ意味がある
+    if (budgetOver()) return;                      // v2.111.0: 今日の予算切れ。温めても描かない
     if (Date.now() - _lastWarmAt < 120000) return; // 2分以内に温めていればスキップ
     _lastWarmAt = Date.now();
     const wp = new URLSearchParams({
@@ -1126,6 +1131,7 @@ const generateAiImageRaw = async (prompt, seed) => {
     if (!res.ok) {
       const err = new Error(`API ${res.status}`);
       err.status = res.status;
+      if (res.status === 402) { try { err.code = (await res.json()).error; } catch (_) {} } // v2.111.0: daily_budget / daily_quota
       throw err;
     }
     const blob = await res.blob();
@@ -1165,6 +1171,7 @@ const processAiQueue = async () => {
   _processingQueue = true;
   while (_aiQueue.length > 0) {
     const job = _aiQueue.shift();
+    if (budgetOver()) { job.resolve(null); continue; } // v2.111.0: 今日の予算切れ。Workerに聞きに行かない
     // 最終リクエストから十分時間が経っていれば失敗カウンタを自然減衰（悪循環防止）
     if (_lastRequestAt > 0 && Date.now() - _lastRequestAt > FAILURE_DECAY_MS) {
       _consecutiveFailures = 0;
@@ -1192,7 +1199,8 @@ const processAiQueue = async () => {
         // resultがnull（画像取得できず）→ リトライへ
       } catch (e) {
         if (e.status === 402) { // v2.68.0: Worker判定の日次上限。リトライしても無駄なので即やめる
-          window._genQuotaHit = true;
+          if (e.code === 'daily_budget') markBudgetOver(); // v2.111.0: 全体の予算切れ → 翌朝まで描かない
+          else window._genQuotaHit = true;
           console.warn('daily quota reached (worker)');
           break;
         }
@@ -4373,6 +4381,17 @@ function IshimonZukan() {
     if (!mon || !mon.id) return;
     window._imgJobs = window._imgJobs || {};
     if (window._imgJobs[mon.id]) return; // 二重起動を防ぐ
+    // v2.111.0: 今日の予算切れ → 翌朝 生まれるタマゴにして待つ（90秒ごとに聞きに行かない）
+    const toMorningEgg = () => {
+      const patch = { egg: true, eggHatchAt: _budgetHitUntil() };
+      setCollection(prev => {
+        const next = prev.map(c => c.id === mon.id ? { ...c, ...patch } : c);
+        saveCollection(next).catch(() => {});
+        return next;
+      });
+      setSelected(prev => (prev && prev.id === mon.id) ? { ...prev, ...patch } : prev);
+    };
+    if (budgetOver()) { toMorningEgg(); return; }
     // 枠切れは明日に持ち越し。v2.94.0: ガチャ生まれ(imageBirth)はガチャ代に含まれるので撮影の1日枠を使わない
     if (!mon.imageBirth && window._currentUid !== window.OWNER_UID && genRemainingToday() <= 0) return;
     window._imgJobs[mon.id] = true;
@@ -4410,7 +4429,8 @@ function IshimonZukan() {
       console.warn('[PendingImage] 失敗（あとで再挑戦）:', e && e.message);
     } finally {
       delete window._imgJobs[mon.id];
-      if (!got) setTimeout(() => setPendingTick(v => v + 1), 90000); // 90秒後に静かに再挑戦
+      if (!got && budgetOver()) toMorningEgg(); // v2.111.0
+      else if (!got) setTimeout(() => setPendingTick(v => v + 1), 90000); // 90秒後に静かに再挑戦
     }
   };
 
@@ -4954,7 +4974,7 @@ function IshimonZukan() {
     }
     // v2.110.0: はじめの3体はその場で。そのあとはタマゴ（1日3こまで）
     const _isOwnerCap = window._currentUid === window.OWNER_UID;
-    const _asEgg = !_isOwnerCap && (player.instantBirths || 0) >= FREE_INSTANT_BIRTHS;
+    const _asEgg = !_isOwnerCap && ((player.instantBirths || 0) >= FREE_INSTANT_BIRTHS || budgetOver()); // v2.111.0: 予算切れの日もタマゴ
     if (_asEgg && eggRemainingToday() <= 0) {
       setPreviewImage(null);
       setShowQuotaOver(true);
@@ -5170,7 +5190,7 @@ function IshimonZukan() {
         imageSeed: imgSeed,   // テイスト記録用
         imagePrompt: imgPrompt, // テイスト記録用
         needsImageRegen: !aiImage, // AI画像未取得フラグ
-        ...(_asEgg ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ
+        ...((_asEgg || (!aiImage && budgetOver())) ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
       };
             if (window._gmark) window._gmark('完了');
       if (window._currentUid === window.OWNER_UID && window._gt) {
@@ -5237,7 +5257,7 @@ function IshimonZukan() {
           imageSeed: imgSeed,
           needsImageRegen: !aiImage,
           imagePrompt: imgPrompt,
-        ...(_asEgg ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ
+        ...((_asEgg || (!aiImage && budgetOver())) ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
         };
         if (entry.egg) {
           setPreviewImage(null);
