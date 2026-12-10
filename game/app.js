@@ -1,4 +1,4 @@
-/*ISHIMON-KEY:fmlryp-564597*/
+/*ISHIMON-KEY:1y0m2bu-566188*/
 function _extends(){return _extends=Object.assign?Object.assign.bind():function(n){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var r in t)({}).hasOwnProperty.call(t,r)&&(n[r]=t[r]);}return n;},_extends.apply(null,arguments);}const{useState,useEffect,useRef,useMemo,useCallback,Fragment}=React;// アプリバージョン（設定画面・キャッシュバスト等で使用）
 // ===== スライドショー用石モン画像（base64埋め込み） =====
 const SLIDE_IMGS={mon1:"/images/mon2.webp",mon2:"/images/mon6.webp",mon3:"/images/mon3.webp",fire:"/images/mon4.webp"};// ===== 出会いマップ：都道府県→地方（v2.50.0・座標は保存しない＝市区町村どまり）=====
@@ -6,7 +6,7 @@ const ISHIMON_REGIONS={'北海道':['北海道'],'東北':['青森県','岩手�
 const ISHIMON_PREF_CODE={'北海道':'01','青森県':'02','岩手県':'03','宮城県':'04','秋田県':'05','山形県':'06','福島県':'07','茨城県':'08','栃木県':'09','群馬県':'10','埼玉県':'11','千葉県':'12','東京都':'13','神奈川県':'14','新潟県':'15','富山県':'16','石川県':'17','福井県':'18','山梨県':'19','長野県':'20','岐阜県':'21','静岡県':'22','愛知県':'23','三重県':'24','滋賀県':'25','京都府':'26','大阪府':'27','兵庫県':'28','奈良県':'29','和歌山県':'30','鳥取県':'31','島根県':'32','岡山県':'33','広島県':'34','山口県':'35','徳島県':'36','香川県':'37','愛媛県':'38','高知県':'39','福岡県':'40','佐賀県':'41','長崎県':'42','熊本県':'43','大分県':'44','宮崎県':'45','鹿児島県':'46','沖縄県':'47'};// v2.52.0: 県名→JISコード（市区町村geojson遅延ロード用）
 const ISHIMON_PREF_MUNI_TOTAL={'北海道':184,'青森県':40,'岩手県':33,'宮城県':35,'秋田県':25,'山形県':35,'福島県':59,'茨城県':44,'栃木県':25,'群馬県':35,'埼玉県':63,'千葉県':54,'東京都':62,'神奈川県':33,'新潟県':30,'富山県':15,'石川県':19,'福井県':17,'山梨県':27,'長野県':77,'岐阜県':42,'静岡県':35,'愛知県':54,'三重県':29,'滋賀県':19,'京都府':26,'大阪府':43,'兵庫県':41,'奈良県':39,'和歌山県':30,'鳥取県':19,'島根県':19,'岡山県':27,'広島県':23,'山口県':19,'徳島県':24,'香川県':17,'愛媛県':20,'高知県':34,'福岡県':60,'佐賀県':20,'長崎県':21,'熊本県':45,'大分県':18,'宮崎県':26,'鹿児島県':43,'沖縄県':41};// v2.53.0: 県別の総市区町村数（県コンプ判定の分母）
 const parsePrefecture=name=>{if(!name||typeof name!=='string')return null;const parts=name.split(/[・,、\s]+/).map(s=>s.trim()).filter(Boolean);for(const p of parts){if(ISHIMON_ALL_PREFS.indexOf(p)>=0)return p;}for(const pref of ISHIMON_ALL_PREFS){if(name.indexOf(pref)>=0)return pref;}return null;};const parseMunicipality=name=>{if(!name||typeof name!=='string')return null;const parts=name.split(/[・,、\s]+/).map(s=>s.trim()).filter(Boolean);for(const p of parts){if(ISHIMON_ALL_PREFS.indexOf(p)<0&&p)return p;}return null;};// v2.50.2: 表示用に「県 市」順へ整形（古いデータも揃える）
-const formatPlace=name=>{const pref=parsePrefecture(name);const muni=parseMunicipality(name);if(pref&&muni)return pref+' '+muni;return pref||name||'';};const APP_VERSION='2.110.0';// v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const formatPlace=name=>{const pref=parsePrefecture(name);const muni=parseMunicipality(name);if(pref&&muni)return pref+' '+muni;return pref||name||'';};const APP_VERSION='2.111.0';// v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA=true;// §3: ベータ版フラグ
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
 // 本文に重要な変更があった場合のみインクリメント。軽微な誤字修正はバージョンを上げない。
@@ -38,13 +38,15 @@ const _genQuotaKey=()=>{const uid=window._currentUid||'guest';const d=new Date()
 const FREE_INSTANT_BIRTHS=3;// その場で生まれる数（はじめて遊ぶ人だけ・一生に1回）
 const DAILY_EGG_LIMIT=3;// 1日に受け取れるタマゴの数
 const EGG_HATCH_HOUR=6;// タマゴが生まれる時刻（翌朝）
-const _eggQuotaKey=()=>_genQuotaKey().replace('ishimon-gen-','ishimon-egg-');const getEggCountToday=()=>{try{return parseInt(localStorage.getItem(_eggQuotaKey())||'0',10)||0;}catch(_){return 0;}};const bumpEggCountToday=()=>{try{localStorage.setItem(_eggQuotaKey(),String(getEggCountToday()+1));}catch(_){}};const eggRemainingToday=()=>Math.max(0,DAILY_EGG_LIMIT-getEggCountToday());const nextEggHatchAt=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(EGG_HATCH_HOUR,0,0,0);return d.getTime();};// AIエンジンのウォームアップ（コールドスタート対策）
+const _eggQuotaKey=()=>_genQuotaKey().replace('ishimon-gen-','ishimon-egg-');const getEggCountToday=()=>{try{return parseInt(localStorage.getItem(_eggQuotaKey())||'0',10)||0;}catch(_){return 0;}};const bumpEggCountToday=()=>{try{localStorage.setItem(_eggQuotaKey(),String(getEggCountToday()+1));}catch(_){}};const eggRemainingToday=()=>Math.max(0,DAILY_EGG_LIMIT-getEggCountToday());const nextEggHatchAt=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(EGG_HATCH_HOUR,0,0,0);return d.getTime();};// v2.111.0: Worker の「1日の予算（全員で30円）」を使い切ったら、翌朝までは描かずにタマゴにする
+const _budgetHitUntil=()=>{try{return parseInt(localStorage.getItem('ishimon-budget-hit')||'0',10)||0;}catch(_){return 0;}};const budgetOver=()=>window._currentUid!==window.OWNER_UID&&Date.now()<_budgetHitUntil();const markBudgetOver=()=>{try{localStorage.setItem('ishimon-budget-hit',String(nextEggHatchAt()));}catch(_){}};// AIエンジンのウォームアップ（コールドスタート対策）
 // Replicate(ishimon)は眠っていると起動に40〜60秒。撮影ボタンを押した瞬間にダミー生成を1発投げ、
 // カメラ起動→撮影→Claude解析の間にコンテナを起こす → 本番の生成が温かい状態で当たる。
 // キュー(_aiQueue)は通さず直接fetch。結果もエラーも捨てる(fire-and-forget)。2分throttle。
 let _lastWarmAt=0;const warmUpIshimon=()=>{try{let engine='ishimon';try{const s=localStorage.getItem('ishimon-settings-v1');if(s)engine=JSON.parse(s).imageEngine||'ishimon';}catch(e){}// 全員LoRA: エンジン切替はオーナー専用。非オーナーは保存値に関わらず常にishimonに固定。
 if(window._currentUid!==window.OWNER_UID)engine='ishimon';// v2.36.0: 非オーナーはishimon固定（uid判定）
 if(engine!=='ishimon')return;// ishimonの時だけ意味がある
+if(budgetOver())return;// v2.111.0: 今日の予算切れ。温めても描かない
 if(Date.now()-_lastWarmAt<120000)return;// 2分以内に温めていればスキップ
 _lastWarmAt=Date.now();const wp=new URLSearchParams({prompt:'TOK',width:'1024',height:'1024',seed:'1',engine:'ishimon',model:'ishimon',warm:'1'// Worker側で1ステップに軽量化する合図。未対応でも通常生成として温まる
 });if(window._currentUid&&window._currentUid===window.OWNER_UID)wp.set('owner','1');// ログで自分の分を見分ける目印
@@ -62,7 +64,8 @@ if(window._currentUid!==window.OWNER_UID)engine='ishimon';// v2.36.0: 非オー�
 if(engine==='huggingface'){return await generateImageHuggingFace(prompt,seed);}// 画像Worker（ishimon=LoRA / pollinations / turbo）
 const url=buildImageUrl(prompt,seed);if(window._gmark)window._gmark('画像送信');const controller=new AbortController();// LoRA(Replicate)はコールドスタートで時間がかかるので長め
 const abortMs=engine==='ishimon'?150000:30000;// v2.71.0: コールドスタートは90秒を超える
-const timeout=setTimeout(()=>controller.abort(),abortMs);try{const res=await fetch(url,{signal:controller.signal});if(window._gmark)window._gmark('画像到着');clearTimeout(timeout);if(!res.ok){const err=new Error(`API ${res.status}`);err.status=res.status;throw err;}const blob=await res.blob();return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}catch(e){clearTimeout(timeout);console.error('AI generation failed:',e);throw e;}};// ===== レートリミッター付きキュー =====
+const timeout=setTimeout(()=>controller.abort(),abortMs);try{const res=await fetch(url,{signal:controller.signal});if(window._gmark)window._gmark('画像到着');clearTimeout(timeout);if(!res.ok){const err=new Error(`API ${res.status}`);err.status=res.status;if(res.status===402){try{err.code=(await res.json()).error;}catch(_){}}// v2.111.0: daily_budget / daily_quota
+throw err;}const blob=await res.blob();return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}catch(e){clearTimeout(timeout);console.error('AI generation failed:',e);throw e;}};// ===== レートリミッター付きキュー =====
 // Pollinations Anonymous Tier: 16秒に1回程度。429が出ると一時的にブロックされる。
 // v2.7.3: 失敗率改善のため以下を修正
 //   - バックオフを +30秒×5回(最大166秒) → +15秒×3回(最大61秒) に短縮
@@ -76,7 +79,8 @@ const MAX_BACKOFF_COUNT=3;// バックオフ加算の上限（最大 16+45=61秒
 const FAILURE_DECAY_MS=300000;// 最終リクエストから5分経過で失敗カウンタをリセット
 let _lastRequestAt=0;let _consecutiveFailures=0;// 連続失敗回数（429時に増加）
 const _aiQueue=[];let _processingQueue=false;// キューを順次処理する内部関数
-const processAiQueue=async()=>{if(_processingQueue)return;_processingQueue=true;while(_aiQueue.length>0){const job=_aiQueue.shift();// 最終リクエストから十分時間が経っていれば失敗カウンタを自然減衰（悪循環防止）
+const processAiQueue=async()=>{if(_processingQueue)return;_processingQueue=true;while(_aiQueue.length>0){const job=_aiQueue.shift();if(budgetOver()){job.resolve(null);continue;}// v2.111.0: 今日の予算切れ。Workerに聞きに行かない
+// 最終リクエストから十分時間が経っていれば失敗カウンタを自然減衰（悪循環防止）
 if(_lastRequestAt>0&&Date.now()-_lastRequestAt>FAILURE_DECAY_MS){_consecutiveFailures=0;}// 前回からの経過を確認
 const elapsed=Date.now()-_lastRequestAt;let wait=Math.max(0,RATE_LIMIT_MS-elapsed);// 連続失敗があれば追加待機（上限あり）
 if(_consecutiveFailures>0){wait+=Math.min(_consecutiveFailures,MAX_BACKOFF_COUNT)*BACKOFF_PER_FAIL_MS;}if(wait>0){await new Promise(r=>setTimeout(r,wait));}_lastRequestAt=Date.now();// v2.68.0: この撮影の識別子。リトライしても同じ値なのでWorker側の日次枠を二重に消費しない。
@@ -84,7 +88,8 @@ window._curGid=job.gid||'';// 生成本体（失敗時は1回だけリトライ�
 let result=null;for(let attempt=0;attempt<2;attempt++){try{result=await generateAiImageRaw(job.prompt,job.seed);if(result){_consecutiveFailures=0;break;}// 成功でリセット
 // resultがnull（画像取得できず）→ リトライへ
 }catch(e){if(e.status===402){// v2.68.0: Worker判定の日次上限。リトライしても無駄なので即やめる
-window._genQuotaHit=true;console.warn('daily quota reached (worker)');break;}if(e.status===429){_consecutiveFailures=Math.min(_consecutiveFailures+1,MAX_BACKOFF_COUNT);console.warn(`Rate limited (429). Backoff: ${Math.min(_consecutiveFailures,MAX_BACKOFF_COUNT)*(BACKOFF_PER_FAIL_MS/1000)}s`);}else{console.warn(`AI generation attempt ${attempt+1} failed:`,e?.message||e);if(e?.name==='AbortError')break;// v2.71.0: 時間切れ。もう一度待たせない
+if(e.code==='daily_budget')markBudgetOver();// v2.111.0: 全体の予算切れ → 翌朝まで描かない
+else window._genQuotaHit=true;console.warn('daily quota reached (worker)');break;}if(e.status===429){_consecutiveFailures=Math.min(_consecutiveFailures+1,MAX_BACKOFF_COUNT);console.warn(`Rate limited (429). Backoff: ${Math.min(_consecutiveFailures,MAX_BACKOFF_COUNT)*(BACKOFF_PER_FAIL_MS/1000)}s`);}else{console.warn(`AI generation attempt ${attempt+1} failed:`,e?.message||e);if(e?.name==='AbortError')break;// v2.71.0: 時間切れ。もう一度待たせない
 }}// 1回目が失敗したら、間隔を空けて2回目へ
 if(attempt===0){_lastRequestAt=Date.now();await new Promise(r=>setTimeout(r,RATE_LIMIT_MS));}}job.resolve(result);// 成功なら画像、ダメならnull（アプリは継続）
 }_processingQueue=false;};// 公開関数: キュー経由で生成
@@ -520,10 +525,12 @@ console.warn('[保存] 移行を見送り、旧方式で保存:',res.reason);if(
 //   進化やアート変換で「待たせる」のをやめ、たまご状態で図鑑に入れて後から孵す。
 //   フラグはコレクションに保存されるので、アプリを閉じても次回起動で続きから。
 const runPendingImageJob=async mon=>{if(!mon||!mon.id)return;window._imgJobs=window._imgJobs||{};if(window._imgJobs[mon.id])return;// 二重起動を防ぐ
-// 枠切れは明日に持ち越し。v2.94.0: ガチャ生まれ(imageBirth)はガチャ代に含まれるので撮影の1日枠を使わない
+// v2.111.0: 今日の予算切れ → 翌朝 生まれるタマゴにして待つ（90秒ごとに聞きに行かない）
+const toMorningEgg=()=>{const patch={egg:true,eggHatchAt:_budgetHitUntil()};setCollection(prev=>{const next=prev.map(c=>c.id===mon.id?{...c,...patch}:c);saveCollection(next).catch(()=>{});return next;});setSelected(prev=>prev&&prev.id===mon.id?{...prev,...patch}:prev);};if(budgetOver()){toMorningEgg();return;}// 枠切れは明日に持ち越し。v2.94.0: ガチャ生まれ(imageBirth)はガチャ代に含まれるので撮影の1日枠を使わない
 if(!mon.imageBirth&&window._currentUid!==window.OWNER_UID&&genRemainingToday()<=0)return;window._imgJobs[mon.id]=true;warmUpIshimon();let got=null;try{let r;if(mon.imageForce){// v2.74.0: アート変換はキャッシュを使わず必ず新しく描く
 const img=await generateAiImage(buildMonPrompt(mon),Date.now()%1000000);if(img){await saveCachedImage(mon,img);r={image:img,fromCache:false};}else r={image:null};}else{r=await getOrGenerateMonImage(mon);}if(r&&r.image){got=r;if(!r.fromCache&&!mon.imageBirth&&window._currentUid!==window.OWNER_UID)bumpGenCountToday();// v2.76.0: 進化は時間が来るまで姿を隠す（絵はできていても imagePending のまま保持）
-const hidden=!!(mon.revealAt&&Date.now()<mon.revealAt);const patch={imageDataUrl:r.image,imagePending:hidden,imageReady:hidden,imageForce:false,imageBirth:false,egg:false};const finalMon={...mon,...patch};setCollection(prev=>{const next=prev.map(c=>c.id===finalMon.id?{...c,...patch}:c);saveCollection(next).catch(()=>{});return next;});setSelected(prev=>prev&&prev.id===finalMon.id?{...prev,...patch}:prev);if(!hidden){setToast(mon.imageForce?'🎨 あたらしい すがたが できたよ！':`🎉 ${finalMon.name} が うまれた！`);setTimeout(()=>setToast(''),4000);}}}catch(e){console.warn('[PendingImage] 失敗（あとで再挑戦）:',e&&e.message);}finally{delete window._imgJobs[mon.id];if(!got)setTimeout(()=>setPendingTick(v=>v+1),90000);// 90秒後に静かに再挑戦
+const hidden=!!(mon.revealAt&&Date.now()<mon.revealAt);const patch={imageDataUrl:r.image,imagePending:hidden,imageReady:hidden,imageForce:false,imageBirth:false,egg:false};const finalMon={...mon,...patch};setCollection(prev=>{const next=prev.map(c=>c.id===finalMon.id?{...c,...patch}:c);saveCollection(next).catch(()=>{});return next;});setSelected(prev=>prev&&prev.id===finalMon.id?{...prev,...patch}:prev);if(!hidden){setToast(mon.imageForce?'🎨 あたらしい すがたが できたよ！':`🎉 ${finalMon.name} が うまれた！`);setTimeout(()=>setToast(''),4000);}}}catch(e){console.warn('[PendingImage] 失敗（あとで再挑戦）:',e&&e.message);}finally{delete window._imgJobs[mon.id];if(!got&&budgetOver())toMorningEgg();// v2.111.0
+else if(!got)setTimeout(()=>setPendingTick(v=>v+1),90000);// 90秒後に静かに再挑戦
 }};useEffect(()=>{const now=Date.now();// (0) v2.94.0: 旧方式で絵が描かれないまま残ったガチャ石モンを、たまごに戻して描き直す（キャッシュがあれば生成しない）
 if(!initialLoading){const stuck=collection.filter(m=>m&&typeof m.id==='string'&&m.id.startsWith('gacha-')&&!m.imageDataUrl&&!m.imagePending);if(stuck.length>0){setCollection(prev=>{const next=prev.map(c=>stuck.some(s=>s.id===c.id)?{...c,imagePending:true,imageBirth:true,imagePendingAt:now}:c);saveCollection(next).catch(()=>{});return next;});return;}}// (1) 時間が来た進化 → 姿をあらわす
 const due=collection.filter(m=>m&&m.imagePending&&m.imageReady&&now>=(m.revealAt||0));if(due.length>0){setCollection(prev=>{const next=prev.map(c=>due.some(d=>d.id===c.id)?{...c,imagePending:false,imageReady:false}:c);saveCollection(next).catch(()=>{});return next;});setSelected(prev=>prev&&due.some(d=>d.id===prev.id)?{...prev,imagePending:false,imageReady:false}:prev);setToast(`🎉 ${due[0].name} の進化が かんりょうした！`);setTimeout(()=>setToast(''),5000);return;}// (2) 絵がまだ → 1体ずつ裏で描く
@@ -592,7 +599,8 @@ let _generateMonTimedOut=false;const _generateMonTimeoutId=setTimeout(()=>{_gene
 try{const refund={...player,stoneFragments:(player.stoneFragments||0)+CAPTURE_COST};setPlayer(refund);savePlayer(refund);}catch(e){}setPreviewImage(null);},120000);// 機能追加(v2.11.0): 石モン所有上限チェック
 if(isCapacityFull()){const cap=getMonCapacity();setPreviewImage(null);setShowCapacityWarn({context:'capture',message:`図鑑が いっぱいです！\n${collection.length} / ${cap} 体\n\n古い子を 削除するか、容量を 拡張してね。`});return;}// 1日の無料生成枠チェック（オーナーは無制限。超過なら生成もVisionも呼ばずに終了＝コスト0）
 if(window._currentUid!==window.OWNER_UID&&genRemainingToday()<=0){setPreviewImage(null);setShowQuotaOver(true);return;}// v2.110.0: はじめの3体はその場で。そのあとはタマゴ（1日3こまで）
-const _isOwnerCap=window._currentUid===window.OWNER_UID;const _asEgg=!_isOwnerCap&&(player.instantBirths||0)>=FREE_INSTANT_BIRTHS;if(_asEgg&&eggRemainingToday()<=0){setPreviewImage(null);setShowQuotaOver(true);return;}// 石のかけら コストチェック
+const _isOwnerCap=window._currentUid===window.OWNER_UID;const _asEgg=!_isOwnerCap&&((player.instantBirths||0)>=FREE_INSTANT_BIRTHS||budgetOver());// v2.111.0: 予算切れの日もタマゴ
+if(_asEgg&&eggRemainingToday()<=0){setPreviewImage(null);setShowQuotaOver(true);return;}// 石のかけら コストチェック
 if((player.stoneFragments||0)<CAPTURE_COST){setError(`石のかけらが 足りません！（${CAPTURE_COST}個 必要 / 現在 ${player.stoneFragments||0}個）`);return;}// コスト消費
 const updatedPlayer={...player,stoneFragments:(player.stoneFragments||0)-CAPTURE_COST,...(!_asEgg&&!_isOwnerCap?{instantBirths:(player.instantBirths||0)+1}:{})};if(_asEgg)bumpEggCountToday();setPlayer(updatedPlayer);savePlayer(updatedPlayer);if(window._currentUid!==window.OWNER_UID)bumpGenCountToday();// 1日の生成枠を1消費（撮影＝1回）
 setIsLoading(true);setError('');setLoadingMsg('いしを みている...');setTimeout(()=>setLoadingMsg('魂の波動を 感じています...'),5000);setTimeout(()=>setLoadingMsg('特徴を 分析しています...'),12000);setTimeout(()=>setLoadingMsg('伝説を 紐解いています...'),20000);setTimeout(()=>setLoadingMsg('石モンが 目覚めようとしています...'),30000);// 並行して位置情報を取得（設定で無効ならスキップ、失敗してもOK）
@@ -662,7 +670,7 @@ const displayImage=aiImage||makeDummyImage(mon.type,mon.stage||1,mon.name);const
 imageSeed:imgSeed,// テイスト記録用
 imagePrompt:imgPrompt,// テイスト記録用
 needsImageRegen:!aiImage,// AI画像未取得フラグ
-...(_asEgg?{imagePending:true,imageBirth:true,egg:true,eggHatchAt:nextEggHatchAt(),imagePendingAt:Date.now(),needsImageRegen:false}:{})// v2.110.0: タマゴ
+...(_asEgg||!aiImage&&budgetOver()?{imagePending:true,imageBirth:true,egg:true,eggHatchAt:nextEggHatchAt(),imagePendingAt:Date.now(),needsImageRegen:false}:{})// v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
 };if(window._gmark)window._gmark('完了');if(window._currentUid===window.OWNER_UID&&window._gt){setToast('⏱ '+window._gt.join(' / '));setTimeout(()=>setToast(''),12000);}if(entry.egg){// v2.110.0: タマゴは「会いに行く」を出さず、図鑑に入れてお知らせだけ
 setPreviewImage(null);setToast(`🥚 ${entry.name} の タマゴを みつけた！ あしたの あさ うまれるよ`);setTimeout(()=>setToast(''),5000);}else{setPendingMon(entry);// v2.18.0: すぐ出さず「会いに行く」待ち
 }const updated=[entry,...collection];setCollection(updated);saveCollection(updated);// 保存は裏で実行（UIを待たせない）。Replicate完了後の待ち対策。
@@ -673,7 +681,7 @@ updateMission('capture');grantTitlesIfAny('photo',{mon:entry},null,updated);// �
 if(window._currentUid){assignUserNumber(window._currentUid).then(n=>{if(!n)return;setPlayer(prev=>{if(prev.userNumber===n)return prev;const np={...prev,userNumber:n,registeredAt:prev.registeredAt||new Date().toISOString()};savePlayer(np);grantTitlesIfAny('photo',{},np,updated);return np;});});}// v2.18.1: 自動再生成は「会いに行く」後に回す
 //   → revealPendingMon 内でトリガーする
 }catch(err){console.error('generateMon error:',err);try{setLoadingMsg('もうすこし お待ちください...');window._recentTypes=collection.slice(-20).map(m=>m&&m.type).filter(Boolean);const color=await analyzeImageColor(imageDataUrl);const mon=fallbackMon(color,settings.difficulty);mon.id=mon.id||`mon-${Date.now()}`;let aiImage=null,imgSeed,imgPrompt;if(!_asEgg){// v2.110.0: タマゴは翌朝に描く
-setLoadingMsg('AIで キャラを 描いています...');({image:aiImage,seed:imgSeed,prompt:imgPrompt}=await getOrGenerateMonImage(mon));}const location=await Promise.race([locationPromise,new Promise(resolve=>setTimeout(()=>resolve(null),1000))]);const entry={...mon,id:mon.id,level:1,exp:0,wins:0,losses:0,equipped:{},imageDataUrl:aiImage||makeDummyImage(mon.type,mon.stage||1,mon.name),originalPhoto:imageDataUrl,capturedAt:new Date().toISOString(),location:location,imageSeed:imgSeed,needsImageRegen:!aiImage,imagePrompt:imgPrompt,...(_asEgg?{imagePending:true,imageBirth:true,egg:true,eggHatchAt:nextEggHatchAt(),imagePendingAt:Date.now(),needsImageRegen:false}:{})// v2.110.0: タマゴ
+setLoadingMsg('AIで キャラを 描いています...');({image:aiImage,seed:imgSeed,prompt:imgPrompt}=await getOrGenerateMonImage(mon));}const location=await Promise.race([locationPromise,new Promise(resolve=>setTimeout(()=>resolve(null),1000))]);const entry={...mon,id:mon.id,level:1,exp:0,wins:0,losses:0,equipped:{},imageDataUrl:aiImage||makeDummyImage(mon.type,mon.stage||1,mon.name),originalPhoto:imageDataUrl,capturedAt:new Date().toISOString(),location:location,imageSeed:imgSeed,needsImageRegen:!aiImage,imagePrompt:imgPrompt,...(_asEgg||!aiImage&&budgetOver()?{imagePending:true,imageBirth:true,egg:true,eggHatchAt:nextEggHatchAt(),imagePendingAt:Date.now(),needsImageRegen:false}:{})// v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
 };if(entry.egg){setPreviewImage(null);setToast(`🥚 ${entry.name} の タマゴを みつけた！ あしたの あさ うまれるよ`);setTimeout(()=>setToast(''),5000);}else{setPendingMon(entry);// v2.18.0: すぐ出さず「会いに行く」待ち
 }const updated=[entry,...collection];setCollection(updated);await saveCollection(updated);if(!entry.needsImageRegen&&!entry.egg)collectDevSample(entry);// v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
 updateMission('capture');grantTitlesIfAny('photo',{mon:entry},null,updated);if(window._currentUid)assignUserNumber(window._currentUid);addPlayerExp(15+(entry.rarity||1)*5);// v2.45.0: 石モン作成でプレイヤーEXP（★で増量）
