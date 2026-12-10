@@ -16,6 +16,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- 石さがしビンゴ（印刷用） -->
+  <url>
+    <loc>https://ishimonzukan.com/ishisagashi/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- サイトマップ（HTML版） -->
   <url>
     <loc>https://ishimonzukan.com/sitemap.html</loc>
