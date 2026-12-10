@@ -493,8 +493,9 @@ dict(
 dict(
   id="schist", name="結晶片岩", yomi="けっしょうへんがん", cat="metamorphic",
   subtitle="緑や銀色に光る、うすくはがれる石",
-  title="結晶片岩の見分け方と拾える場所｜緑や銀色に光る青石",
-  desc="結晶片岩（けっしょうへんがん）は、地下深くで強い力を受けてできた、うすくはがれる石。緑色のものは「青石」と呼ばれ、庭石として人気です。見分け方、拾える場所を紹介します。",
+  updated="2026-12-10",
+  title="結晶片岩の見分け方と拾える場所｜キラキラ光る理由も",
+  desc="結晶片岩（けっしょうへんがん）は、地下深くで強い力を受けてできた、うすくはがれる石。キラキラ光る正体は、主に「雲母」です。光る理由、花崗岩などとの見分け方、拾える場所を図や写真で紹介します。",
   card="緑や銀色に光る、うすくはがれる石",
   lead="うすい層が何枚も重なったような石で、表面が緑色や銀色にキラキラ光ります。緑色のものは昔から「青石（あおいし）」と呼ばれ、日本庭園の庭石として大切にされてきました。",
   data=[("石の種類","変成岩"),("できる場所","地下深くで、強い圧力を受けて鉱物が並び直す"),
@@ -505,7 +506,60 @@ dict(
           ("層に沿って、うすくはがれる。",""),
           ("緑色や銀色をしていることが多い。","")],
   check_after="",
+  feature="""
+  <section class="zukan-section" id="kirakira">
+    <h2>結晶片岩は、なぜキラキラ光るの？</h2>
+    <div class="prose">
+      <p><strong>キラキラの主な正体は「雲母（うんも）」という鉱物です。</strong>雲母はうすい板のような形で、結晶片岩の中では同じ向きに並んでいます。小さな鏡がそろって光をはね返すので、石をかたむけると、面全体がキラッと光ります。</p>
+    </div>
+    <figure class="stone-figure">
+      <svg viewBox="0 0 460 190" role="img" aria-label="結晶片岩は光るつぶの向きがそろっているので面全体が光り、花崗岩は向きがばらばらなので点々と光る"><rect x="20" y="70" width="190" height="78" rx="20" fill="#8fa39a"/><path d="M32 98H198" stroke="#6f857b" stroke-width="2"/><path d="M32 117H198" stroke="#6f857b" stroke-width="2"/><path d="M32 136H198" stroke="#6f857b" stroke-width="2"/><rect x="40" y="84" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="72" y="84" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="104" y="84" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="136" y="84" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="168" y="84" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="46" y="103" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="78" y="103" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="110" y="103" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="142" y="103" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="174" y="103" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="40" y="122" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="72" y="122" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="104" y="122" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="136" y="122" width="20" height="6" rx="3" fill="#fff6c9"/><rect x="168" y="122" width="20" height="6" rx="3" fill="#fff6c9"/><path d="M58 64v-34M52 38l6-8 6 8" fill="none" stroke="#e0a100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 64v-34M90 38l6-8 6 8" fill="none" stroke="#e0a100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 64v-34M128 38l6-8 6 8" fill="none" stroke="#e0a100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 64v-34M166 38l6-8 6 8" fill="none" stroke="#e0a100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="70" width="190" height="78" rx="20" fill="#d9cfc9"/><rect x="266" y="89" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(30 274 92)"/><rect x="304" y="117" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(-50 312 120)"/><rect x="332" y="85" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(80 340 88)"/><rect x="362" y="123" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(15 370 126)"/><rect x="392" y="93" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(-35 400 96)"/><rect x="412" y="119" width="16" height="6" rx="3" fill="#4d4146" transform="rotate(65 420 122)"/><path d="M280 60L266 36" stroke="#e0a100" stroke-width="3" stroke-linecap="round"/><path d="M342 60L350 28" stroke="#e0a100" stroke-width="3" stroke-linecap="round"/><path d="M406 60L428 38" stroke="#e0a100" stroke-width="3" stroke-linecap="round"/><g font-size="22" font-weight="700" text-anchor="middle" fill="#2a0a4a"><text x="115" y="178">結晶片岩：面で光る</text><text x="345" y="178">花崗岩：点々と光る</text></g></svg>
+      <figcaption>光るつぶの向きのちがい（イメージ図）</figcaption>
+    </figure>
+    <h3>やってみよう：石をかたむける</h3>
+    <ul class="check-list">
+      <li><b>面全体がいっせいに光る</b>：結晶片岩の可能性が高い。横から見て、うすい層があるかも確かめよう。</li>
+      <li><b>点々とばらばらに光る</b>：<a href="/stones/granite.html">花崗岩</a>などかもしれない。</li>
+    </ul>
+    <h3>光り方でわかる、キラキラの正体</h3>
+    <div class="stone-grid">
+      <a class="stone-card" href="/stones/mica.html">
+        <div class="sc-thumb"><img src="/images/stones/thumb/mica.webp" alt= width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">銀色や黒にキラキラ</div>
+          <div class="sc-desc"><b>雲母</b>。うすい板のようなつぶ。いちばん多い正体</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/quartz.html">
+        <div class="sc-thumb"><img src="/images/stones/thumb/quartz.webp" alt="石英" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">白くてガラスのよう</div>
+          <div class="sc-desc"><b>石英</b>。白い筋や、かたまりになっている</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/garnet.html">
+        <div class="sc-thumb"><img src="/images/stones/thumb/garnet.webp" alt="ざくろ石" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">赤や茶色の丸いつぶ</div>
+          <div class="sc-desc"><b>ざくろ石</b>かも。つぶがポコッと出ている</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/pyrite.html">
+        <div class="sc-thumb"><img src="/images/stones/thumb/pyrite.webp" alt="黄鉄鉱" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">金色でピカピカ</div>
+          <div class="sc-desc"><b>黄鉄鉱</b>かも。茶色っぽい金色なら、風化した雲母のことも</div>
+        </div>
+      </a>
+    </div>
+    <p class="zukan-photo-note">写真は、それぞれの鉱物の標本です。結晶片岩の中では、もっと小さなつぶで見えます。撮影者とライセンスは、各ページの写真の下にのせています。</p>
+    <div class="prose">
+      <p>雲母が少ない緑色の結晶片岩のように、あまり光らないものもあります。</p>
+    </div>
+  </section>
+""",
   compare=[("結晶片岩","緑や銀色。キラキラ","層に沿ってはがれる",None),
+           ("花崗岩","白っぽく、ごま塩のような模様","層がなく、点々と光る","granite"),
            ("粘板岩","黒い。にぶいツヤ","キラキラはしない","slate"),
            ("蛇紋岩","緑〜黒。ぬるっとしたツヤ","層ではなく、模様がまだら","serpentinite")],
   origin=["結晶片岩は、海のプレートが陸の下にもぐりこむ場所で、地下深くまで引きずりこまれた岩が、強い圧力を受けてできた石です。",
