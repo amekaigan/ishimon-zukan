@@ -85,6 +85,22 @@ h2,
   margin: 24px 0 10px;
 }
 
+/* ---------- 本文の図 ---------- */
+.stone-figure {
+  margin: 18px 0;
+  padding: 14px;
+  background: #f3eef7;
+  border-radius: 18px;
+}
+.stone-figure svg { display: block; width: 100%; height: auto; }
+.stone-figure figcaption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+  text-align: center;
+  margin-top: 6px;
+}
+
 /* ---------- 見分け方チェックリスト ---------- */
 .check-list {
   list-style: none;
