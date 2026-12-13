@@ -200,6 +200,7 @@ def page(s):
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'G-J4CZ7ZZST3');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/game"]');if(a)gtag('event','go_game',{from_page:location.pathname});});
 </script>
 
 <link rel="stylesheet" href="/common.css">
