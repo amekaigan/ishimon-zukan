@@ -24,6 +24,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- 拾った石は持ち帰っていい？ -->
+  <url>
+    <loc>https://ishimonzukan.com/mochikaeri/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- サイトマップ（HTML版） -->
   <url>
     <loc>https://ishimonzukan.com/sitemap.html</loc>
