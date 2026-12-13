@@ -249,6 +249,26 @@ h2,
   margin-bottom: 10px;
 }
 .ishimon-card .cta-wrap { margin: 20px 0 0; }
+.ishimon-card .ic-examples { margin-top: 18px; text-align: center; }
+.ishimon-card .ic-examples-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 8px;
+}
+.ishimon-card .ic-examples-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.ishimon-card .ic-examples-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.12);
+}
 .ishimon-card .cta-sub { color: rgba(255,255,255,0.6); }
 
 /* ---------- 関連リンク（石・都道府県） ---------- */
