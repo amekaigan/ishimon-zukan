@@ -210,11 +210,18 @@ h2,
 .ishimon-card .ic-pair {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 10px;
+  grid-template-rows: auto auto;
+  align-items: start;
+  column-gap: 10px;
   margin-bottom: 16px;
 }
-.ishimon-card .ic-pair figure { margin: 0; text-align: center; }
+/* 写真の行と説明の行を分けて、説明の長さが違っても写真の高さを揃える */
+.ishimon-card .ic-pair figure { display: contents; }
+.ishimon-card .ic-pair figure > * { grid-row: 2; text-align: center; }
+.ishimon-card .ic-pair figure > img { grid-row: 1; }
+.ishimon-card .ic-pair figure:first-child > * { grid-column: 1; }
+.ishimon-card .ic-pair figure:last-child > * { grid-column: 3; }
+.ishimon-card .ic-pair .ic-arrow { grid-row: 1; grid-column: 2; align-self: center; }
 .ishimon-card .ic-pair img {
   display: block;
   width: 100%;
