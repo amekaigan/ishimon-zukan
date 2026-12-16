@@ -100,8 +100,44 @@ def patch_handmade():
         open(p, "w", encoding="utf-8").write(src)
 
 
+# 石モン紹介カードの「石の写真→石モンの一例」（写真がある石だけ）と、石モン6体の列（2026年12月14日の #26 と同じ形）
+IC_EXAMPLES = """    <div class="ic-examples">
+      <div class="ic-examples-label">生まれた石モンたち</div>
+      <div class="ic-examples-row">
+        <img src="/images/examples/ex1.webp" alt="苔と緑の結晶をまとった石モン" width="160" height="160" loading="lazy" decoding="async">
+        <img src="/images/examples/ex2.webp" alt="炎のような赤い結晶の石モン" width="160" height="160" loading="lazy" decoding="async">
+        <img src="/images/examples/ex3.webp" alt="紫の翼と王冠のドラゴンの石モン" width="160" height="160" loading="lazy" decoding="async">
+        <img src="/images/examples/ex4.webp" alt="パステルの結晶の石モン" width="160" height="160" loading="lazy" decoding="async">
+        <img src="/images/examples/ex5.webp" alt="ツノのある灰色の石モン" width="160" height="160" loading="lazy" decoding="async">
+        <img src="/images/examples/ex6.webp" alt="青い氷の結晶の石モン" width="160" height="160" loading="lazy" decoding="async">
+      </div>
+    </div>
+"""
+
+
+def ic_pair_html(sid, name, s=None):
+    if sid not in PHOTOS:
+        return ""
+    s = s or {}
+    cap = s.get("ic_caption", f"{name}を撮ると…")
+    mon_alt = s.get("ic_mon_alt", "生まれる石モンの一例")
+    return f"""    <div class="ic-pair">
+      <figure>
+        <img src="/images/stones/{sid}.webp" alt="{name}の写真" width="300" height="300" loading="lazy" decoding="async">
+        <figcaption>{cap}</figcaption>
+      </figure>
+      <div class="ic-arrow">→</div>
+      <figure>
+        <img src="/images/mon1.webp" alt="{mon_alt}" width="300" height="300" loading="lazy" decoding="async">
+        <figcaption>一例</figcaption>
+      </figure>
+    </div>
+"""
+
+
 def page(s):
     sid, name, yomi = s["id"], s["name"], s["yomi"]
+    ic_pair = ic_pair_html(sid, name, s)
     cat_label = CAT[s["cat"]][0]
     url = f"{SITE}/stones/{sid}.html"
     og_title = f"{s['title'].split('｜')[0]} | 石の図鑑 - 石モン図鑑"
@@ -283,14 +319,13 @@ def page(s):
   <section class="ishimon-card">
     <div class="ic-label">ISHIMON ZUKAN</div>
     <div class="ic-title">{name}を、石モンにしてみよう</div>
-    <!-- 生成例（標本が届いたら戻す）：{sid}.webp → {sid}-mon.webp の2枚並び -->
-    <p>石モン図鑑は、拾った石をスマホで撮ると、その石から世界にひとつのモンスター「石モン」が生まれるゲームです。石の色や形でタイプが決まり、{s['type_text']}</p>
+{ic_pair}    <p>石モン図鑑は、拾った石をスマホで撮ると、その石から世界にひとつのモンスター「石モン」が生まれるゲームです。石の色や形でタイプが決まり、{s['type_text']}</p>
     <p>同じ石でも、撮る時間帯で生まれる石モンが変わることも。見つけた石を、ぜんぶ石モンにして並べてみませんか。</p>
     <div class="cta-wrap">
       <a href="/game/" class="cta-btn">▶ 石モンにしてみる</a>
       <div class="cta-sub">無料・ブラウザだけで遊べます</div>
     </div>
-  </section>
+{IC_EXAMPLES}  </section>
 
   <section class="zukan-section">
     <h2>ほかの石も見てみる</h2>
