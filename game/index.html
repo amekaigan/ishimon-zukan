@@ -211,6 +211,16 @@
     0%, 100% { opacity: 0.5; }
     50% { opacity: 1; }
   }
+  /* v2.115.0: ひらめきシャワー（博士のタマゴから生まれた子の限定スタイル）。位置と透明度だけ動かす */
+  @keyframes hiramekiFall {
+    0%   { transform: translateY(0); opacity: 0; }
+    5%   { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translateY(var(--h, 200px)); opacity: 0; }
+  }
+  .hirameki-dot { position: absolute; top: 0; opacity: 0; border-radius: 50%; will-change: transform, opacity; animation: hiramekiFall linear infinite; }
+  .hirameki-paused .hirameki-dot { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .hirameki-dot { animation: none; opacity: .8; } }
   @keyframes ishimonRareSweep {
     0%   { transform: translateX(-140%) skewX(-18deg); }
     100% { transform: translateX(320%) skewX(-18deg); }
@@ -898,7 +908,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.114.0'; // v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.115.0'; // v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -1969,6 +1979,61 @@ const getRarityLabel = (r) => {
 //   rounded-2xl(16px)をそのまま使うと親の角と合わずに歪んで見える。
 //   v2.89.0: 枠での差別化はやめた。一覧のレア度は★印で足りており、
 //   二重枠と明滅リングは石モンの絵の邪魔になるだけだった。残すのは★5の光の帯のみ。
+// ===== v2.115.0: 限定スタイル（タマゴでもらう特典）=====
+//   石モンの姿はいつもその人の石から生まれる（世界に1体）。限定なのは、まとうスタイルだけ。
+//   将来のコラボ・キャンペーンも「〇〇のタマゴ → 〇〇スタイル」で同じ形にする。
+const MON_STYLES = {
+  hirameki:      { name: 'ひらめきシャワー',     rgb: '123,140,255', tag: '🎓 博士のタマゴから',   tagBg: '#e8e4ff', tagFg: '#3a2a6a' },
+  hirameki_gold: { name: '金のひらめきシャワー', rgb: '255,190,40',  tag: '👑 大博士のタマゴから', tagBg: '#fff3c4', tagFg: '#6a4a00' },
+};
+// つぶ8こ。いつも絵のいちばん上から出て、消える位置だけランダム（半分は下まで、半分は6〜7割）。
+//   落ちる速さは全部同じ。画面の外では止める。トップレベル定義（App内で作り直さない）
+const HiramekiShower = ({ styleId, n = 8 }) => {
+  const st = MON_STYLES[styleId];
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const box = ref.current;
+    if (!box || !st) return;
+    box.innerHTML = '';
+    const H = (box.parentNode && box.parentNode.offsetHeight ? box.parentNode.offsetHeight : 160) + 10;
+    const SPEED = Math.max(28, H / 6); // 1秒に進む距離。大きな絵でも落ちる時間が長すぎないように
+    const roll = (d) => {
+      const r = Math.random() < 0.5 ? 1 : 0.6 + Math.random() * 0.15;
+      const h = Math.round(H * r);
+      d.style.setProperty('--h', h + 'px');
+      d.style.left = (Math.random() * 94) + '%';
+      d.style.animationDuration = (h / SPEED) + 's';
+    };
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('span');
+      d.className = 'hirameki-dot';
+      const sz = 4 + Math.random() * 4;
+      d.style.width = d.style.height = sz + 'px';
+      d.style.background = `radial-gradient(circle, #fff 0 30%, rgba(${st.rgb},.9) 45%, rgba(${st.rgb},0) 70%)`;
+      roll(d);
+      d.style.animationDelay = (Math.random() * 7) + 's';
+      d.addEventListener('animationiteration', () => roll(d));
+      box.appendChild(d);
+    }
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver((es) => es.forEach(e => box.classList.toggle('hirameki-paused', !e.isIntersecting)));
+      io.observe(box);
+    }
+    return () => { if (io) io.disconnect(); box.innerHTML = ''; };
+  }, [styleId, n]);
+  if (!st) return null;
+  return <div ref={ref} className="absolute inset-0 pointer-events-none overflow-hidden z-10" aria-hidden="true" />;
+};
+const MonStyleTag = ({ styleId, small = false }) => {
+  const st = MON_STYLES[styleId];
+  if (!st) return null;
+  return (
+    <span className={`inline-block rounded-full font-black leading-none ${small ? 'text-[8px] px-1.5 py-0.5' : 'text-xs px-3 py-1'}`}
+      style={{ background: st.tagBg, color: st.tagFg }}>{st.tag}</span>
+  );
+};
+
 const RarityFrame = ({ rarity, radius = 13 }) => {
   if (!rarity || rarity < 5) return null;
   const rd = typeof radius === 'number' ? `${radius}px` : radius;
@@ -2498,11 +2563,12 @@ const adjustRarityByDifficulty = (rarity, difficulty = 'normal') => {
 };
 
 // 排出確率: 難易度に応じて変動
-const gachaRoll = (guaranteeRare = false, difficulty = 'normal') => {
-  const rarity = rollRarityByDifficulty(difficulty, guaranteeRare);
+const gachaRoll = (guaranteeRare = false, difficulty = 'normal', minRarity = 0, monOnly = false) => {
+  // v2.115.0: 博士のお祝いガチャ用。minRarity 以上を確定、monOnly なら必ず石モン
+  const rarity = Math.max(rollRarityByDifficulty(difficulty, guaranteeRare), minRarity || 0);
 
   // 50%でモン、50%で装備 (★1は70%モン)
-  const isEquip = rarity === 1 ? Math.random() < 0.3 : Math.random() < 0.5;
+  const isEquip = monOnly ? false : (rarity === 1 ? Math.random() < 0.3 : Math.random() < 0.5);
 
   if (isEquip) {
     const pool = Object.values(EQUIPMENT).filter(e => e.rarity === rarity && !e.secret);
@@ -3207,7 +3273,10 @@ function CollectionView({ collection, collectionFilter, collectionSort, collecti
                         <span className="text-[9px] font-black text-white/90">{m.imageForce ? '作成中' : m.egg ? 'あさ うまれる' : m.imageBirth ? 'もうすぐ誕生' : 'しんかちゅう'}</span>
                       </div>
                     ) : m.imageDataUrl ? (
-                      <MonThumb mon={m} className="w-full h-24 object-cover" />
+                      <>
+                        <MonThumb mon={m} className="w-full h-24 object-cover" />
+                        {m.style && <HiramekiShower styleId={m.style} n={8} />}
+                      </>
                     ) : (
                       <div className="w-full h-24 flex items-center justify-center" style={{ background: `${t.dark}33` }}><span className="text-4xl"><Emo e={t.emoji} /></span></div>
                     )}
@@ -3226,6 +3295,7 @@ function CollectionView({ collection, collectionFilter, collectionSort, collecti
                     )}
                   </div>
                   <div className="p-1.5 bg-white/95">
+                    {m.style && <div className="mb-0.5"><MonStyleTag styleId={m.style} small /></div>}
                     <div className="font-black text-xs text-gray-800 truncate">{m.name}</div>
                     <div className="flex items-center justify-between mt-1 gap-1">
                       <span className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-black text-[10px] text-white"
@@ -4012,6 +4082,7 @@ function IshimonZukan() {
   const [showEquip, setShowEquip] = useState(null);
   const [equipTab, setEquipTab] = useState('sword'); // 装備画面のタブ（App側に保持＝再描画で戻らない）
   const [showQuotaOver, setShowQuotaOver] = useState(false);
+  const [hakaseGift, setHakaseGift] = useState(null); // v2.115.0: 博士のお祝い（もらったものの一覧）
   const [loginNudge, setLoginNudge] = useState(null);     // v2.113.0: ログインのおすすめ（理由: n3/n10/n30/rare/cap/badge）
   const [pendingNudge, setPendingNudge] = useState(null); // v2.113.0: 誕生の演出が終わってから出すために待たせる // 1日の枠オーバー時のやさしい画面
   const [showShareCard, setShowShareCard] = useState(null); // v2.16.0: シェアカード表示用
@@ -4670,12 +4741,39 @@ function IshimonZukan() {
       ...p,
       titles: [...new Set([...(p.titles || []), ...newlyGranted])],
     };
+    // v2.115.0: 石の図鑑の博士称号のお祝い（1回だけ）
+    const gifts = [];
+    if (newlyGranted.includes('zukan_hakase_3')) {
+      updated.specialGacha = [...(updated.specialGacha || []), 3];
+      gifts.push({ icon: '🎁', text: '★3以上の石モン かくていガチャ 1かい' });
+    }
+    if (newlyGranted.includes('zukan_hakase_10')) {
+      updated.nextStyle = 'hirameki';
+      gifts.push({ icon: '🥚', text: '博士のタマゴ（つぎに撮った石から「ひらめきシャワー」の石モンが生まれる）' });
+    }
+    if (newlyGranted.includes('zukan_hakase_25')) {
+      updated.nextStyle = 'hirameki_gold';
+      updated.specialGacha = [...(updated.specialGacha || []), 4];
+      gifts.push({ icon: '🥚', text: '大博士のタマゴ（つぎに撮った石から「金のひらめきシャワー」の石モンが生まれる）' });
+      gifts.push({ icon: '🎁', text: '★4以上の石モン かくていガチャ 1かい' });
+    }
+    if (gifts.length) setTimeout(() => setHakaseGift(gifts), 1200);
     setPlayer(updated);
     savePlayer(updated);
     // モーダル表示（新規獲得した称号オブジェクトの配列）
     const titleObjs = newlyGranted.map(id => getTitleById(id)).filter(Boolean);
     setNewTitleAlert({ titles: titleObjs });
   };
+  // v2.115.0: 博士のタマゴを使ったら消す（1回だけ）
+  const useNextStyle = () => {
+    setPlayer(prev => {
+      if (!prev.nextStyle) return prev;
+      const np = { ...prev, nextStyle: null };
+      savePlayer(np);
+      return np;
+    });
+  };
+
   // v2.114.0: 石の図鑑の博士バッジで称号。ゲームを開いたときと、図鑑から戻ってきたときに見る
   const _grantRef = useRef(null);
   _grantRef.current = () => grantTitlesIfAny('tick');
@@ -4781,10 +4879,14 @@ function IshimonZukan() {
     window._devCoopMode = !!settings.devCoopMode;
   }, [settings.devCoopMode]);
 
-  const doGacha = async (count, useGems = false) => {
-    window.ga4.event('gacha', { count, useGems, gachaCards: player.gachaCards });
+  const doGacha = async (count, useGems = false, special = null) => {
+    // v2.115.0: special = { minRarity }（博士のお祝いガチャ。カードも石も使わない・必ず石モン）
+    window.ga4.event('gacha', { count, useGems, gachaCards: player.gachaCards, special: special ? special.minRarity : 0 });
     const cost = count === 10 ? 500 : 50;
-    if (useGems) {
+    if (special) {
+      // 券を持っているかだけ確かめる
+      if (!(player.specialGacha || []).includes(special.minRarity)) return;
+    } else if (useGems) {
       if ((player.gems || 0) < cost) { setError('きらめき石が足りません！'); return; }
     } else {
       if ((player.gachaCards || 0) < count) { setError('ガチャカードが足りません！'); return; }
@@ -4809,7 +4911,7 @@ function IshimonZukan() {
     }
 
     // 設定で有効なら確認ダイアログを表示
-    if (settings.confirmGacha) {
+    if (settings.confirmGacha && !special) {
       const costLabel = useGems ? `きらめき石 ${cost}個` : `ガチャカード ${count}枚`;
       const ok = window.confirm(`${count === 10 ? '10連' : '1回'}ガチャを引きますか？\n消費: ${costLabel}`);
       if (!ok) return;
@@ -4817,7 +4919,9 @@ function IshimonZukan() {
 
     // 10連は最後の1枚がレア以上保証
     const results = Array.from({ length: count }, (_, i) =>
-      gachaRoll(count === 10 && i === count - 1, settings.difficulty)
+      special
+        ? gachaRoll(false, settings.difficulty, special.minRarity, true)
+        : gachaRoll(count === 10 && i === count - 1, settings.difficulty)
     ).map(r => ({ ...r, revealed: false }));
 
     setGachaResults(results);
@@ -4825,6 +4929,15 @@ function IshimonZukan() {
 
     // プレイヤーのカード/石消費
     setPlayer(prev => {
+      if (special) {
+        // 券を1枚だけ使う
+        const list = [...(prev.specialGacha || [])];
+        const at = list.indexOf(special.minRarity);
+        if (at >= 0) list.splice(at, 1);
+        const updated = { ...prev, specialGacha: list };
+        savePlayer(updated);
+        return updated;
+      }
       const updated = {
         ...prev,
         gachaCards: useGems ? (prev.gachaCards || 0) : Math.max(0, (prev.gachaCards || 0) - count),
@@ -5335,6 +5448,7 @@ function IshimonZukan() {
         imageSeed: imgSeed,   // テイスト記録用
         imagePrompt: imgPrompt, // テイスト記録用
         needsImageRegen: !aiImage, // AI画像未取得フラグ
+        ...(player.nextStyle && MON_STYLES[player.nextStyle] ? { style: player.nextStyle } : {}), // v2.115.0: 博士のタマゴ
         ...((_asEgg || (!aiImage && budgetOver())) ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
       };
             if (window._gmark) window._gmark('完了');
@@ -5353,6 +5467,7 @@ function IshimonZukan() {
       const updated = [entry, ...collection];
       setCollection(updated);
       saveCollection(updated); // 保存は裏で実行（UIを待たせない）。Replicate完了後の待ち対策。
+      if (entry.style) useNextStyle(); // v2.115.0: 博士のタマゴを使った
       addPlayerExp(15 + (entry.rarity || 1) * 5); // v2.45.0: 石モン作成でプレイヤーEXP（★で増量）
       grantPlaceReward(entry, collection); // v2.62.0: 初めて塗った市区町村/県のごほうび
       if (!entry.needsImageRegen && !entry.egg) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
@@ -5402,6 +5517,7 @@ function IshimonZukan() {
           imageSeed: imgSeed,
           needsImageRegen: !aiImage,
           imagePrompt: imgPrompt,
+        ...(player.nextStyle && MON_STYLES[player.nextStyle] ? { style: player.nextStyle } : {}), // v2.115.0: 博士のタマゴ
         ...((_asEgg || (!aiImage && budgetOver())) ? { imagePending: true, imageBirth: true, egg: true, eggHatchAt: nextEggHatchAt(), imagePendingAt: Date.now(), needsImageRegen: false } : {}), // v2.110.0: タマゴ / v2.111.0: 描く途中で予算切れでもタマゴ
         };
         if (entry.egg) {
@@ -5414,6 +5530,7 @@ function IshimonZukan() {
         const updated = [entry, ...collection];
         setCollection(updated);
         await saveCollection(updated);
+        if (entry.style) useNextStyle(); // v2.115.0: 博士のタマゴを使った
         if (!entry.needsImageRegen && !entry.egg) collectDevSample(entry); // v2.34.0: 本物画像が間に合った時だけ収集（ダミーは送らない）
         updateMission('capture');
         grantTitlesIfAny('photo', { mon: entry }, null, updated);
@@ -6682,6 +6799,15 @@ function IshimonZukan() {
         {/* ガチャボタン */}
         {gachaPhase === 'idle' && (
           <div className="w-full space-y-3 mb-4">
+            {/* v2.115.0: 博士のお祝いガチャ（石の図鑑の称号の特典） */}
+            {[...new Set(player.specialGacha || [])].sort((a, b) => b - a).map(minR => (
+              <button key={'sp' + minR} onClick={() => doGacha(1, false, { minRarity: minR })}
+                className="w-full p-4 rounded-2xl font-black active:scale-95 transition-transform"
+                style={{ background: 'linear-gradient(135deg, #FFE066, #FFB000)', border: '3px solid #fff', boxShadow: '0 5px 0 #B8860B', color: '#4a2a00' }}>
+                <div className="text-lg">🎁 博士のお祝いガチャ</div>
+                <div className="text-xs font-bold">★{minR}以上の石モン かくてい！（あと {(player.specialGacha || []).filter(x => x === minR).length}かい）</div>
+              </button>
+            ))}
             {/* カードで1回 */}
             <button
               onClick={() => cards > 0 && doGacha(1, false)}
@@ -9169,6 +9295,9 @@ function IshimonZukan() {
               {!(evolvingImageId === mon.id || mon.imagePending) && (
                 <RarityFrame rarity={mon.rarity} radius={16} />
               )}
+              {mon.style && !(evolvingImageId === mon.id || mon.imagePending) && (
+                <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"><HiramekiShower styleId={mon.style} n={8} /></div>
+              )}
               {(evolvingImageId === mon.id || mon.imagePending) && (
                 <div className="absolute inset-0 rounded-2xl flex flex-col items-center justify-center gap-2"
                   style={{ background: 'rgba(0,0,0,0.72)', border: '2px solid #FFD700' }}>
@@ -9195,6 +9324,7 @@ function IshimonZukan() {
             </div>
           )}
               <div className={`text-center mb-2 ${bAnim('im-rise', 480).className || ''}`} style={bAnim('im-rise', 480).style}>
+                {mon.style && <div className="mb-1"><MonStyleTag styleId={mon.style} /></div>}
                 {/* v2.89.0: ★5だけ名前を金色に。バッジを足さずに格を示す */}
                 <h2 className="text-4xl font-black tracking-wider"
                   style={mon.rarity >= 5
@@ -11617,6 +11747,33 @@ function IshimonZukan() {
                 className="w-full text-purple-900 font-black text-base py-3 rounded-full active:scale-95"
                 style={{ background: 'linear-gradient(135deg, #FFE066, #FFD700)' }}>おやすみ 🌟</button>
             </div>
+          </div>
+        </div>
+      )}
+      {/* v2.115.0: 博士のお祝い */}
+      {hakaseGift && !showOnboarding && !showConsent && (
+        <div className="fixed inset-0 z-[86] flex items-center justify-center p-6" style={{ background: 'rgba(18,14,28,0.8)' }}
+          onClick={() => setHakaseGift(null)}>
+          <div className="w-full max-w-xs rounded-3xl p-6 text-center"
+            style={{ background: 'linear-gradient(160deg, #3b2f6b 0%, #5b3a8c 100%)', border: '3px solid #FFE066', boxShadow: '0 14px 44px rgba(0,0,0,0.55)' }}
+            onClick={e => e.stopPropagation()}>
+            <div className="text-6xl mb-2">🎓</div>
+            <div className="text-white font-black text-xl mb-1">博士のお祝い！</div>
+            <div className="text-white/85 font-bold text-sm mb-3">石の図鑑の博士クイズ、よくがんばったね。</div>
+            <div className="space-y-2 mb-4 text-left">
+              {hakaseGift.map((g, i) => (
+                <div key={i} className="rounded-2xl px-3 py-2 flex gap-2 items-start" style={{ background: 'rgba(255,255,255,0.12)', border: '1.5px solid rgba(255,255,255,0.25)' }}>
+                  <span className="text-xl leading-none">{g.icon}</span>
+                  <span className="text-white text-xs font-bold leading-relaxed">{g.text}</span>
+                </div>
+              ))}
+            </div>
+            {(player.specialGacha || []).length > 0 && (
+              <button onClick={() => { setHakaseGift(null); setSelected(null); setView('gacha'); }}
+                className="w-full text-purple-900 font-black text-base py-3 rounded-full active:scale-95 mb-2"
+                style={{ background: 'linear-gradient(135deg, #FFE066, #FFD700)' }}>🎁 お祝いガチャを ひく</button>
+            )}
+            <button onClick={() => setHakaseGift(null)} className="w-full text-white/80 font-black text-sm py-2 active:scale-95">とじる</button>
           </div>
         </div>
       )}
