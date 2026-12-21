@@ -403,3 +403,17 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .ss-icon { font-size: 18px; }
 .ss-box input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 16px; font-weight: 700; color: #2a0a4a; background: transparent; }
 .stone-none { margin: 0 0 28px; padding: 14px 16px; border-radius: 16px; background: #fff8db; border: 1.5px solid #ffe08a; font-size: 14px; font-weight: 700; color: #5a4300; }
+
+/* ---------- 博士のひみつ（stones.py の himitsu） ---------- */
+.himitsu .hm-lead { margin: -4px 0 12px; font-size: 14px; color: #5a4d6b; font-weight: 700; }
+.himitsu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.himitsu-card { border-radius: 18px; padding: 14px 16px 12px; border: 2px solid transparent; }
+.himitsu-name { background: #eef6ff; border-color: #bcd9fb; }
+.himitsu-life { background: #f0faef; border-color: #bfe5bb; }
+.himitsu-record { background: #fff6e0; border-color: #ffd98a; }
+.hm-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.hm-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.hm-label { font-size: 12px; font-weight: 900; letter-spacing: .04em; color: #5a4d6b; }
+.hm-title { font-size: 17px; font-weight: 900; color: #2a0a4a; line-height: 1.45; margin-bottom: 4px; }
+.hm-text { font-size: 14px; line-height: 1.8; color: #333; margin: 0 0 8px; }
+.hm-src { font-size: 11px; color: #888; margin: 0; line-height: 1.6; }
