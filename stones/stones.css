@@ -464,3 +464,22 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 
 .qz-gift { font-size: 13px; font-weight: 700; color: #4b2fa8; background: #f1edff; border: 1.5px solid #d6ccff; border-radius: 14px; padding: 8px 12px; margin: -6px 0 14px; line-height: 1.7; }
 .badge-summary { margin-top: 14px; }
+
+/* ===== 博士バッジ スタンプ帳 ===== */
+.badge-summary { max-width: 640px; }
+.badge-summary .bs-head { min-height: 58px; }
+.st-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 2px; margin-top: 12px; padding: 14px 4px 10px; border-radius: 14px; background: #fff; border: 1.5px dashed #f2cf6b; }
+@media (min-width: 560px) { .st-board { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.st-slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: #9a8a60; }
+.st-circle { position: relative; width: 56px; height: 56px; border-radius: 50%; border: 2px dashed #e3cf95; background: #fffaea; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.st-circle img, .st-circle .st-rock { display: none; }
+.st-q { font-size: 24px; font-weight: 900; color: #e3cf95; }
+.st-medal { display: none; position: absolute; right: -2px; bottom: -2px; font-size: 22px; line-height: 1; }
+.st-name { max-width: 100%; font-size: 10.5px; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap; letter-spacing: -0.04em; }
+.st-slot.got { color: #4a3500; }
+.st-slot.got .st-circle { border: 3px solid #ff7a3d; background: #fff; overflow: visible; transform: rotate(-6deg); }
+.st-slot.got .st-circle img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.st-slot.got .st-circle .st-rock { display: block; font-size: 28px; }
+.st-slot.got .st-q { display: none; }
+.st-slot.got .st-medal { display: block; transform: rotate(6deg); }
+.badge-summary.complete .st-board { border-style: solid; border-color: #ffb347; background: #fffdf3; }

@@ -428,7 +428,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=1" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=2" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -472,6 +472,25 @@ def card_html(sid, desc=None, extra_search="", indent="      "):
 {i}    <div class="sc-desc">{esc(desc)}</div>
 {i}  </div>
 {i}</a>"""
+
+
+def stamp_html(ids):
+    """博士バッジのスタンプ帳。クイズのある石を枠で並べ、quiz.js が持っているバッジに got を付ける。
+    """
+    out = []
+    for sid in ids:
+        st = ALL[sid]
+        label = st.get("yomi") if has_kanji(st["name"]) and st.get("yomi") else st["name"]
+        if "<img" in thumb_html(sid):
+            img = f'<img src="/images/stones/thumb/{sid}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
+        else:
+            img = '<span class="st-rock">🪨</span>'
+        out.append(
+            f'      <a class="st-slot" href="/stones/{sid}.html#quiz" data-sid="{sid}" aria-label="{esc(st["name"])}のクイズ">'
+            f'<span class="st-circle"><span class="st-q" aria-hidden="true">？</span>{img}'
+            f'<span class="st-medal" aria-hidden="true">🎖️</span></span>'
+            f'<span class="st-name">{esc(label)}</span></a>')
+    return '    <div class="st-board">\n' + "\n".join(out) + "\n    </div>"
 
 
 def search_html(ids):
@@ -519,8 +538,11 @@ def build_index():
   </section>""")
     all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
     quiz_total = sum(1 for i in all_ids if ALL[i].get("quiz"))
-    badge = HK_BANNER.replace('href="/stones/"', 'href="#igneous"').replace('クイズにちょうせん →', 'クイズへ ↓') + f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}" hidden></div>
-  <script src="/stones/quiz.js?v=1" defer></script>
+    badge = HK_BANNER.replace('href="/stones/"', 'href="#igneous"').replace('クイズにちょうせん →', 'クイズへ ↓') + f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}">
+    <div class="bs-head"></div>
+{stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
+  </div>
+  <script src="/stones/quiz.js?v=2" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"

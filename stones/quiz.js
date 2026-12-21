@@ -54,7 +54,7 @@
           '<div class="qz-win-n">あつめたバッジ：<strong>' + n + 'こ</strong></div>' +
           '<div class="qz-win-l">' + levelLine(n) + '</div>' +
           (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ（<a href="/game/">ゲームを開く</a>）</div>' : '') +
-          '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
+          '<div class="qz-win-a"><a href="/stones/#badge-summary">スタンプ帳を見る・ほかの石もちょうせん →</a></div>';
         if (isNew) gtagEv('zukan_badge', { stone: sid, total: n });
       } else {
         result.className = 'qz-result qz-lose';
@@ -97,16 +97,24 @@
     });
   }
 
-  // ===== 一覧ページ：バッジの数と、持っている石のしるし =====
+  // ===== 一覧ページ：スタンプ帳（集めた数・まだの数）と、持っている石のしるし =====
   var sum = document.getElementById('badge-summary');
   if (sum) {
-    var b = load(), n = count(b), total = sum.getAttribute('data-total');
-    sum.innerHTML = n === 0
-      ? '<div class="bs-t">🎖️ 博士バッジを集めよう</div><div class="bs-s">石のページのいちばん下の「博士クイズ」に3問ぜんぶ正解すると、その石のバッジがもらえるよ。いま <strong>' + total + '種類</strong> の石でちょうせんできます。</div>'
-      : '<div class="bs-t">🎖️ あつめたバッジ <strong>' + n + '</strong> / ' + total + 'こ</div>' +
-        '<div class="bs-bar"><span style="width:' + Math.min(100, Math.round(n / total * 100)) + '%"></span></div>' +
-        '<div class="bs-s">' + levelLine(n) + '</div>';
-    sum.hidden = false;
+    var b = load(), slots = sum.querySelectorAll('.st-slot'), total = slots.length, n = 0;
+    slots.forEach(function (s) {
+      if (b[s.getAttribute('data-sid')]) { s.classList.add('got'); n++; }
+    });
+    var rest = total - n, head = sum.querySelector('.bs-head');
+    var t = n === total
+      ? '<div class="bs-t">🏆 コンプリート！ <strong>' + n + '</strong> / ' + total + 'こ</div>'
+      : '<div class="bs-t">🎖️ 博士バッジ スタンプ帳 <strong>' + n + '</strong> / ' + total + 'こ</div>';
+    var s2 = n === 0
+      ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
+      : n === total ? 'ぜんぶの石のバッジを集めたよ！ 新しい石がふえたら、またちょうせんしてね。'
+      : 'あと <strong>' + rest + 'こ</strong> でコンプリート！';
+    head.innerHTML = t + '<div class="bs-bar"><span style="width:' + Math.round(n / total * 100) + '%"></span></div>' +
+      '<div class="bs-s">' + s2 + (n > 0 ? '<br>' + levelLine(n) : '') + '</div>';
+    if (n === total) sum.classList.add('complete');
     document.querySelectorAll('.stone-card').forEach(function (c) {
       var m = (c.getAttribute('href') || '').match(/\/stones\/([\w-]+)\.html/);
       if (m && b[m[1]]) c.classList.add('has-badge');
