@@ -1,4 +1,4 @@
-/*ISHIMON-KEY:paddlx-568697*/
+/*ISHIMON-KEY:1livj2g-568877*/
 function _extends(){return _extends=Object.assign?Object.assign.bind():function(n){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var r in t)({}).hasOwnProperty.call(t,r)&&(n[r]=t[r]);}return n;},_extends.apply(null,arguments);}const{useState,useEffect,useRef,useMemo,useCallback,Fragment}=React;// アプリバージョン（設定画面・キャッシュバスト等で使用）
 // ===== スライドショー用石モン画像（base64埋め込み） =====
 const SLIDE_IMGS={mon1:"/images/mon2.webp",mon2:"/images/mon6.webp",mon3:"/images/mon3.webp",fire:"/images/mon4.webp"};// ===== 出会いマップ：都道府県→地方（v2.50.0・座標は保存しない＝市区町村どまり）=====
@@ -6,7 +6,7 @@ const ISHIMON_REGIONS={'北海道':['北海道'],'東北':['青森県','岩手�
 const ISHIMON_PREF_CODE={'北海道':'01','青森県':'02','岩手県':'03','宮城県':'04','秋田県':'05','山形県':'06','福島県':'07','茨城県':'08','栃木県':'09','群馬県':'10','埼玉県':'11','千葉県':'12','東京都':'13','神奈川県':'14','新潟県':'15','富山県':'16','石川県':'17','福井県':'18','山梨県':'19','長野県':'20','岐阜県':'21','静岡県':'22','愛知県':'23','三重県':'24','滋賀県':'25','京都府':'26','大阪府':'27','兵庫県':'28','奈良県':'29','和歌山県':'30','鳥取県':'31','島根県':'32','岡山県':'33','広島県':'34','山口県':'35','徳島県':'36','香川県':'37','愛媛県':'38','高知県':'39','福岡県':'40','佐賀県':'41','長崎県':'42','熊本県':'43','大分県':'44','宮崎県':'45','鹿児島県':'46','沖縄県':'47'};// v2.52.0: 県名→JISコード（市区町村geojson遅延ロード用）
 const ISHIMON_PREF_MUNI_TOTAL={'北海道':184,'青森県':40,'岩手県':33,'宮城県':35,'秋田県':25,'山形県':35,'福島県':59,'茨城県':44,'栃木県':25,'群馬県':35,'埼玉県':63,'千葉県':54,'東京都':62,'神奈川県':33,'新潟県':30,'富山県':15,'石川県':19,'福井県':17,'山梨県':27,'長野県':77,'岐阜県':42,'静岡県':35,'愛知県':54,'三重県':29,'滋賀県':19,'京都府':26,'大阪府':43,'兵庫県':41,'奈良県':39,'和歌山県':30,'鳥取県':19,'島根県':19,'岡山県':27,'広島県':23,'山口県':19,'徳島県':24,'香川県':17,'愛媛県':20,'高知県':34,'福岡県':60,'佐賀県':20,'長崎県':21,'熊本県':45,'大分県':18,'宮崎県':26,'鹿児島県':43,'沖縄県':41};// v2.53.0: 県別の総市区町村数（県コンプ判定の分母）
 const parsePrefecture=name=>{if(!name||typeof name!=='string')return null;const parts=name.split(/[・,、\s]+/).map(s=>s.trim()).filter(Boolean);for(const p of parts){if(ISHIMON_ALL_PREFS.indexOf(p)>=0)return p;}for(const pref of ISHIMON_ALL_PREFS){if(name.indexOf(pref)>=0)return pref;}return null;};const parseMunicipality=name=>{if(!name||typeof name!=='string')return null;const parts=name.split(/[・,、\s]+/).map(s=>s.trim()).filter(Boolean);for(const p of parts){if(ISHIMON_ALL_PREFS.indexOf(p)<0&&p)return p;}return null;};// v2.50.2: 表示用に「県 市」順へ整形（古いデータも揃える）
-const formatPlace=name=>{const pref=parsePrefecture(name);const muni=parseMunicipality(name);if(pref&&muni)return pref+' '+muni;return pref||name||'';};const APP_VERSION='2.112.0';// v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const formatPlace=name=>{const pref=parsePrefecture(name);const muni=parseMunicipality(name);if(pref&&muni)return pref+' '+muni;return pref||name||'';};const APP_VERSION='2.112.1';// v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA=true;// §3: ベータ版フラグ
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
 // 本文に重要な変更があった場合のみインクリメント。軽微な誤字修正はバージョンを上げない。
@@ -396,7 +396,8 @@ if(localVal){await _fsSet(key,localVal);console.log(`[Auth] localStorageからFi
 //   GitHub Pages ホスティングのため Firebase Hosting カスタムドメイン経由の
 //   回避策も使えない。よって signInWithPopup に切り替え。
 const signInWithGoogle=async()=>{if(!window._firebase)return;setAuthLoading(true);window.ga4.event('login_attempt');try{// ログイン前に現在のデータをlocalStorageに保存（念のため）
-try{localStorage.setItem('ishimon-player-v3',JSON.stringify(player));_lsSetCollection(collection);}catch(_){}const{auth,provider,signInWithPopup}=window._firebase;console.log('[Auth] ポップアップログイン成功:',result.user.uid);// バグ修正(v2.9.1): ログイン成功後にリロードしてデータを完全にロードし直す。
+try{localStorage.setItem('ishimon-player-v3',JSON.stringify(player));_lsSetCollection(collection);}catch(_){}const{auth,provider,signInWithPopup}=window._firebase;// v2.112.1: v2.67.0 でこの1行が消え、ログインが必ず失敗していた（result が未定義）
+const result=await signInWithPopup(auth,provider);console.log('[Auth] ポップアップログイン成功:',result.user.uid);// バグ修正(v2.9.1): ログイン成功後にリロードしてデータを完全にロードし直す。
 //   旧コードはログイン後 onAuthStateChanged が再発火しても、
 //   `if (!authResolved)` の分岐で Firestore 同期がスキップされていた。
 //   結果、firebaseUser（名前・アイコン）は更新されるが、
