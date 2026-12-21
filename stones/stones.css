@@ -162,7 +162,17 @@ h2,
 .compare-table tbody th {
   color: #2a0a4a;
   font-weight: 700;
-  white-space: nowrap;
+}
+/* スマホで1列目の長い名前が横に広がり、ほかの列が2文字幅につぶれていたのを直す（2026-12-21）
+   列の幅を 3割・3.5割・3.5割 に固定し、長い名前は折り返す */
+.compare-table { table-layout: fixed; }
+.compare-table th:first-child,
+.compare-table td:first-child { width: 30%; }
+.compare-table th,
+.compare-table td { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .compare-table th,
+  .compare-table td { padding: 8px 7px; font-size: 14px; line-height: 1.6; }
 }
 
 /* ---------- 注意ボックス ---------- */
