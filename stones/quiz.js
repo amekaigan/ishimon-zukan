@@ -111,6 +111,15 @@
       card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
       if (done) card.classList.add('complete');
     });
+    // 台紙のタブ。いつもは1まいめ、1まいめをコンプリートしたら2まいめを開く
+    var cards = sum.querySelectorAll('.st-card'), tabs = sum.querySelectorAll('.st-tab');
+    function showCard(no) {
+      cards.forEach(function (c) { c.hidden = c.getAttribute('data-card') !== String(no); });
+      tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === String(no)); });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { showCard(t.getAttribute('data-tab')); }); });
+    var first = sum.querySelector('.st-card[data-card="1"]');
+    if (first && first.classList.contains('complete')) showCard(2);
     var head = sum.querySelector('.bs-head');
     head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
       '<div class="bs-s">' + (n === 0

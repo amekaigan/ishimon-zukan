@@ -428,7 +428,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=3" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=4" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -509,15 +509,18 @@ def stamp_html(quiz_ids):
             slots.append('        <span class="st-slot st-soon"><span class="st-circle"><span class="st-q" aria-hidden="true">？</span></span><span class="st-name">もうすぐ</span></span>')
         soon = c["size"] - len(ids)
         soon_html = f'<div class="st-note">あと{soon}この石のクイズを、これから足していくよ</div>' if soon else ""
-        out.append(f'''    <div class="st-card" data-card="{c['no']}" data-size="{c['size']}" data-title="{c['title']}" data-icon="{c['icon']}">
-      <div class="st-card-h"><span class="st-card-no">{c['no']}まいめ</span><span class="st-card-t">{c['icon']} {c['title']}</span><span class="st-card-n"></span></div>
+        out.append(f'''    <div class="st-card" data-card="{c['no']}"{'' if c['no'] == 1 else ' hidden'} data-size="{c['size']}" data-title="{c['title']}" data-icon="{c['icon']}">
+      <div class="st-card-h"><span class="st-card-t">{c['icon']} {c['title']}</span><span class="st-card-n"></span></div>
       <div class="st-card-g">ぜんぶおすと「{c['title']}」＆ゲームで<strong>{c['gift']}</strong></div>
       <div class="st-board">
 {chr(10).join(slots)}
       </div>
       {soon_html}
     </div>''')
-    return "\n".join(out)
+    tabs = "".join(
+        f'<button type="button" class="st-tab{" on" if c["no"] == 1 else ""}" data-tab="{c["no"]}">{c["icon"]} {c["no"]}まいめ</button>'
+        for c in STAMP_CARDS)
+    return f'    <div class="st-tabs" role="tablist">{tabs}</div>\n' + "\n".join(out)
 
 
 def search_html(ids):
@@ -569,7 +572,7 @@ def build_index():
     <div class="bs-head"></div>
 {stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
   </div>
-  <script src="/stones/quiz.js?v=3" defer></script>
+  <script src="/stones/quiz.js?v=4" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"

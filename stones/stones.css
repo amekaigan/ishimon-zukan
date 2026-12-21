@@ -500,3 +500,9 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .st-card-g strong { white-space: nowrap; }
 .st-card-h { flex-wrap: wrap; gap: 6px; }
 .st-card.complete .st-card-n { font-size: 13px; color: #ff6b35; }
+.st-tabs { display: flex; gap: 6px; margin-top: 12px; }
+.st-tab { font: inherit; font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #f2cf6b; background: #fffaea; color: #a8873a; cursor: pointer; }
+.st-tab.on { background: #ff9a3d; border-color: #ff9a3d; color: #fff; }
+.st-tabs + .st-card { margin-top: 8px; }
+.st-card[hidden] { display: none; }
+.st-tabs ~ .st-card { margin-top: 8px; }
