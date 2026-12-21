@@ -12,8 +12,8 @@ CATEGORIES = [
 
 # 手書きページ（一覧・関連リンク用）
 HANDMADE = {
-    "chert": dict(name="チャート", cat="sedimentary", card="赤や緑でつるっとした、とてもかたい石"),
-    "quartz": dict(name="石英", cat="mineral", card="河原や海岸の、白くてツヤのある石"),
+    "chert": dict(name="チャート", yomi="ちゃーと", cat="sedimentary", card="赤や緑でつるっとした、とてもかたい石"),
+    "quartz": dict(name="石英", yomi="せきえい", cat="mineral", card="河原や海岸の、白くてツヤのある石"),
 }
 
 RIVER_CAUTION = ("⚠️ 石を拾うときの注意", [

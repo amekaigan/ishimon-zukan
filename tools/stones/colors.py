@@ -38,7 +38,7 @@ TITLE = "拾った石は何？色からさがす石の見分け方｜石の図�
 DESC = "河原や海岸で拾った石を、白・黒・緑・赤・透明など色からさがせる図鑑です。似た色の石の見分け方と、くわしいページへのリンクつき。わからなければ撮ってみよう。"
 
 
-def build_colors(ROOT, ALL, thumb_html, date):
+def build_colors(ROOT, ALL, card_html, search_html, ordered_ids, CATEGORIES, date):
     def esc(t):
         return html.escape(t, quote=True)
 
@@ -47,6 +47,9 @@ def build_colors(ROOT, ALL, thumb_html, date):
         if "data" in st:
             return dict(st["data"]).get("色", st.get("card", ""))
         return st.get("card", "")
+
+    groups = ordered_ids()
+    all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
 
     chips = "\n".join(
         f'      <a class="color-chip" href="#{a}"><span class="color-dot" style="background:{sw}"></span>{label.replace("の石", "")}</a>'
@@ -58,14 +61,8 @@ def build_colors(ROOT, ALL, thumb_html, date):
         for sid in ids:
             if sid not in ALL:
                 continue
-            cards.append(f"""      <a class="stone-card" href="/stones/{sid}.html">
-        <div class="sc-thumb">{thumb_html(sid)}</div>
-        <div class="sc-body">
-          <div class="sc-name">{ALL[sid]['name']}</div>
-          <div class="sc-desc">{esc(color_text(sid))}</div>
-        </div>
-      </a>""")
-        sections.append(f"""  <section id="{a}" class="color-section">
+            cards.append(card_html(sid, desc=color_text(sid)))
+        sections.append(f"""  <section id="{a}" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:{sw}"></span>{label}</h2>
     <p class="color-hint">{hint}</p>
     <div class="stone-grid">
@@ -174,7 +171,9 @@ def build_colors(ROOT, ALL, thumb_html, date):
 {chips}
   </nav>
 
-  <div class="tip-row">
+{search_html(all_ids)}
+
+  <div class="tip-row" data-hide-on-search>
     <div class="tip"><span class="tip-icon">💧</span>ぬらすと本当の色や模様がよく見える</div>
     <div class="tip"><span class="tip-icon">🔦</span>光にかざすと透けるかがわかる</div>
     <div class="tip"><span class="tip-icon">🧲</span>黒い石は磁石にくっつくか試す</div>
