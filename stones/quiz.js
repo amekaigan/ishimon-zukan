@@ -4,7 +4,7 @@
   var KEY = 'ishimon-zukan-badges';
   var LEVELS = [
     { n: 25, name: '大博士', icon: '👑' },
-    { n: 10, name: '石博士', icon: '🎓' },
+    { n: 12, name: '石博士', icon: '🎓' },
     { n: 3, name: '石博士 見習い', icon: '🔰' }
   ];
   function load() {
@@ -54,7 +54,7 @@
           '<div class="qz-win-n">あつめたバッジ：<strong>' + n + 'こ</strong></div>' +
           '<div class="qz-win-l">' + levelLine(n) + '</div>' +
           (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ（<a href="/game/">ゲームを開く</a>）</div>' : '') +
-          '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
+          '<div class="qz-win-a"><a href="/stones/#badge-summary">スタンプ帳を見る・ほかの石もちょうせん →</a></div>';
         if (isNew) gtagEv('zukan_badge', { stone: sid, total: n });
       } else {
         result.className = 'qz-result qz-lose';
@@ -97,16 +97,35 @@
     });
   }
 
-  // ===== 一覧ページ：バッジの数と、持っている石のしるし =====
+  // ===== 一覧ページ：スタンプ帳（台紙ごとに、集めた石・まだの石）と、持っている石のしるし =====
+  // 1まいめの台紙（12こ）をぜんぶおすと石博士、2まいめ（13こ）までで大博士（合計25こ）。
   var sum = document.getElementById('badge-summary');
   if (sum) {
-    var b = load(), n = count(b), total = sum.getAttribute('data-total');
-    sum.innerHTML = n === 0
-      ? '<div class="bs-t">🎖️ 博士バッジを集めよう</div><div class="bs-s">石のページのいちばん下の「博士クイズ」に3問ぜんぶ正解すると、その石のバッジがもらえるよ。いま <strong>' + total + '種類</strong> の石でちょうせんできます。</div>'
-      : '<div class="bs-t">🎖️ あつめたバッジ <strong>' + n + '</strong> / ' + total + 'こ</div>' +
-        '<div class="bs-bar"><span style="width:' + Math.min(100, Math.round(n / total * 100)) + '%"></span></div>' +
-        '<div class="bs-s">' + levelLine(n) + '</div>';
-    sum.hidden = false;
+    var b = load(), n = count(b);
+    sum.querySelectorAll('.st-card').forEach(function (card) {
+      var size = +card.getAttribute('data-size'), got = 0;
+      card.querySelectorAll('.st-slot[data-sid]').forEach(function (s) {
+        if (b[s.getAttribute('data-sid')]) { s.classList.add('got'); got++; }
+      });
+      var done = got >= size;
+      card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
+      if (done) card.classList.add('complete');
+    });
+    // 台紙のタブ。いつもは1まいめ。1まいめをコンプリートし、2まいめに石が入っていたら2まいめを開く
+    var cards = sum.querySelectorAll('.st-card'), tabs = sum.querySelectorAll('.st-tab');
+    function showCard(no) {
+      cards.forEach(function (c) { c.hidden = c.getAttribute('data-card') !== String(no); });
+      tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === String(no)); });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { showCard(t.getAttribute('data-tab')); }); });
+    var first = sum.querySelector('.st-card[data-card="1"]');
+    var hasNext = !!sum.querySelector('.st-card[data-card="2"] .st-slot[data-sid]'); // 2まいめにクイズのある石が入ってから
+    if (first && first.classList.contains('complete') && hasNext) showCard(2);
+    var head = sum.querySelector('.bs-head');
+    head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
+      '<div class="bs-s">' + (n === 0
+        ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
+        : 'あつめたバッジ <strong>' + n + 'こ</strong><br>' + levelLine(n)) + '</div>';
     document.querySelectorAll('.stone-card').forEach(function (c) {
       var m = (c.getAttribute('href') || '').match(/\/stones\/([\w-]+)\.html/);
       if (m && b[m[1]]) c.classList.add('has-badge');
