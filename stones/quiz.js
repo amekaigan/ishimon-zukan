@@ -4,7 +4,7 @@
   var KEY = 'ishimon-zukan-badges';
   var LEVELS = [
     { n: 25, name: '大博士', icon: '👑' },
-    { n: 10, name: '石博士', icon: '🎓' },
+    { n: 12, name: '石博士', icon: '🎓' },
     { n: 3, name: '石博士 見習い', icon: '🔰' }
   ];
   function load() {
@@ -97,24 +97,25 @@
     });
   }
 
-  // ===== 一覧ページ：スタンプ帳（集めた数・まだの数）と、持っている石のしるし =====
+  // ===== 一覧ページ：スタンプ帳（台紙ごとに、集めた石・まだの石）と、持っている石のしるし =====
+  // 1まいめの台紙（12こ）をぜんぶおすと石博士、2まいめ（13こ）までで大博士（合計25こ）。
   var sum = document.getElementById('badge-summary');
   if (sum) {
-    var b = load(), slots = sum.querySelectorAll('.st-slot'), total = slots.length, n = 0;
-    slots.forEach(function (s) {
-      if (b[s.getAttribute('data-sid')]) { s.classList.add('got'); n++; }
+    var b = load(), n = count(b);
+    sum.querySelectorAll('.st-card').forEach(function (card) {
+      var size = +card.getAttribute('data-size'), got = 0;
+      card.querySelectorAll('.st-slot[data-sid]').forEach(function (s) {
+        if (b[s.getAttribute('data-sid')]) { s.classList.add('got'); got++; }
+      });
+      var done = got >= size;
+      card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
+      if (done) card.classList.add('complete');
     });
-    var rest = total - n, head = sum.querySelector('.bs-head');
-    var t = n === total
-      ? '<div class="bs-t">🏆 コンプリート！ <strong>' + n + '</strong> / ' + total + 'こ</div>'
-      : '<div class="bs-t">🎖️ 博士バッジ スタンプ帳 <strong>' + n + '</strong> / ' + total + 'こ</div>';
-    var s2 = n === 0
-      ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
-      : n === total ? 'ぜんぶの石のバッジを集めたよ！ 新しい石がふえたら、またちょうせんしてね。'
-      : 'あと <strong>' + rest + 'こ</strong> でコンプリート！';
-    head.innerHTML = t + '<div class="bs-bar"><span style="width:' + Math.round(n / total * 100) + '%"></span></div>' +
-      '<div class="bs-s">' + s2 + (n > 0 ? '<br>' + levelLine(n) : '') + '</div>';
-    if (n === total) sum.classList.add('complete');
+    var head = sum.querySelector('.bs-head');
+    head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
+      '<div class="bs-s">' + (n === 0
+        ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
+        : 'あつめたバッジ <strong>' + n + 'こ</strong><br>' + levelLine(n)) + '</div>';
     document.querySelectorAll('.stone-card').forEach(function (c) {
       var m = (c.getAttribute('href') || '').match(/\/stones\/([\w-]+)\.html/);
       if (m && b[m[1]]) c.classList.add('has-badge');

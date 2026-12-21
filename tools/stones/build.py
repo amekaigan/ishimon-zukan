@@ -428,7 +428,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=2" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=3" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -474,23 +474,50 @@ def card_html(sid, desc=None, extra_search="", indent="      "):
 {i}</a>"""
 
 
-def stamp_html(ids):
-    """博士バッジのスタンプ帳。クイズのある石を枠で並べ、quiz.js が持っているバッジに got を付ける。
-    """
-    out = []
-    for sid in ids:
-        st = ALL[sid]
-        label = st.get("yomi") if has_kanji(st["name"]) and st.get("yomi") else st["name"]
-        if "<img" in thumb_html(sid):
-            img = f'<img src="/images/stones/thumb/{sid}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
-        else:
-            img = '<span class="st-rock">🪨</span>'
-        out.append(
-            f'      <a class="st-slot" href="/stones/{sid}.html#quiz" data-sid="{sid}" aria-label="{esc(st["name"])}のクイズ">'
+# 博士バッジのスタンプ帳の台紙。1まいめは決まった12の石（あとから順番が変わらないように固定）。
+# 2まいめは、そのあとクイズができた石を図鑑の順に入れ、足りない枠は「じゅんびちゅう」。
+STAMP_CARDS = [
+    {"no": 1, "icon": "🎓", "title": "石博士", "size": 12, "gift": "博士のタマゴ",
+     "ids": ["granite", "andesite", "basalt", "rhyolite", "obsidian", "limestone",
+             "slate", "marble", "mica", "magnetite", "pyrite", "garnet"]},
+    {"no": 2, "icon": "👑", "title": "大博士", "size": 13, "gift": "金のひらめきシャワー", "ids": None},
+]
+
+
+def stamp_slot(sid):
+    st = ALL[sid]
+    label = st.get("yomi") if has_kanji(st["name"]) and st.get("yomi") else st["name"]
+    if "<img" in thumb_html(sid):
+        img = f'<img src="/images/stones/thumb/{sid}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
+    else:
+        img = '<span class="st-rock">🪨</span>'
+    return (f'        <a class="st-slot" href="/stones/{sid}.html#quiz" data-sid="{sid}" aria-label="{esc(st["name"])}のクイズ">'
             f'<span class="st-circle"><span class="st-q" aria-hidden="true">？</span>{img}'
             f'<span class="st-medal" aria-hidden="true">🎖️</span></span>'
             f'<span class="st-name">{esc(label)}</span></a>')
-    return '    <div class="st-board">\n' + "\n".join(out) + "\n    </div>"
+
+
+def stamp_html(quiz_ids):
+    """スタンプ帳。台紙ごとに枠を並べ、quiz.js が持っているバッジに got を付ける。"""
+    first = STAMP_CARDS[0]["ids"]
+    rest = [i for i in quiz_ids if i not in first]
+    out = []
+    for c in STAMP_CARDS:
+        ids = c["ids"] if c["ids"] is not None else rest[:c["size"]]
+        slots = [stamp_slot(i) for i in ids]
+        for _ in range(c["size"] - len(ids)):
+            slots.append('        <span class="st-slot st-soon"><span class="st-circle"><span class="st-q" aria-hidden="true">？</span></span><span class="st-name">もうすぐ</span></span>')
+        soon = c["size"] - len(ids)
+        soon_html = f'<div class="st-note">あと{soon}この石のクイズを、これから足していくよ</div>' if soon else ""
+        out.append(f'''    <div class="st-card" data-card="{c['no']}" data-size="{c['size']}" data-title="{c['title']}" data-icon="{c['icon']}">
+      <div class="st-card-h"><span class="st-card-no">{c['no']}まいめ</span><span class="st-card-t">{c['icon']} {c['title']}</span><span class="st-card-n"></span></div>
+      <div class="st-card-g">ぜんぶおすと「{c['title']}」＆ゲームで<strong>{c['gift']}</strong></div>
+      <div class="st-board">
+{chr(10).join(slots)}
+      </div>
+      {soon_html}
+    </div>''')
+    return "\n".join(out)
 
 
 def search_html(ids):
@@ -542,7 +569,7 @@ def build_index():
     <div class="bs-head"></div>
 {stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
   </div>
-  <script src="/stones/quiz.js?v=2" defer></script>
+  <script src="/stones/quiz.js?v=3" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"

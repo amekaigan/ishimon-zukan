@@ -467,8 +467,8 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 
 /* ===== 博士バッジ スタンプ帳 ===== */
 .badge-summary { max-width: 640px; }
-.badge-summary .bs-head { min-height: 58px; }
-.st-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 2px; margin-top: 12px; padding: 14px 4px 10px; border-radius: 14px; background: #fff; border: 1.5px dashed #f2cf6b; }
+.badge-summary .bs-head { min-height: 46px; }
+.st-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 2px; padding: 12px 4px 6px; }
 @media (min-width: 560px) { .st-board { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .st-slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: #9a8a60; }
 .st-circle { position: relative; width: 56px; height: 56px; border-radius: 50%; border: 2px dashed #e3cf95; background: #fffaea; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -482,4 +482,21 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .st-slot.got .st-circle .st-rock { display: block; font-size: 28px; }
 .st-slot.got .st-q { display: none; }
 .st-slot.got .st-medal { display: block; transform: rotate(6deg); }
-.badge-summary.complete .st-board { border-style: solid; border-color: #ffb347; background: #fffdf3; }
+.st-card { margin-top: 12px; padding: 12px 8px 8px; border-radius: 14px; background: #fff; border: 1.5px dashed #f2cf6b; }
+.st-card.complete { border-style: solid; border-color: #ff9a3d; background: #fffdf3; }
+.st-card-h { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.st-card-no { font-size: 11px; font-weight: 900; color: #fff; background: #c9a23a; border-radius: 999px; padding: 2px 8px; }
+.st-card.complete .st-card-no { background: #ff7a3d; }
+.st-card-t { font-size: 16px; font-weight: 900; color: #4a3500; }
+.st-card-n { margin-left: auto; font-size: 14px; font-weight: 800; color: #7a6530; white-space: nowrap; }
+.st-card-n strong { font-size: 18px; color: #ff6b35; }
+.st-card-g { padding: 4px 4px 0; font-size: 12px; font-weight: 700; color: #7a6530; }
+.st-card-g strong { color: #4a3500; }
+.st-note { padding: 2px 4px 2px; font-size: 11.5px; font-weight: 700; color: #a8986a; text-align: center; }
+.st-soon .st-circle { border-color: #ece3c8; background: #fbf8ef; }
+.st-soon .st-q { color: #ece3c8; }
+.st-soon .st-name { color: #c4b88f; }
+.st-card-no, .st-card-t { white-space: nowrap; }
+.st-card-g strong { white-space: nowrap; }
+.st-card-h { flex-wrap: wrap; gap: 6px; }
+.st-card.complete .st-card-n { font-size: 13px; color: #ff6b35; }
