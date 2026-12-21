@@ -170,6 +170,11 @@ def himitsu_html(s):
 """
 
 
+# 2026-12-22：博士バッジ（スタンプ帳・告知・お祝い）は、Googleアカウントとつなぐ仕組みができるまで出さない。True で元に戻る
+STAMPS_ON = False
+QZ_LEAD_ON = '''<p class="qz-lead">3問ぜんぶ正解で「<strong>{name}バッジ</strong>」がもらえるよ！ わからなかったら、このページを読み返してみよう。</p>
+    <p class="qz-gift">🎁 バッジを集めると、ゲームで<strong>限定「ひらめきシャワー」</strong>の石モンがもらえるよ（<a href="/stones/#hk">くわしく</a>）</p>'''
+QZ_LEAD_OFF = '<p class="qz-lead">3問ぜんぶ正解をめざそう！ わからなかったら、このページを読み返してみよう。</p>'
 HK_BANNER = open(os.path.join(ROOT, "tools", "stones", "hakase_banner.html"), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, "tools", "stones", "hakase_banner.html")) else ""
 
 
@@ -195,8 +200,7 @@ def quiz_html(s):
     return f"""
   <section class="zukan-section quiz" id="quiz" data-sid="{s['id']}" data-name="{s['name']}">
     <h2>🎓 博士クイズ</h2>
-    <p class="qz-lead">3問ぜんぶ正解で「<strong>{s['name']}バッジ</strong>」がもらえるよ！ わからなかったら、このページを読み返してみよう。</p>
-    <p class="qz-gift">🎁 バッジを集めると、ゲームで<strong>限定「ひらめきシャワー」</strong>の石モンがもらえるよ（<a href="/stones/#hk">くわしく</a>）</p>
+    {QZ_LEAD_ON.format(name=s['name']) if STAMPS_ON else QZ_LEAD_OFF}
 {chr(10).join(qs)}
     <div class="qz-result" hidden></div>
   </section>
@@ -434,7 +438,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=5" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=6" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -574,11 +578,11 @@ def build_index():
   </section>""")
     all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
     quiz_total = sum(1 for i in all_ids if ALL[i].get("quiz"))
-    badge = HK_BANNER.replace('href="/stones/"', 'href="#igneous"').replace('クイズにちょうせん →', 'クイズへ ↓') + f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}">
+    badge = "" if not STAMPS_ON else HK_BANNER.replace('href="/stones/"', 'href="#igneous"').replace('クイズにちょうせん →', 'クイズへ ↓') + f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}">
     <div class="bs-head"></div>
 {stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
   </div>
-  <script src="/stones/quiz.js?v=5" defer></script>
+  <script src="/stones/quiz.js?v=6" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
