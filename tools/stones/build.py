@@ -383,6 +383,57 @@ def thumb_html(sid):
     return "🪨"
 
 
+def has_kanji(t):
+    return re.search(r"[\u4e00-\u9fff]", t or "") is not None
+
+
+def card_html(sid, desc=None, extra_search="", indent="      "):
+    """一覧のカード。漢字の名前には小さくひらがなをつける。data-s は検索用の文字。"""
+    st = ALL[sid]
+    name = st["name"]
+    yomi = st.get("yomi", "")
+    desc = st["card"] if desc is None else desc
+    color = dict(st.get("data", [])).get("色", "")
+    yomi_html = f'<div class="sc-yomi">{yomi}</div>' if has_kanji(name) and yomi else ""
+    s = " ".join(x for x in [name, yomi, st["card"], color, extra_search] if x)
+    i = indent
+    return f"""{i}<a class="stone-card" href="/stones/{sid}.html" data-s="{esc(s)}">
+{i}  <div class="sc-thumb">{thumb_html(sid)}</div>
+{i}  <div class="sc-body">
+{i}    {yomi_html}<div class="sc-name">{name}</div>
+{i}    <div class="sc-desc">{esc(desc)}</div>
+{i}  </div>
+{i}</a>"""
+
+
+def search_html(ids):
+    """名前・よみ・色で石をさがす検索。入力すると、下の一覧の代わりに当てはまる石だけを並べる。"""
+    cards = "\n".join(card_html(sid, indent="      ") for sid in ids)
+    return f"""  <div class="stone-search">
+    <label class="ss-box"><span class="ss-icon" aria-hidden="true">🔍</span><input id="stone-q" type="search" placeholder="石の名前や色でさがす（例：くろ、みどり、かこう）" autocomplete="off" aria-label="石の名前や色でさがす"></label>
+  </div>
+  <div id="stone-results" class="stone-grid" hidden>
+{cards}
+  </div>
+  <p id="stone-none" class="stone-none" hidden>見つからなかったよ。ほかの言葉でさがすか、<a href="/stones/colors.html">色からさがす</a>で見てみよう。それでもわからなければ、<a href="/game/">撮って石モンにしてみよう</a>！</p>
+  <script>
+  (function(){{
+    var q=document.getElementById('stone-q');if(!q)return;
+    var res=document.getElementById('stone-results'),none=document.getElementById('stone-none');
+    function norm(s){{return (s||'').replace(/[\\u30a1-\\u30f6]/g,function(c){{return String.fromCharCode(c.charCodeAt(0)-0x60);}}).replace(/\\s+/g,'').toLowerCase();}}
+    var ALIAS={{'くろ':'黒','しろ':'白','みどり':'緑','あか':'赤','きいろ':'黄','むらさき':'紫','ぴんく':'ぴんく','はいいろ':'灰色','ちゃいろ':'茶','とうめい':'透明','きらきら':'きらきら','きん':'金','ぎん':'銀','おれんじ':'おれんじ'}};
+    q.addEventListener('input',function(){{
+      var raw=norm(q.value);var on=raw.length>0;var keys=[raw];if(ALIAS[raw])keys.push(norm(ALIAS[raw]));
+      var n=0;res.hidden=!on;
+      document.querySelectorAll('[data-hide-on-search]').forEach(function(el){{el.hidden=on;}});
+      res.querySelectorAll('.stone-card').forEach(function(c){{var d=norm(c.getAttribute('data-s'));var hit=on&&keys.some(function(k){{return d.indexOf(k)>=0;}});c.hidden=!hit;if(hit)n++;}});
+      none.hidden=!(on&&n===0);
+      if(on&&window.gtag&&!q._sent){{q._sent=1;}}
+    }});
+  }})();
+  </script>"""
+
+
 def build_index():
     p = os.path.join(ROOT, "stones", "index.html")
     src = open(p, encoding="utf-8").read()
@@ -391,21 +442,15 @@ def build_index():
     for k, label, desc in CATEGORIES:
         cards = []
         for sid in groups[k]:
-            st = ALL[sid]
-            cards.append(f"""      <a class="stone-card" href="/stones/{sid}.html">
-        <div class="sc-thumb">{thumb_html(sid)}</div>
-        <div class="sc-body">
-          <div class="sc-name">{st['name']}</div>
-          <div class="sc-desc">{st['card']}</div>
-        </div>
-      </a>""")
-        blocks.append(f"""  <section id="{k}">
+            cards.append(card_html(sid))
+        blocks.append(f"""  <section id="{k}" data-hide-on-search>
     <h2>{label}<span class="cat-desc">{desc}</span></h2>
     <div class="stone-grid">
 {chr(10).join(cards)}
     </div>
   </section>""")
-    body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
+    all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
+    body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
     if "<!-- ZUKAN-LIST:BEGIN" in src:
         src = re.sub(r"<!-- ZUKAN-LIST:BEGIN.*?<!-- ZUKAN-LIST:END -->", lambda m: body, src, flags=re.S)
     else:
@@ -476,7 +521,7 @@ def main():
     for s in STONES:
         open(os.path.join(ROOT, "stones", f"{s['id']}.html"), "w", encoding="utf-8").write(page(s))
     patch_handmade()
-    build_colors(ROOT, ALL, thumb_html, COLORS_DATE)
+    build_colors(ROOT, ALL, card_html, search_html, ordered_ids, CATEGORIES, COLORS_DATE)
     build_index()
     build_sitemaps()
     print(f"built {len(STONES)} pages + index + sitemaps")

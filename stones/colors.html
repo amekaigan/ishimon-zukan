@@ -109,87 +109,390 @@
       <a class="color-chip" href="#sparkle"><span class="color-dot" style="background:radial-gradient(circle at 30% 30%,#fffbe0 0,#e8d98a 40%,#b8b8b8 100%)"></span>キラキラ光る石</a>
   </nav>
 
-  <div class="tip-row">
+  <div class="stone-search">
+    <label class="ss-box"><span class="ss-icon" aria-hidden="true">🔍</span><input id="stone-q" type="search" placeholder="石の名前や色でさがす（例：くろ、みどり、かこう）" autocomplete="off" aria-label="石の名前や色でさがす"></label>
+  </div>
+  <div id="stone-results" class="stone-grid" hidden>
+      <a class="stone-card" href="/stones/granite.html" data-s="花崗岩 かこうがん 白・黒・ピンクのつぶが混ざった石 全体に白っぽい〜灰色。ピンクっぽいものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/granite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">かこうがん</div><div class="sc-name">花崗岩</div>
+          <div class="sc-desc">白・黒・ピンクのつぶが混ざった石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/andesite.html" data-s="安山岩 あんざんがん 灰色の地に白いつぶ。火山の石 灰色〜黒っぽい灰色。赤っぽい茶色になったものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/andesite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">あんざんがん</div><div class="sc-name">安山岩</div>
+          <div class="sc-desc">灰色の地に白いつぶ。火山の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/basalt.html" data-s="玄武岩 げんぶがん 黒くて重い、溶岩の石 黒〜黒っぽい灰色。古くなると茶色っぽくなる">
+        <div class="sc-thumb"><img src="/images/stones/thumb/basalt.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">げんぶがん</div><div class="sc-name">玄武岩</div>
+          <div class="sc-desc">黒くて重い、溶岩の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/rhyolite.html" data-s="流紋岩 りゅうもんがん 流れ模様のある白っぽい火山の石 白・うすい灰色・クリーム色・うすいピンク">
+        <div class="sc-thumb"><img src="/images/stones/thumb/rhyolite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">りゅうもんがん</div><div class="sc-name">流紋岩</div>
+          <div class="sc-desc">流れ模様のある白っぽい火山の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/obsidian.html" data-s="黒曜石 こくようせき ガラスのような黒い石。天然のガラス 黒。透かすと灰色や茶色。赤い模様が入るものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/obsidian.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">こくようせき</div><div class="sc-name">黒曜石</div>
+          <div class="sc-desc">ガラスのような黒い石。天然のガラス</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/pumice.html" data-s="軽石 かるいし 水に浮く、穴だらけの石 白・うすい灰色・クリーム色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/pumice.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">かるいし</div><div class="sc-name">軽石</div>
+          <div class="sc-desc">水に浮く、穴だらけの石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/diorite.html" data-s="閃緑岩 せんりょくがん 白と黒のつぶがまだらの、花崗岩より黒い石 白と黒のまだら。花崗岩より黒っぽく、斑れい岩ほど黒くない">
+        <div class="sc-thumb"><img src="/images/stones/thumb/diorite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">せんりょくがん</div><div class="sc-name">閃緑岩</div>
+          <div class="sc-desc">白と黒のつぶがまだらの、花崗岩より黒い石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/gabbro.html" data-s="斑れい岩 はんれいがん 黒っぽい大きなつぶの、筑波山の石 黒っぽい〜濃い灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/gabbro.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">はんれいがん</div><div class="sc-name">斑れい岩</div>
+          <div class="sc-desc">黒っぽい大きなつぶの、筑波山の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/peridotite.html" data-s="かんらん岩 かんらんがん マントルからやってきた、緑のつぶの石 新しく割れた面は黄緑〜深い緑。古い表面は茶色っぽいことが多い">
+        <div class="sc-thumb"><img src="/images/stones/thumb/peridotite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">かんらんがん</div><div class="sc-name">かんらん岩</div>
+          <div class="sc-desc">マントルからやってきた、緑のつぶの石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/granodiorite.html" data-s="花崗閃緑岩 かこうせんりょくがん 花崗岩によく似た、黒いつぶが多めの石 白と黒のごま塩模様。花崗岩より少し灰色っぽい">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">かこうせんりょくがん</div><div class="sc-name">花崗閃緑岩</div>
+          <div class="sc-desc">花崗岩によく似た、黒いつぶが多めの石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/chert.html" data-s="チャート ちゃーと 赤や緑でつるっとした、とてもかたい石">
+        <div class="sc-thumb"><img src="/images/stones/thumb/chert.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">チャート</div>
+          <div class="sc-desc">赤や緑でつるっとした、とてもかたい石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/tuff.html" data-s="凝灰岩 ぎょうかいがん 火山灰が固まった、やわらかい石 白・灰色・うすい緑色・クリーム色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/tuff.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">ぎょうかいがん</div><div class="sc-name">凝灰岩</div>
+          <div class="sc-desc">火山灰が固まった、やわらかい石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/sandstone.html" data-s="砂岩 さがん 砂が固まった、ざらざらの石 灰色・茶色・黄土色・緑っぽい灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/sandstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">さがん</div><div class="sc-name">砂岩</div>
+          <div class="sc-desc">砂が固まった、ざらざらの石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/mudstone.html" data-s="泥岩 でいがん 泥が固まった、すべすべの石 黒・灰色・こげ茶色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/mudstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">でいがん</div><div class="sc-name">泥岩</div>
+          <div class="sc-desc">泥が固まった、すべすべの石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/conglomerate.html" data-s="礫岩 れきがん 小石がつまったまま固まった石 中の小石によっていろいろ">
+        <div class="sc-thumb"><img src="/images/stones/thumb/conglomerate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">れきがん</div><div class="sc-name">礫岩</div>
+          <div class="sc-desc">小石がつまったまま固まった石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/limestone.html" data-s="石灰岩 せっかいがん サンゴや貝からできた、酢で泡が出る石 白・灰色・黒っぽい灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/limestone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">せっかいがん</div><div class="sc-name">石灰岩</div>
+          <div class="sc-desc">サンゴや貝からできた、酢で泡が出る石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/shale.html" data-s="頁岩 けつがん 泥岩のなかまで、うすくはがれる石 黒・灰色・こげ茶色">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">けつがん</div><div class="sc-name">頁岩</div>
+          <div class="sc-desc">泥岩のなかまで、うすくはがれる石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/welded-tuff.html" data-s="溶結凝灰岩 ようけつぎょうかいがん 熱い火山灰がくっつき合ってできた、かたい石 灰色・こい灰色・うすい赤茶色など">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">ようけつぎょうかいがん</div><div class="sc-name">溶結凝灰岩</div>
+          <div class="sc-desc">熱い火山灰がくっつき合ってできた、かたい石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/petrified-wood.html" data-s="珪化木 けいかぼく 年輪や木目が残ったまま、石になった木 茶色・灰色・黒・白など。まだらのものも多い">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">けいかぼく</div><div class="sc-name">珪化木</div>
+          <div class="sc-desc">年輪や木目が残ったまま、石になった木</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/slate.html" data-s="粘板岩 ねんばんがん うすい板のように割れる、黒い石 黒・濃い灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/slate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">ねんばんがん</div><div class="sc-name">粘板岩</div>
+          <div class="sc-desc">うすい板のように割れる、黒い石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/schist.html" data-s="結晶片岩 けっしょうへんがん 緑や銀色に光る、うすくはがれる石 緑・銀色・黒っぽい灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/schist.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">けっしょうへんがん</div><div class="sc-name">結晶片岩</div>
+          <div class="sc-desc">緑や銀色に光る、うすくはがれる石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/serpentinite.html" data-s="蛇紋岩 じゃもんがん ヘビの皮のような、ぬるっとした石 緑・黒っぽい緑・黒。白い筋が入ることもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/serpentinite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">じゃもんがん</div><div class="sc-name">蛇紋岩</div>
+          <div class="sc-desc">ヘビの皮のような、ぬるっとした石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/marble.html" data-s="大理石 だいりせき 石灰岩が生まれ変わった、白い石 白・灰色。模様が入るものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/marble.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">だいりせき</div><div class="sc-name">大理石</div>
+          <div class="sc-desc">石灰岩が生まれ変わった、白い石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/hornfels.html" data-s="ホルンフェルス ホルンフェルス マグマの熱で焼かれた、とてもかたい石 黒っぽい〜暗い灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/hornfels.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">ホルンフェルス</div>
+          <div class="sc-desc">マグマの熱で焼かれた、とてもかたい石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/gneiss.html" data-s="片麻岩 へんまがん 白と黒のしま模様が入った石 白と黒のしま。しまの幅は数ミリ〜1センチほど">
+        <div class="sc-thumb"><img src="/images/stones/thumb/gneiss.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">へんまがん</div><div class="sc-name">片麻岩</div>
+          <div class="sc-desc">白と黒のしま模様が入った石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/greenstone.html" data-s="緑色岩 りょくしょくがん 海の底の溶岩が、緑色に変わった石 くすんだ緑・こい緑・灰色がかった緑">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">りょくしょくがん</div><div class="sc-name">緑色岩</div>
+          <div class="sc-desc">海の底の溶岩が、緑色に変わった石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/quartzite.html" data-s="珪岩 けいがん 白っぽくて、とてもかたい。ほとんど石英の石 白・灰色。うすいピンクや茶色のものもある">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">けいがん</div><div class="sc-name">珪岩</div>
+          <div class="sc-desc">白っぽくて、とてもかたい。ほとんど石英の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/phyllite.html" data-s="千枚岩 せんまいがん うすい層が重なり、表面に絹のようなツヤ 灰色・黒っぽい灰色・緑がかった灰色">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">せんまいがん</div><div class="sc-name">千枚岩</div>
+          <div class="sc-desc">うすい層が重なり、表面に絹のようなツヤ</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/quartz.html" data-s="石英 せきえい 河原や海岸の、白くてツヤのある石">
+        <div class="sc-thumb"><img src="/images/stones/thumb/quartz.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">せきえい</div><div class="sc-name">石英</div>
+          <div class="sc-desc">河原や海岸の、白くてツヤのある石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/feldspar.html" data-s="長石 ちょうせき 花崗岩の白やピンクのつぶ 白・クリーム色・うすいピンク・灰色">
+        <div class="sc-thumb"><img src="/images/stones/thumb/feldspar.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">ちょうせき</div><div class="sc-name">長石</div>
+          <div class="sc-desc">花崗岩の白やピンクのつぶ</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/mica.html" data-s="雲母 うんも うすくはがれる、キラキラの鉱物 黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える">
+        <div class="sc-thumb"><img src="/images/stones/thumb/mica.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">うんも</div><div class="sc-name">雲母</div>
+          <div class="sc-desc">うすくはがれる、キラキラの鉱物</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/agate.html" data-s="めのう めのう しま模様が美しい、半透明の石 白・灰色・オレンジ・赤・茶色など。しま模様">
+        <div class="sc-thumb"><img src="/images/stones/thumb/agate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">めのう</div>
+          <div class="sc-desc">しま模様が美しい、半透明の石</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/jade.html" data-s="ヒスイ ひすい 日本の国石。糸魚川の海岸で拾える 白が多い。緑・うす紫・青・黒などもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/jade.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-name">ヒスイ</div>
+          <div class="sc-desc">日本の国石。糸魚川の海岸で拾える</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/magnetite.html" data-s="磁鉄鉱（砂鉄） じてっこう 磁石にくっつく黒いつぶ（砂鉄） 黒。金属のようなツヤ">
+        <div class="sc-thumb"><img src="/images/stones/thumb/magnetite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">じてっこう</div><div class="sc-name">磁鉄鉱（砂鉄）</div>
+          <div class="sc-desc">磁石にくっつく黒いつぶ（砂鉄）</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/calcite.html" data-s="方解石 ほうかいせき 石灰岩や鍾乳石をつくる、白い鉱物 白・無色透明・灰色。うすい茶色やうすい赤のものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/calcite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">ほうかいせき</div><div class="sc-name">方解石</div>
+          <div class="sc-desc">石灰岩や鍾乳石をつくる、白い鉱物</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/pyrite.html" data-s="黄鉄鉱 おうてっこう 金のように光る、サイコロ形の鉱物 うすい金色（真鍮色）">
+        <div class="sc-thumb"><img src="/images/stones/thumb/pyrite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">おうてっこう</div><div class="sc-name">黄鉄鉱</div>
+          <div class="sc-desc">金のように光る、サイコロ形の鉱物</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/garnet.html" data-s="ざくろ石 ざくろいし ザクロの実のような、赤いつぶの鉱物 赤・こい赤・赤茶色が多い。緑や白のものもある">
+        <div class="sc-thumb"><img src="/images/stones/thumb/garnet.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
+        <div class="sc-body">
+          <div class="sc-yomi">ざくろいし</div><div class="sc-name">ざくろ石</div>
+          <div class="sc-desc">ザクロの実のような、赤いつぶの鉱物</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/hornblende.html" data-s="角閃石 かくせんせき 岩の中で黒く光る、細長い柱のつぶ 黒〜こい緑。緑がかった茶色のものもある">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">かくせんせき</div><div class="sc-name">角閃石</div>
+          <div class="sc-desc">岩の中で黒く光る、細長い柱のつぶ</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/pyroxene.html" data-s="輝石 きせき 玄武岩や安山岩の中の、ずんぐりした黒いつぶ 黒〜こい緑。なかまには白や緑のもの（ヒスイ輝石）もある">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">きせき</div><div class="sc-name">輝石</div>
+          <div class="sc-desc">玄武岩や安山岩の中の、ずんぐりした黒いつぶ</div>
+        </div>
+      </a>
+      <a class="stone-card" href="/stones/olivine.html" data-s="かんらん石 かんらんせき 玄武岩の中の、黄緑〜オリーブ色のつぶ 黄緑〜オリーブ色。鉄が多いと茶色〜黒っぽくなる">
+        <div class="sc-thumb">🪨</div>
+        <div class="sc-body">
+          <div class="sc-yomi">かんらんせき</div><div class="sc-name">かんらん石</div>
+          <div class="sc-desc">玄武岩の中の、黄緑〜オリーブ色のつぶ</div>
+        </div>
+      </a>
+  </div>
+  <p id="stone-none" class="stone-none" hidden>見つからなかったよ。ほかの言葉でさがすか、<a href="/stones/colors.html">色からさがす</a>で見てみよう。それでもわからなければ、<a href="/game/">撮って石モンにしてみよう</a>！</p>
+  <script>
+  (function(){
+    var q=document.getElementById('stone-q');if(!q)return;
+    var res=document.getElementById('stone-results'),none=document.getElementById('stone-none');
+    function norm(s){return (s||'').replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).replace(/\s+/g,'').toLowerCase();}
+    var ALIAS={'くろ':'黒','しろ':'白','みどり':'緑','あか':'赤','きいろ':'黄','むらさき':'紫','ぴんく':'ぴんく','はいいろ':'灰色','ちゃいろ':'茶','とうめい':'透明','きらきら':'きらきら','きん':'金','ぎん':'銀','おれんじ':'おれんじ'};
+    q.addEventListener('input',function(){
+      var raw=norm(q.value);var on=raw.length>0;var keys=[raw];if(ALIAS[raw])keys.push(norm(ALIAS[raw]));
+      var n=0;res.hidden=!on;
+      document.querySelectorAll('[data-hide-on-search]').forEach(function(el){el.hidden=on;});
+      res.querySelectorAll('.stone-card').forEach(function(c){var d=norm(c.getAttribute('data-s'));var hit=on&&keys.some(function(k){return d.indexOf(k)>=0;});c.hidden=!hit;if(hit)n++;});
+      none.hidden=!(on&&n===0);
+      if(on&&window.gtag&&!q._sent){q._sent=1;}
+    });
+  })();
+  </script>
+
+  <div class="tip-row" data-hide-on-search>
     <div class="tip"><span class="tip-icon">💧</span>ぬらすと本当の色や模様がよく見える</div>
     <div class="tip"><span class="tip-icon">🔦</span>光にかざすと透けるかがわかる</div>
     <div class="tip"><span class="tip-icon">🧲</span>黒い石は磁石にくっつくか試す</div>
   </div>
 
-  <section id="white" class="color-section">
+  <section id="white" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#f7f5ef"></span>白い石</h2>
     <p class="color-hint">白っぽい石は、河原でいちばん見つけやすい色。ツヤやつぶの見え方で見分けよう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/quartz.html">
+      <a class="stone-card" href="/stones/quartz.html" data-s="石英 せきえい 河原や海岸の、白くてツヤのある石">
         <div class="sc-thumb"><img src="/images/stones/thumb/quartz.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">石英</div>
+          <div class="sc-yomi">せきえい</div><div class="sc-name">石英</div>
           <div class="sc-desc">河原や海岸の、白くてツヤのある石</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/granite.html">
+      <a class="stone-card" href="/stones/granite.html" data-s="花崗岩 かこうがん 白・黒・ピンクのつぶが混ざった石 全体に白っぽい〜灰色。ピンクっぽいものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/granite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">花崗岩</div>
+          <div class="sc-yomi">かこうがん</div><div class="sc-name">花崗岩</div>
           <div class="sc-desc">全体に白っぽい〜灰色。ピンクっぽいものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/rhyolite.html">
+      <a class="stone-card" href="/stones/rhyolite.html" data-s="流紋岩 りゅうもんがん 流れ模様のある白っぽい火山の石 白・うすい灰色・クリーム色・うすいピンク">
         <div class="sc-thumb"><img src="/images/stones/thumb/rhyolite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">流紋岩</div>
+          <div class="sc-yomi">りゅうもんがん</div><div class="sc-name">流紋岩</div>
           <div class="sc-desc">白・うすい灰色・クリーム色・うすいピンク</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/pumice.html">
+      <a class="stone-card" href="/stones/pumice.html" data-s="軽石 かるいし 水に浮く、穴だらけの石 白・うすい灰色・クリーム色">
         <div class="sc-thumb"><img src="/images/stones/thumb/pumice.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">軽石</div>
+          <div class="sc-yomi">かるいし</div><div class="sc-name">軽石</div>
           <div class="sc-desc">白・うすい灰色・クリーム色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/limestone.html">
+      <a class="stone-card" href="/stones/limestone.html" data-s="石灰岩 せっかいがん サンゴや貝からできた、酢で泡が出る石 白・灰色・黒っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/limestone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">石灰岩</div>
+          <div class="sc-yomi">せっかいがん</div><div class="sc-name">石灰岩</div>
           <div class="sc-desc">白・灰色・黒っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/marble.html">
+      <a class="stone-card" href="/stones/marble.html" data-s="大理石 だいりせき 石灰岩が生まれ変わった、白い石 白・灰色。模様が入るものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/marble.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">大理石</div>
+          <div class="sc-yomi">だいりせき</div><div class="sc-name">大理石</div>
           <div class="sc-desc">白・灰色。模様が入るものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/feldspar.html">
+      <a class="stone-card" href="/stones/feldspar.html" data-s="長石 ちょうせき 花崗岩の白やピンクのつぶ 白・クリーム色・うすいピンク・灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/feldspar.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">長石</div>
+          <div class="sc-yomi">ちょうせき</div><div class="sc-name">長石</div>
           <div class="sc-desc">白・クリーム色・うすいピンク・灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/calcite.html">
+      <a class="stone-card" href="/stones/calcite.html" data-s="方解石 ほうかいせき 石灰岩や鍾乳石をつくる、白い鉱物 白・無色透明・灰色。うすい茶色やうすい赤のものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/calcite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">方解石</div>
+          <div class="sc-yomi">ほうかいせき</div><div class="sc-name">方解石</div>
           <div class="sc-desc">白・無色透明・灰色。うすい茶色やうすい赤のものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/quartzite.html">
+      <a class="stone-card" href="/stones/quartzite.html" data-s="珪岩 けいがん 白っぽくて、とてもかたい。ほとんど石英の石 白・灰色。うすいピンクや茶色のものもある">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">珪岩</div>
+          <div class="sc-yomi">けいがん</div><div class="sc-name">珪岩</div>
           <div class="sc-desc">白・灰色。うすいピンクや茶色のものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/tuff.html">
+      <a class="stone-card" href="/stones/tuff.html" data-s="凝灰岩 ぎょうかいがん 火山灰が固まった、やわらかい石 白・灰色・うすい緑色・クリーム色">
         <div class="sc-thumb"><img src="/images/stones/thumb/tuff.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">凝灰岩</div>
+          <div class="sc-yomi">ぎょうかいがん</div><div class="sc-name">凝灰岩</div>
           <div class="sc-desc">白・灰色・うすい緑色・クリーム色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/jade.html">
+      <a class="stone-card" href="/stones/jade.html" data-s="ヒスイ ひすい 日本の国石。糸魚川の海岸で拾える 白が多い。緑・うす紫・青・黒などもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/jade.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">ヒスイ</div>
@@ -198,340 +501,340 @@
       </a>
     </div>
   </section>
-  <section id="clear" class="color-section">
+  <section id="clear" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:linear-gradient(135deg,#ffffff 0%,#d9eef7 50%,#ffffff 100%)"></span>透明・半透明の石</h2>
     <p class="color-hint">光にかざして、ふちが透けるか見てみよう。ぬらすと透明感がよくわかる。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/quartz.html">
+      <a class="stone-card" href="/stones/quartz.html" data-s="石英 せきえい 河原や海岸の、白くてツヤのある石">
         <div class="sc-thumb"><img src="/images/stones/thumb/quartz.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">石英</div>
+          <div class="sc-yomi">せきえい</div><div class="sc-name">石英</div>
           <div class="sc-desc">河原や海岸の、白くてツヤのある石</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/agate.html">
+      <a class="stone-card" href="/stones/agate.html" data-s="めのう めのう しま模様が美しい、半透明の石 白・灰色・オレンジ・赤・茶色など。しま模様">
         <div class="sc-thumb"><img src="/images/stones/thumb/agate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">めのう</div>
           <div class="sc-desc">白・灰色・オレンジ・赤・茶色など。しま模様</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/calcite.html">
+      <a class="stone-card" href="/stones/calcite.html" data-s="方解石 ほうかいせき 石灰岩や鍾乳石をつくる、白い鉱物 白・無色透明・灰色。うすい茶色やうすい赤のものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/calcite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">方解石</div>
+          <div class="sc-yomi">ほうかいせき</div><div class="sc-name">方解石</div>
           <div class="sc-desc">白・無色透明・灰色。うすい茶色やうすい赤のものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/mica.html">
+      <a class="stone-card" href="/stones/mica.html" data-s="雲母 うんも うすくはがれる、キラキラの鉱物 黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える">
         <div class="sc-thumb"><img src="/images/stones/thumb/mica.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">雲母</div>
+          <div class="sc-yomi">うんも</div><div class="sc-name">雲母</div>
           <div class="sc-desc">黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="black" class="color-section">
+  <section id="black" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#2b2b2b"></span>黒い石</h2>
     <p class="color-hint">黒い石は、ツヤがあるか・磁石にくっつくか・割れ方がうすい板になるかで見分けよう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/basalt.html">
+      <a class="stone-card" href="/stones/basalt.html" data-s="玄武岩 げんぶがん 黒くて重い、溶岩の石 黒〜黒っぽい灰色。古くなると茶色っぽくなる">
         <div class="sc-thumb"><img src="/images/stones/thumb/basalt.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">玄武岩</div>
+          <div class="sc-yomi">げんぶがん</div><div class="sc-name">玄武岩</div>
           <div class="sc-desc">黒〜黒っぽい灰色。古くなると茶色っぽくなる</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/obsidian.html">
+      <a class="stone-card" href="/stones/obsidian.html" data-s="黒曜石 こくようせき ガラスのような黒い石。天然のガラス 黒。透かすと灰色や茶色。赤い模様が入るものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/obsidian.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">黒曜石</div>
+          <div class="sc-yomi">こくようせき</div><div class="sc-name">黒曜石</div>
           <div class="sc-desc">黒。透かすと灰色や茶色。赤い模様が入るものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/mudstone.html">
+      <a class="stone-card" href="/stones/mudstone.html" data-s="泥岩 でいがん 泥が固まった、すべすべの石 黒・灰色・こげ茶色">
         <div class="sc-thumb"><img src="/images/stones/thumb/mudstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">泥岩</div>
+          <div class="sc-yomi">でいがん</div><div class="sc-name">泥岩</div>
           <div class="sc-desc">黒・灰色・こげ茶色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/slate.html">
+      <a class="stone-card" href="/stones/slate.html" data-s="粘板岩 ねんばんがん うすい板のように割れる、黒い石 黒・濃い灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/slate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">粘板岩</div>
+          <div class="sc-yomi">ねんばんがん</div><div class="sc-name">粘板岩</div>
           <div class="sc-desc">黒・濃い灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/shale.html">
+      <a class="stone-card" href="/stones/shale.html" data-s="頁岩 けつがん 泥岩のなかまで、うすくはがれる石 黒・灰色・こげ茶色">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">頁岩</div>
+          <div class="sc-yomi">けつがん</div><div class="sc-name">頁岩</div>
           <div class="sc-desc">黒・灰色・こげ茶色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/magnetite.html">
+      <a class="stone-card" href="/stones/magnetite.html" data-s="磁鉄鉱（砂鉄） じてっこう 磁石にくっつく黒いつぶ（砂鉄） 黒。金属のようなツヤ">
         <div class="sc-thumb"><img src="/images/stones/thumb/magnetite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">磁鉄鉱（砂鉄）</div>
+          <div class="sc-yomi">じてっこう</div><div class="sc-name">磁鉄鉱（砂鉄）</div>
           <div class="sc-desc">黒。金属のようなツヤ</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/hornfels.html">
+      <a class="stone-card" href="/stones/hornfels.html" data-s="ホルンフェルス ホルンフェルス マグマの熱で焼かれた、とてもかたい石 黒っぽい〜暗い灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/hornfels.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">ホルンフェルス</div>
           <div class="sc-desc">黒っぽい〜暗い灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/gabbro.html">
+      <a class="stone-card" href="/stones/gabbro.html" data-s="斑れい岩 はんれいがん 黒っぽい大きなつぶの、筑波山の石 黒っぽい〜濃い灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/gabbro.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">斑れい岩</div>
+          <div class="sc-yomi">はんれいがん</div><div class="sc-name">斑れい岩</div>
           <div class="sc-desc">黒っぽい〜濃い灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/serpentinite.html">
+      <a class="stone-card" href="/stones/serpentinite.html" data-s="蛇紋岩 じゃもんがん ヘビの皮のような、ぬるっとした石 緑・黒っぽい緑・黒。白い筋が入ることもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/serpentinite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">蛇紋岩</div>
+          <div class="sc-yomi">じゃもんがん</div><div class="sc-name">蛇紋岩</div>
           <div class="sc-desc">緑・黒っぽい緑・黒。白い筋が入ることもある</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="gray" class="color-section">
+  <section id="gray" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#9a9a9a"></span>灰色の石</h2>
     <p class="color-hint">灰色の石はたくさんある。白や黒のつぶが見えるか、手ざわりがざらざらかを見よう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/andesite.html">
+      <a class="stone-card" href="/stones/andesite.html" data-s="安山岩 あんざんがん 灰色の地に白いつぶ。火山の石 灰色〜黒っぽい灰色。赤っぽい茶色になったものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/andesite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">安山岩</div>
+          <div class="sc-yomi">あんざんがん</div><div class="sc-name">安山岩</div>
           <div class="sc-desc">灰色〜黒っぽい灰色。赤っぽい茶色になったものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/sandstone.html">
+      <a class="stone-card" href="/stones/sandstone.html" data-s="砂岩 さがん 砂が固まった、ざらざらの石 灰色・茶色・黄土色・緑っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/sandstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">砂岩</div>
+          <div class="sc-yomi">さがん</div><div class="sc-name">砂岩</div>
           <div class="sc-desc">灰色・茶色・黄土色・緑っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/limestone.html">
+      <a class="stone-card" href="/stones/limestone.html" data-s="石灰岩 せっかいがん サンゴや貝からできた、酢で泡が出る石 白・灰色・黒っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/limestone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">石灰岩</div>
+          <div class="sc-yomi">せっかいがん</div><div class="sc-name">石灰岩</div>
           <div class="sc-desc">白・灰色・黒っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/phyllite.html">
+      <a class="stone-card" href="/stones/phyllite.html" data-s="千枚岩 せんまいがん うすい層が重なり、表面に絹のようなツヤ 灰色・黒っぽい灰色・緑がかった灰色">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">千枚岩</div>
+          <div class="sc-yomi">せんまいがん</div><div class="sc-name">千枚岩</div>
           <div class="sc-desc">灰色・黒っぽい灰色・緑がかった灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/welded-tuff.html">
+      <a class="stone-card" href="/stones/welded-tuff.html" data-s="溶結凝灰岩 ようけつぎょうかいがん 熱い火山灰がくっつき合ってできた、かたい石 灰色・こい灰色・うすい赤茶色など">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">溶結凝灰岩</div>
+          <div class="sc-yomi">ようけつぎょうかいがん</div><div class="sc-name">溶結凝灰岩</div>
           <div class="sc-desc">灰色・こい灰色・うすい赤茶色など</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/mudstone.html">
+      <a class="stone-card" href="/stones/mudstone.html" data-s="泥岩 でいがん 泥が固まった、すべすべの石 黒・灰色・こげ茶色">
         <div class="sc-thumb"><img src="/images/stones/thumb/mudstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">泥岩</div>
+          <div class="sc-yomi">でいがん</div><div class="sc-name">泥岩</div>
           <div class="sc-desc">黒・灰色・こげ茶色</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="green" class="color-section">
+  <section id="green" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#5f9a6a"></span>緑色の石</h2>
     <p class="color-hint">緑の石は、ぬるっとしたツヤか、キラキラ光るか、とても重いかが手がかり。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/greenstone.html">
+      <a class="stone-card" href="/stones/greenstone.html" data-s="緑色岩 りょくしょくがん 海の底の溶岩が、緑色に変わった石 くすんだ緑・こい緑・灰色がかった緑">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">緑色岩</div>
+          <div class="sc-yomi">りょくしょくがん</div><div class="sc-name">緑色岩</div>
           <div class="sc-desc">くすんだ緑・こい緑・灰色がかった緑</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/serpentinite.html">
+      <a class="stone-card" href="/stones/serpentinite.html" data-s="蛇紋岩 じゃもんがん ヘビの皮のような、ぬるっとした石 緑・黒っぽい緑・黒。白い筋が入ることもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/serpentinite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">蛇紋岩</div>
+          <div class="sc-yomi">じゃもんがん</div><div class="sc-name">蛇紋岩</div>
           <div class="sc-desc">緑・黒っぽい緑・黒。白い筋が入ることもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/schist.html">
+      <a class="stone-card" href="/stones/schist.html" data-s="結晶片岩 けっしょうへんがん 緑や銀色に光る、うすくはがれる石 緑・銀色・黒っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/schist.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">結晶片岩</div>
+          <div class="sc-yomi">けっしょうへんがん</div><div class="sc-name">結晶片岩</div>
           <div class="sc-desc">緑・銀色・黒っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/peridotite.html">
+      <a class="stone-card" href="/stones/peridotite.html" data-s="かんらん岩 かんらんがん マントルからやってきた、緑のつぶの石 新しく割れた面は黄緑〜深い緑。古い表面は茶色っぽいことが多い">
         <div class="sc-thumb"><img src="/images/stones/thumb/peridotite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">かんらん岩</div>
+          <div class="sc-yomi">かんらんがん</div><div class="sc-name">かんらん岩</div>
           <div class="sc-desc">新しく割れた面は黄緑〜深い緑。古い表面は茶色っぽいことが多い</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/olivine.html">
+      <a class="stone-card" href="/stones/olivine.html" data-s="かんらん石 かんらんせき 玄武岩の中の、黄緑〜オリーブ色のつぶ 黄緑〜オリーブ色。鉄が多いと茶色〜黒っぽくなる">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">かんらん石</div>
+          <div class="sc-yomi">かんらんせき</div><div class="sc-name">かんらん石</div>
           <div class="sc-desc">黄緑〜オリーブ色。鉄が多いと茶色〜黒っぽくなる</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/jade.html">
+      <a class="stone-card" href="/stones/jade.html" data-s="ヒスイ ひすい 日本の国石。糸魚川の海岸で拾える 白が多い。緑・うす紫・青・黒などもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/jade.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">ヒスイ</div>
           <div class="sc-desc">白が多い。緑・うす紫・青・黒などもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/chert.html">
+      <a class="stone-card" href="/stones/chert.html" data-s="チャート ちゃーと 赤や緑でつるっとした、とてもかたい石">
         <div class="sc-thumb"><img src="/images/stones/thumb/chert.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">チャート</div>
           <div class="sc-desc">赤や緑でつるっとした、とてもかたい石</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/tuff.html">
+      <a class="stone-card" href="/stones/tuff.html" data-s="凝灰岩 ぎょうかいがん 火山灰が固まった、やわらかい石 白・灰色・うすい緑色・クリーム色">
         <div class="sc-thumb"><img src="/images/stones/thumb/tuff.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">凝灰岩</div>
+          <div class="sc-yomi">ぎょうかいがん</div><div class="sc-name">凝灰岩</div>
           <div class="sc-desc">白・灰色・うすい緑色・クリーム色</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="red" class="color-section">
+  <section id="red" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#c0603a"></span>赤・オレンジ・茶色の石</h2>
     <p class="color-hint">赤やオレンジの石は、透けるか・つるっとしているかで見分けよう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/agate.html">
+      <a class="stone-card" href="/stones/agate.html" data-s="めのう めのう しま模様が美しい、半透明の石 白・灰色・オレンジ・赤・茶色など。しま模様">
         <div class="sc-thumb"><img src="/images/stones/thumb/agate.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">めのう</div>
           <div class="sc-desc">白・灰色・オレンジ・赤・茶色など。しま模様</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/chert.html">
+      <a class="stone-card" href="/stones/chert.html" data-s="チャート ちゃーと 赤や緑でつるっとした、とてもかたい石">
         <div class="sc-thumb"><img src="/images/stones/thumb/chert.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">チャート</div>
           <div class="sc-desc">赤や緑でつるっとした、とてもかたい石</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/garnet.html">
+      <a class="stone-card" href="/stones/garnet.html" data-s="ざくろ石 ざくろいし ザクロの実のような、赤いつぶの鉱物 赤・こい赤・赤茶色が多い。緑や白のものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/garnet.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">ざくろ石</div>
+          <div class="sc-yomi">ざくろいし</div><div class="sc-name">ざくろ石</div>
           <div class="sc-desc">赤・こい赤・赤茶色が多い。緑や白のものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/petrified-wood.html">
+      <a class="stone-card" href="/stones/petrified-wood.html" data-s="珪化木 けいかぼく 年輪や木目が残ったまま、石になった木 茶色・灰色・黒・白など。まだらのものも多い">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">珪化木</div>
+          <div class="sc-yomi">けいかぼく</div><div class="sc-name">珪化木</div>
           <div class="sc-desc">茶色・灰色・黒・白など。まだらのものも多い</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/welded-tuff.html">
+      <a class="stone-card" href="/stones/welded-tuff.html" data-s="溶結凝灰岩 ようけつぎょうかいがん 熱い火山灰がくっつき合ってできた、かたい石 灰色・こい灰色・うすい赤茶色など">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">溶結凝灰岩</div>
+          <div class="sc-yomi">ようけつぎょうかいがん</div><div class="sc-name">溶結凝灰岩</div>
           <div class="sc-desc">灰色・こい灰色・うすい赤茶色など</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/andesite.html">
+      <a class="stone-card" href="/stones/andesite.html" data-s="安山岩 あんざんがん 灰色の地に白いつぶ。火山の石 灰色〜黒っぽい灰色。赤っぽい茶色になったものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/andesite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">安山岩</div>
+          <div class="sc-yomi">あんざんがん</div><div class="sc-name">安山岩</div>
           <div class="sc-desc">灰色〜黒っぽい灰色。赤っぽい茶色になったものもある</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="pink" class="color-section">
+  <section id="pink" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#efb3b8"></span>ピンクっぽい石</h2>
     <p class="color-hint">ピンクのつぶが混ざった石は、その中の長石の色かもしれない。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/granite.html">
+      <a class="stone-card" href="/stones/granite.html" data-s="花崗岩 かこうがん 白・黒・ピンクのつぶが混ざった石 全体に白っぽい〜灰色。ピンクっぽいものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/granite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">花崗岩</div>
+          <div class="sc-yomi">かこうがん</div><div class="sc-name">花崗岩</div>
           <div class="sc-desc">全体に白っぽい〜灰色。ピンクっぽいものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/feldspar.html">
+      <a class="stone-card" href="/stones/feldspar.html" data-s="長石 ちょうせき 花崗岩の白やピンクのつぶ 白・クリーム色・うすいピンク・灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/feldspar.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">長石</div>
+          <div class="sc-yomi">ちょうせき</div><div class="sc-name">長石</div>
           <div class="sc-desc">白・クリーム色・うすいピンク・灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/rhyolite.html">
+      <a class="stone-card" href="/stones/rhyolite.html" data-s="流紋岩 りゅうもんがん 流れ模様のある白っぽい火山の石 白・うすい灰色・クリーム色・うすいピンク">
         <div class="sc-thumb"><img src="/images/stones/thumb/rhyolite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">流紋岩</div>
+          <div class="sc-yomi">りゅうもんがん</div><div class="sc-name">流紋岩</div>
           <div class="sc-desc">白・うすい灰色・クリーム色・うすいピンク</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/quartzite.html">
+      <a class="stone-card" href="/stones/quartzite.html" data-s="珪岩 けいがん 白っぽくて、とてもかたい。ほとんど石英の石 白・灰色。うすいピンクや茶色のものもある">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">珪岩</div>
+          <div class="sc-yomi">けいがん</div><div class="sc-name">珪岩</div>
           <div class="sc-desc">白・灰色。うすいピンクや茶色のものもある</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="yellow" class="color-section">
+  <section id="yellow" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#e2b93b"></span>黄色・金色の石</h2>
     <p class="color-hint">金色にキラッと光るつぶは、黄鉄鉱や、古くなった雲母のことが多い。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/pyrite.html">
+      <a class="stone-card" href="/stones/pyrite.html" data-s="黄鉄鉱 おうてっこう 金のように光る、サイコロ形の鉱物 うすい金色（真鍮色）">
         <div class="sc-thumb"><img src="/images/stones/thumb/pyrite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">黄鉄鉱</div>
+          <div class="sc-yomi">おうてっこう</div><div class="sc-name">黄鉄鉱</div>
           <div class="sc-desc">うすい金色（真鍮色）</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/sandstone.html">
+      <a class="stone-card" href="/stones/sandstone.html" data-s="砂岩 さがん 砂が固まった、ざらざらの石 灰色・茶色・黄土色・緑っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/sandstone.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">砂岩</div>
+          <div class="sc-yomi">さがん</div><div class="sc-name">砂岩</div>
           <div class="sc-desc">灰色・茶色・黄土色・緑っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/olivine.html">
+      <a class="stone-card" href="/stones/olivine.html" data-s="かんらん石 かんらんせき 玄武岩の中の、黄緑〜オリーブ色のつぶ 黄緑〜オリーブ色。鉄が多いと茶色〜黒っぽくなる">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">かんらん石</div>
+          <div class="sc-yomi">かんらんせき</div><div class="sc-name">かんらん石</div>
           <div class="sc-desc">黄緑〜オリーブ色。鉄が多いと茶色〜黒っぽくなる</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/mica.html">
+      <a class="stone-card" href="/stones/mica.html" data-s="雲母 うんも うすくはがれる、キラキラの鉱物 黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える">
         <div class="sc-thumb"><img src="/images/stones/thumb/mica.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">雲母</div>
+          <div class="sc-yomi">うんも</div><div class="sc-name">雲母</div>
           <div class="sc-desc">黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="purple" class="color-section">
+  <section id="purple" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:#b39ad6"></span>うす紫の石</h2>
     <p class="color-hint">うす紫のヒスイは、新潟県・富山県の海岸などで見つかることがある。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/jade.html">
+      <a class="stone-card" href="/stones/jade.html" data-s="ヒスイ ひすい 日本の国石。糸魚川の海岸で拾える 白が多い。緑・うす紫・青・黒などもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/jade.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
           <div class="sc-name">ヒスイ</div>
@@ -540,69 +843,69 @@
       </a>
     </div>
   </section>
-  <section id="mix" class="color-section">
+  <section id="mix" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:linear-gradient(90deg,#f2f2f2 0 25%,#333 25% 50%,#f2f2f2 50% 75%,#333 75%)"></span>白と黒のまだら・しまの石</h2>
     <p class="color-hint">ごま塩のようなまだらか、しま模様かで見分けよう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/granite.html">
+      <a class="stone-card" href="/stones/granite.html" data-s="花崗岩 かこうがん 白・黒・ピンクのつぶが混ざった石 全体に白っぽい〜灰色。ピンクっぽいものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/granite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">花崗岩</div>
+          <div class="sc-yomi">かこうがん</div><div class="sc-name">花崗岩</div>
           <div class="sc-desc">全体に白っぽい〜灰色。ピンクっぽいものもある</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/granodiorite.html">
+      <a class="stone-card" href="/stones/granodiorite.html" data-s="花崗閃緑岩 かこうせんりょくがん 花崗岩によく似た、黒いつぶが多めの石 白と黒のごま塩模様。花崗岩より少し灰色っぽい">
         <div class="sc-thumb">🪨</div>
         <div class="sc-body">
-          <div class="sc-name">花崗閃緑岩</div>
+          <div class="sc-yomi">かこうせんりょくがん</div><div class="sc-name">花崗閃緑岩</div>
           <div class="sc-desc">白と黒のごま塩模様。花崗岩より少し灰色っぽい</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/diorite.html">
+      <a class="stone-card" href="/stones/diorite.html" data-s="閃緑岩 せんりょくがん 白と黒のつぶがまだらの、花崗岩より黒い石 白と黒のまだら。花崗岩より黒っぽく、斑れい岩ほど黒くない">
         <div class="sc-thumb"><img src="/images/stones/thumb/diorite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">閃緑岩</div>
+          <div class="sc-yomi">せんりょくがん</div><div class="sc-name">閃緑岩</div>
           <div class="sc-desc">白と黒のまだら。花崗岩より黒っぽく、斑れい岩ほど黒くない</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/gneiss.html">
+      <a class="stone-card" href="/stones/gneiss.html" data-s="片麻岩 へんまがん 白と黒のしま模様が入った石 白と黒のしま。しまの幅は数ミリ〜1センチほど">
         <div class="sc-thumb"><img src="/images/stones/thumb/gneiss.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">片麻岩</div>
+          <div class="sc-yomi">へんまがん</div><div class="sc-name">片麻岩</div>
           <div class="sc-desc">白と黒のしま。しまの幅は数ミリ〜1センチほど</div>
         </div>
       </a>
     </div>
   </section>
-  <section id="sparkle" class="color-section">
+  <section id="sparkle" class="color-section" data-hide-on-search>
     <h2><span class="color-dot color-dot-lg" style="background:radial-gradient(circle at 30% 30%,#fffbe0 0,#e8d98a 40%,#b8b8b8 100%)"></span>キラキラ光る石</h2>
     <p class="color-hint">かたむけたとき、面全体が光るか、点々と光るかを見てみよう。</p>
     <div class="stone-grid">
-      <a class="stone-card" href="/stones/mica.html">
+      <a class="stone-card" href="/stones/mica.html" data-s="雲母 うんも うすくはがれる、キラキラの鉱物 黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える">
         <div class="sc-thumb"><img src="/images/stones/thumb/mica.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">雲母</div>
+          <div class="sc-yomi">うんも</div><div class="sc-name">雲母</div>
           <div class="sc-desc">黒（黒雲母）・銀色〜透明（白雲母）。古くなると金色っぽく見える</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/schist.html">
+      <a class="stone-card" href="/stones/schist.html" data-s="結晶片岩 けっしょうへんがん 緑や銀色に光る、うすくはがれる石 緑・銀色・黒っぽい灰色">
         <div class="sc-thumb"><img src="/images/stones/thumb/schist.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">結晶片岩</div>
+          <div class="sc-yomi">けっしょうへんがん</div><div class="sc-name">結晶片岩</div>
           <div class="sc-desc">緑・銀色・黒っぽい灰色</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/pyrite.html">
+      <a class="stone-card" href="/stones/pyrite.html" data-s="黄鉄鉱 おうてっこう 金のように光る、サイコロ形の鉱物 うすい金色（真鍮色）">
         <div class="sc-thumb"><img src="/images/stones/thumb/pyrite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">黄鉄鉱</div>
+          <div class="sc-yomi">おうてっこう</div><div class="sc-name">黄鉄鉱</div>
           <div class="sc-desc">うすい金色（真鍮色）</div>
         </div>
       </a>
-      <a class="stone-card" href="/stones/granite.html">
+      <a class="stone-card" href="/stones/granite.html" data-s="花崗岩 かこうがん 白・黒・ピンクのつぶが混ざった石 全体に白っぽい〜灰色。ピンクっぽいものもある">
         <div class="sc-thumb"><img src="/images/stones/thumb/granite.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></div>
         <div class="sc-body">
-          <div class="sc-name">花崗岩</div>
+          <div class="sc-yomi">かこうがん</div><div class="sc-name">花崗岩</div>
           <div class="sc-desc">全体に白っぽい〜灰色。ピンクっぽいものもある</div>
         </div>
       </a>

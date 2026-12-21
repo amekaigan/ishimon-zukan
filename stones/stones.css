@@ -328,6 +328,12 @@ h2,
   background: #f3eef7;
 }
 .stone-card .sc-body { padding: 10px 12px 12px; }
+.stone-card .sc-yomi {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a7aa0;
+  line-height: 1.2;
+}
 .stone-card .sc-name {
   font-size: 15px;
   font-weight: 700;
@@ -388,3 +394,12 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
   color: #888;
   margin-top: 2px;
 }
+
+/* ---------- 石の名前・色でさがす（一覧・色からさがす） ---------- */
+[hidden] { display: none !important; }
+.stone-search { margin: 4px 0 18px; }
+.ss-box { display: flex; align-items: center; gap: 8px; max-width: 560px; padding: 10px 14px; background: #fff; border: 2px solid #d6ccff; border-radius: 999px; }
+.ss-box:focus-within { border-color: #9b7bff; box-shadow: 0 0 0 4px rgba(155,123,255,0.18); }
+.ss-icon { font-size: 18px; }
+.ss-box input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 16px; font-weight: 700; color: #2a0a4a; background: transparent; }
+.stone-none { margin: 0 0 28px; padding: 14px 16px; border-radius: 16px; background: #fff8db; border: 1.5px solid #ffe08a; font-size: 14px; font-weight: 700; color: #5a4300; }
