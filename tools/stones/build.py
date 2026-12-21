@@ -170,6 +170,9 @@ def himitsu_html(s):
 """
 
 
+HK_BANNER = open(os.path.join(ROOT, "tools", "stones", "hakase_banner.html"), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, "tools", "stones", "hakase_banner.html")) else ""
+
+
 def quiz_html(s):
     """博士クイズ（3問・3択）。全問正解でその石のバッジ（stones/quiz.js が端末に保存）。
     stones.py の quiz は (問題, [正解, まちがい, まちがい], 解説)。表示の順番は石ごとに決まった並べかえ。"""
@@ -193,6 +196,7 @@ def quiz_html(s):
   <section class="zukan-section quiz" id="quiz" data-sid="{s['id']}" data-name="{s['name']}">
     <h2>🎓 博士クイズ</h2>
     <p class="qz-lead">3問ぜんぶ正解で「<strong>{s['name']}バッジ</strong>」がもらえるよ！ わからなかったら、このページを読み返してみよう。</p>
+    <p class="qz-gift">🎁 バッジを集めると、ゲームで<strong>限定「ひらめきシャワー」</strong>の石モンがもらえるよ（<a href="/stones/#hk">くわしく</a>）</p>
 {chr(10).join(qs)}
     <div class="qz-result" hidden></div>
   </section>
@@ -515,8 +519,9 @@ def build_index():
   </section>""")
     all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
     quiz_total = sum(1 for i in all_ids if ALL[i].get("quiz"))
-    badge = f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}" hidden></div>
+    badge = HK_BANNER.replace('href="/stones/"', 'href="#igneous"').replace('クイズにちょうせん →', 'クイズへ ↓') + f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}" hidden></div>
   <script src="/stones/quiz.js?v=1" defer></script>
+  <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
     if "<!-- ZUKAN-LIST:BEGIN" in src:

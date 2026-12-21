@@ -908,7 +908,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.115.0'; // v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.116.0'; // v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -3564,6 +3564,26 @@ function HomeView({ authLoading, claimableMissions, collection, fileRef, firebas
             </div>
           </div>
         )}
+
+        {/* v2.116.0: 石の図鑑の博士クイズ × ひらめきシャワーの案内（大博士になるまで） */}
+        {!(player.titles || []).includes('zukan_hakase_25') && (() => {
+          const nb = zukanBadgeCount();
+          const next = nb < 3 ? { n: 3, t: '★3以上かくていガチャ' } : nb < 10 ? { n: 10, t: '博士のタマゴ' } : { n: 25, t: '金のひらめきシャワー' };
+          return (
+            <a href="/stones/" className="w-full rounded-2xl overflow-hidden flex items-stretch text-white active:scale-95 transition-transform"
+              style={{ background: 'linear-gradient(135deg, #3b2f8f, #7b4bd6)', border: '2px solid #b9a8ff', boxShadow: '0 4px 0 #2a1f66', textDecoration: 'none' }}>
+              <div className="relative flex-shrink-0" style={{ width: 92, background: 'radial-gradient(circle at 50% 40%, #fff 0%, #e9e4ff 70%)' }}>
+                <img src="/images/examples/ex3.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
+                <HiramekiShower styleId="hirameki" n={8} />
+              </div>
+              <div className="flex-1 p-3 text-left">
+                <div className="text-[10px] font-black inline-block rounded-full px-2 py-0.5 mb-1" style={{ background: '#ffe066', color: '#5a3a00' }}>石の図鑑 × ゲーム</div>
+                <div className="font-black text-sm leading-snug">博士クイズで 限定「ひらめきシャワー」の 石モンを もらおう</div>
+                <div className="text-[11px] font-bold mt-1 opacity-90">🎖️ バッジ {nb}こ ／ あと {next.n - nb}こで {next.t}</div>
+              </div>
+            </a>
+          );
+        })()}
 
         {/* 今日のミッション一覧（受取可能なものがない時だけ表示。あるときは上部の通知ボタンに集約） */}
         {claimableMissions === 0 && (

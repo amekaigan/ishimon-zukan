@@ -1,3 +1,4 @@
+@import url('/hakase-banner.css?v=2');
 /* =============================================
    石の図鑑 - 共通スタイル（/stones/ 配下の全ページ）
    common.css の後に読み込む
@@ -460,3 +461,6 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .badge-summary .bs-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb347, #ff6b35); }
 .stone-card { position: relative; }
 .stone-card.has-badge::after { content: "🎖️"; position: absolute; top: 6px; right: 6px; font-size: 22px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+
+.qz-gift { font-size: 13px; font-weight: 700; color: #4b2fa8; background: #f1edff; border: 1.5px solid #d6ccff; border-radius: 14px; padding: 8px 12px; margin: -6px 0 14px; line-height: 1.7; }
+.badge-summary { margin-top: 14px; }
