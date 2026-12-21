@@ -137,24 +137,27 @@ strong { color: #C71F8E; font-weight:700; }
   font-weight:700;
 }
 .footer-nav {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: 32px;
   padding-top: 20px;
   border-top: 2px dashed rgba(0,0,0,0.1);
 }
 .footer-nav a {
-  display: inline-block;
-  color: #5A1A78;
-  font-weight:700;
-  font-size: 13px;
+  display: block;
+  text-align: center;
+  color: #2a2140;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
   text-decoration: none;
-  padding: 8px 14px;
-  margin: 0 4px;
-  border-radius: 999px;
-  background: rgba(199,125,255,0.15);
-  border: 1.5px solid rgba(90,26,120,0.3);
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: #f4faff;
+  border: 1px solid rgba(43,127,214,0.2);
 }
-.footer-nav a:hover { background: rgba(199,125,255,0.3); }
+.footer-nav a:hover { background: #e6f2ff; }
 .back-home {
   display: block;
   text-align: center;
@@ -315,9 +318,14 @@ strong { color: #C71F8E; font-weight:700; }
   <p style="font-size: 11px; color: #999; margin-top: 8px;">なお、本ゲームは個人開発のため、お問い合わせへの返信にはお時間をいただく場合があります。あらかじめご了承ください。</p>
 
   <div class="footer-nav">
-    <a href="javascript:history.back()">← 戻る</a>
-    <a href="/privacy.html">🔒 プライバシーポリシー</a>
-    <a href="/">🏠 ホームへ</a>
+    <a href="/">ホーム</a>
+    <a href="/stones/">石の図鑑</a>
+    <a href="/about.html">石モン図鑑とは</a>
+    <a href="/stories/memories.html">マガジン</a>
+    <a href="/sitemap.html">サイトマップ</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a href="/terms.html">利用規約</a>
+    <a href="mailto:ishimonzukan@gmail.com">お問い合わせ</a>
   </div>
   <a href="/game/" class="back-home">▶ ゲームを始める</a>
   <div class="meta-footer">📅 最終更新日: 2026年5月23日 / バージョン: 1.0.0</div>
