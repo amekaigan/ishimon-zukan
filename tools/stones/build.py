@@ -137,6 +137,39 @@ def ic_pair_html(sid, name, s=None):
 """
 
 
+HIMITSU_KIND = {
+    "name": ("🏷️", "名前のひみつ"),
+    "life": ("🏠", "くらしの中の石"),
+    "record": ("🌟", "すごい！"),
+}
+
+
+def himitsu_html(s):
+    """博士のひみつ：子どもが人に話したくなる事実をカードで。出典つき（stones.py の himitsu）。"""
+    items = s.get("himitsu")
+    if not items:
+        return ""
+    cards = []
+    for kind, title, text, srcs in items:
+        icon, label = HIMITSU_KIND[kind]
+        src = "／".join(f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>' for n, u in srcs)
+        cards.append(f"""      <div class="himitsu-card himitsu-{kind}">
+        <div class="hm-head"><span class="hm-icon" aria-hidden="true">{icon}</span><span class="hm-label">{label}</span></div>
+        <div class="hm-title">{title}</div>
+        <p class="hm-text">{text}</p>
+        <p class="hm-src">出典：{src}</p>
+      </div>""")
+    return f"""
+  <section class="zukan-section himitsu" id="himitsu">
+    <h2>🎓 博士のひみつ</h2>
+    <p class="hm-lead">友だちや家族に話したくなる、{s['name']}のひみつ。</p>
+    <div class="himitsu-grid">
+{chr(10).join(cards)}
+    </div>
+  </section>
+"""
+
+
 def page(s):
     sid, name, yomi = s["id"], s["name"], s["yomi"]
     ic_pair = ic_pair_html(sid, name, s)
@@ -271,7 +304,7 @@ def page(s):
 {data_rows}
     </tbody>
   </table>
-{s.get("feature", "")}
+{s.get("feature", "")}{himitsu_html(s)}
   <section class="zukan-section">
     <h2>{name}の見分け方</h2>
     <ul class="check-list">
