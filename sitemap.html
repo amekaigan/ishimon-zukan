@@ -78,9 +78,9 @@ a.page-link:hover{color:var(--ember);text-decoration:underline;}
 
 /* ===== FOOTER ===== */
 footer{background:#0f0820;padding:36px 24px;text-align:center;border-top:1px solid rgba(199,125,255,0.15);}
-.footer-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
-.footer-links a{color:rgba(255,255,255,0.45);font-size:12px;text-decoration:none;transition:color 0.2s;}
-.footer-links a:hover{color:rgba(255,255,255,0.85);}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 16px;}
+.footer-links a{display:block;text-align:center;color:rgba(255,255,255,0.85);font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;padding:12px 6px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);transition:background 0.2s;}
+.footer-links a:hover{background:rgba(255,255,255,0.12);}
 .footer-copy{color:rgba(255,255,255,0.25);font-size:11px;}
 .footer-updated{color:rgba(255,255,255,0.2);font-size:11px;margin-top:6px;}
 
@@ -384,7 +384,12 @@ footer{background:#0f0820;padding:36px 24px;text-align:center;border-top:1px sol
 <footer>
   <div class="footer-links">
     <a href="/">ホーム</a>
-    <a href="/game/">ゲームをプレイ</a>
+    <a href="/stones/">石の図鑑</a>
+    <a href="/about.html">石モン図鑑とは</a>
+    <a href="/stories/memories.html">マガジン</a>
+    <a href="/sitemap.html">サイトマップ</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a href="/terms.html">利用規約</a>
     <a href="mailto:ishimonzukan@gmail.com">お問い合わせ</a>
   </div>
   <p class="footer-copy">© 2026 石モン図鑑. All rights reserved.</p>
