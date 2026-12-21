@@ -764,13 +764,35 @@ dict(
 dict(
   id="agate", name="めのう", yomi="めのう", cat="mineral",
   subtitle="しま模様が美しい、半透明の石",
-  title="めのうの見分け方と拾える場所｜しま模様が美しい半透明の石",
-  desc="めのうは、石英のなかまで、しま模様と半透明のツヤが美しい石。海岸で拾えることもあります。見分け方、できかた、拾える場所を紹介します。",
+  title="めのう（しまめのう）の見分け方と拾える場所｜別名と誕生石も",
+  desc="めのう（しまめのう）は、しま模様と半透明のツヤが美しい石英のなかま。別名のオニキス・サードニクス（8月の誕生石）とのちがい、見分け方、拾える海岸を紹介します。",
+  updated="2026-12-21",
   card="しま模様が美しい、半透明の石",
   lead="半透明で、年輪のようなしま模様が入った美しい石。石英と同じ成分の、とても細かい結晶が集まってできています。昔から、宝石やアクセサリーとして大切にされてきました。",
-  data=[("石の種類","鉱物（石英のなかま）"),("主な成分","二酸化ケイ素（石英と同じ）"),
+  data=[("石の種類","鉱物（石英のなかま）"),("別名","しまめのう（縞瑪瑙）、アゲート"),("主な成分","二酸化ケイ素（石英と同じ）"),
         ("かたさ","モース硬度 6.5〜7。釘で傷がつかない"),("色","白・灰色・オレンジ・赤・茶色など。しま模様"),
         ("ツヤ","ろうのようなツヤ"),("見つかる場所","北海道・東北・北陸などの日本海側の海岸、火山岩の地域の河原")],
+  feature="""
+  <section class="zukan-section" id="shimamenou">
+    <h2>しまめのうとは？ 別名と誕生石</h2>
+    <div class="prose">
+      <p><strong>しま模様がはっきり見えるめのうを「しまめのう（縞瑪瑙）」</strong>といいます。英語では「バンデッドアゲート」。しまの色や並び方によって、宝石としては別の名前で呼ばれます。</p>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>しま模様</th><th>呼び名</th><th>特ちょう</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><svg width="56" height="28" viewBox="0 0 56 28" role="img" aria-label="いろいろな色の、まがったしま"><rect width="56" height="28" rx="6" fill="#e9d8c4"/><path d="M0 9q14-7 28 0t28 0" stroke="#c9803d" stroke-width="4" fill="none"/><path d="M0 19q14-7 28 0t28 0" stroke="#8a5a3c" stroke-width="4" fill="none"/></svg></td><th>しまめのう</th><td>しま模様がはっきりしためのう全体の呼び名</td></tr>
+        <tr><td><svg width="56" height="28" viewBox="0 0 56 28" role="img" aria-label="黒と白の、まっすぐなしま"><rect width="56" height="28" rx="6" fill="#222"/><rect y="6" width="56" height="4" fill="#f4f4f4"/><rect y="17" width="56" height="4" fill="#f4f4f4"/></svg></td><th>オニキス</th><td>もとは黒と白の、まっすぐなしま。いまは黒一色の石もこう呼ばれる</td></tr>
+        <tr><td><svg width="56" height="28" viewBox="0 0 56 28" role="img" aria-label="赤茶と白の、まっすぐなしま"><rect width="56" height="28" rx="6" fill="#a4442a"/><rect y="6" width="56" height="4" fill="#f6efe6"/><rect y="17" width="56" height="4" fill="#f6efe6"/></svg></td><th>サードニクス<br><span style="font-size:0.85em">（べにしまめのう）</span></th><td>赤茶と白の、まっすぐなしま。<strong>8月の誕生石</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="prose">
+      <p>サードニクス（サードオニキス）は、日本で1958年に誕生石が決められたときから8月の誕生石で、2021年に誕生石が見直されたあとも、ペリドット・スピネルとならぶ8月の誕生石です。</p>
+      <p style="font-size:0.85em">出典：<a href="https://www.gia.edu/jp/birthstones/august-birthstones" rel="noopener" target="_blank">GIA（米国宝石学会）「8月の誕生石」</a>／全国宝石卸商協同組合の誕生石改訂（2021年12月20日発表）を伝える<a href="https://www.daily.co.jp/society/life/2021/12/20/0014929848.shtml" rel="noopener" target="_blank">デイリースポーツの記事</a></p>
+    </div>
+  </section>""",
   checks=[("光にかざすと、ふちが透ける。","石英より少しにごった、やわらかい透け方。"),
           ("しま模様が入っていることがある。","年輪や等高線のような模様。"),
           ("表面に、ろうそくのようなツヤがある。",""),
