@@ -898,7 +898,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.111.0'; // v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.112.0'; // v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -1136,12 +1136,19 @@ const generateAiImageRaw = async (prompt, seed) => {
       throw err;
     }
     const blob = await res.blob();
-    return await new Promise((resolve, reject) => {
+    const rawUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
       reader.onerror = reject;
       reader.readAsDataURL(blob);
     });
+    // v2.112.0: 届いた絵はPNG（1体 約2MB）。そのまま持つと100体で200MBを超え、iPhoneが落ちる。
+    //   見た目はほぼ変えずにJPEG（1体 約0.2MB）に縮めて持つ。縮められなければ元のまま。
+    if (typeof rawUrl === 'string' && rawUrl.startsWith('data:image/png')) {
+      const small = await _shrinkDataUrl(rawUrl, 1024, 0.9);
+      if (small && small.length < rawUrl.length) return small;
+    }
+    return rawUrl;
   } catch (e) {
     clearTimeout(timeout);
     console.error('AI generation failed:', e);
@@ -4477,6 +4484,43 @@ function IshimonZukan() {
     return () => clearTimeout(t2);
   }, [collection, pendingTick, initialLoading]);
 
+  // v2.112.0: 今いる石モンの絵（PNG・1体 約2MB）を、裏で1体ずつJPEG（約0.2MB）に縮める。
+  //   100体を超えると絵だけで200MB以上になり、削除・保存・アプリの切り替えでiPhoneが落ちていた。
+  //   5体ずつまとめて保存。途中で閉じても、次に開いたとき残りから続ける。
+  useEffect(() => {
+    if (initialLoading || window._jpegMigBusy) return;
+    const targets = collection.filter(m => m && m.id && typeof m.imageDataUrl === 'string'
+      && m.imageDataUrl.startsWith('data:image/png') && m.imageDataUrl.length > 300000);
+    if (targets.length === 0) return;
+    window._jpegMigBusy = true;
+    (async () => {
+      await new Promise(r => setTimeout(r, 4000)); // 起動直後の重い時間をさける
+      for (let i = 0; i < targets.length; i += 5) {
+        const patch = {};
+        for (const m of targets.slice(i, i + 5)) {
+          const small = await _shrinkDataUrl(m.imageDataUrl, 1024, 0.9);
+          if (small && small.length < m.imageDataUrl.length) {
+            patch[m.id] = small;
+            await saveCachedImage(m, small);
+          }
+          await new Promise(r => setTimeout(r, 200));
+        }
+        const ids = Object.keys(patch);
+        if (ids.length > 0) {
+          setCollection(prev => {
+            const next = prev.map(c => patch[c.id] ? { ...c, imageDataUrl: patch[c.id] } : c);
+            saveCollection(next).catch(() => {});
+            return next;
+          });
+          setSelected(prev => (prev && patch[prev.id]) ? { ...prev, imageDataUrl: patch[prev.id] } : prev);
+        }
+        console.log(`[絵の軽量化] ${Math.min(i + 5, targets.length)}/${targets.length}体`);
+        await new Promise(r => setTimeout(r, 1500));
+      }
+      window._jpegMigBusy = false;
+    })();
+  }, [initialLoading, collection.length]);
+
   // アプリを閉じる・バックグラウンド時に強制保存（iOS対応）
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -4493,7 +4537,9 @@ function IshimonZukan() {
             const ref = doc(db, 'users', uid, 'data', key.replace(/[\/.]/g, '_'));
             setDoc(ref, { value: data, updatedAt: Date.now() }).catch(() => {});
           };
-          pushFS('ishimon-collection-v3', JSON.stringify(collection));
+          // v2.112.0: 差分保存のときは石モンは1体ずつ保存済み。画像込みの全体を文字にすると
+          //   100体で200MBを超え、アプリを閉じるたびにiPhoneが落ちる原因になっていた。
+          if (!window._fsDiffMode) pushFS('ishimon-collection-v3', JSON.stringify(collection));
           pushFS('ishimon-player-v3', JSON.stringify(player));
         }
       }
@@ -9951,7 +9997,13 @@ function IshimonZukan() {
           // v2.29.4: クラウド保存の重さを見える化（コレクションのMB数とチャンク数）
           const dataSizeInfo = React.useMemo(() => {
             try {
-              const c = JSON.stringify(collection || []);
+              // v2.112.0: 画像込みの全体を文字にしない（重さで落ちるため）。長さだけ足す
+              let len = 2;
+              for (const m of (collection || [])) {
+                const lite = _monLite(m);
+                len += JSON.stringify(lite).length + (lite && lite._imgLen || 0) + (lite && lite._photoLen || 0) + 1;
+              }
+              const c = { length: len };
               const mb = (c.length / 1024 / 1024).toFixed(1);
               const chunks = Math.ceil(c.length / 700000);
               return `データ量: ${mb} MB（${chunks}分割で送信）`;
