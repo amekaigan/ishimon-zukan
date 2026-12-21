@@ -170,6 +170,35 @@ def himitsu_html(s):
 """
 
 
+def quiz_html(s):
+    """博士クイズ（3問・3択）。全問正解でその石のバッジ（stones/quiz.js が端末に保存）。
+    stones.py の quiz は (問題, [正解, まちがい, まちがい], 解説)。表示の順番は石ごとに決まった並べかえ。"""
+    items = s.get("quiz")
+    if not items:
+        return ""
+    import random
+    qs = []
+    for n, (q, choices, exp) in enumerate(items, 1):
+        order = list(range(len(choices)))
+        random.Random(f"{s['id']}-{n}").shuffle(order)
+        btns = "".join(
+            f'<button type="button" class="qz-c" data-ok="{1 if k == 0 else 0}">{esc(choices[k])}</button>'
+            for k in order)
+        qs.append(f"""    <div class="qz-q">
+      <div class="qz-t"><span class="qz-n">Q{n}</span>{esc(q)}</div>
+      <div class="qz-cs">{btns}</div>
+      <p class="qz-x" hidden>{esc(exp)}</p>
+    </div>""")
+    return f"""
+  <section class="zukan-section quiz" id="quiz" data-sid="{s['id']}" data-name="{s['name']}">
+    <h2>🎓 博士クイズ</h2>
+    <p class="qz-lead">3問ぜんぶ正解で「<strong>{s['name']}バッジ</strong>」がもらえるよ！ わからなかったら、このページを読み返してみよう。</p>
+{chr(10).join(qs)}
+    <div class="qz-result" hidden></div>
+  </section>
+"""
+
+
 def page(s):
     sid, name, yomi = s["id"], s["name"], s["yomi"]
     ic_pair = ic_pair_html(sid, name, s)
@@ -350,6 +379,7 @@ def page(s):
     </ul>
   </section>
 
+{quiz_html(s)}
   <!-- この石を石モンにすると -->
   <section class="ishimon-card">
     <div class="ic-label">ISHIMON ZUKAN</div>
@@ -394,6 +424,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
+{'<script src="/stones/quiz.js?v=1" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -483,7 +514,11 @@ def build_index():
     </div>
   </section>""")
     all_ids = [i for k, _, _ in CATEGORIES for i in groups[k]]
-    body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
+    quiz_total = sum(1 for i in all_ids if ALL[i].get("quiz"))
+    badge = f"""  <div id="badge-summary" class="badge-summary" data-total="{quiz_total}" hidden></div>
+  <script src="/stones/quiz.js?v=1" defer></script>
+"""
+    body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"
     if "<!-- ZUKAN-LIST:BEGIN" in src:
         src = re.sub(r"<!-- ZUKAN-LIST:BEGIN.*?<!-- ZUKAN-LIST:END -->", lambda m: body, src, flags=re.S)
     else:
