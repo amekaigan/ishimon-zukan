@@ -22,8 +22,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from stones import CATEGORIES, HANDMADE, RIVER_CAUTION, STONES  # noqa: E402
 from photos import PHOTOS  # noqa: E402
+from colors import build_colors  # noqa: E402
 
 DATE = "2026-10-14"
+COLORS_DATE = "2026-12-21"  # 「色からさがす」ページの公開日
 SITE = "https://ishimonzukan.com"
 CAT = {k: (label, desc) for k, label, desc in CATEGORIES}
 
@@ -429,6 +431,14 @@ def build_sitemaps():
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>""" for i in ids)
+    # 色からさがす（colors.py が作る入口ページ）
+    urls = f"""
+  <url>
+    <loc>{SITE}/stones/colors.html</loc>
+    <lastmod>{COLORS_DATE}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>""" + urls
     newest = max(stone_updated(ALL[i]) for i in ids)
     anchor = f"<loc>{SITE}/stones/</loc>"
     a = src.index(anchor)
@@ -442,6 +452,9 @@ def build_sitemaps():
     items = ["""      <li>
         <div class="link-row"><a class="page-link" href="/stones/">石の図鑑 一覧</a></div>
         <p class="link-description">河原や海岸で拾える石を、1種類ずつ紹介。</p>
+      </li>""", """      <li>
+        <div class="link-row"><a class="page-link" href="/stones/colors.html">色からさがす</a></div>
+        <p class="link-description">拾った石を、白・黒・緑・赤・透明などの色からさがす。</p>
       </li>"""]
     for i in ids:
         items.append(f"""      <li>
@@ -463,6 +476,7 @@ def main():
     for s in STONES:
         open(os.path.join(ROOT, "stones", f"{s['id']}.html"), "w", encoding="utf-8").write(page(s))
     patch_handmade()
+    build_colors(ROOT, ALL, thumb_html, COLORS_DATE)
     build_index()
     build_sitemaps()
     print(f"built {len(STONES)} pages + index + sitemaps")
