@@ -111,7 +111,7 @@
       card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
       if (done) card.classList.add('complete');
     });
-    // 台紙のタブ。いつもは1まいめ、1まいめをコンプリートしたら2まいめを開く
+    // 台紙のタブ。いつもは1まいめ。1まいめをコンプリートし、2まいめに石が入っていたら2まいめを開く
     var cards = sum.querySelectorAll('.st-card'), tabs = sum.querySelectorAll('.st-tab');
     function showCard(no) {
       cards.forEach(function (c) { c.hidden = c.getAttribute('data-card') !== String(no); });
@@ -119,7 +119,8 @@
     }
     tabs.forEach(function (t) { t.addEventListener('click', function () { showCard(t.getAttribute('data-tab')); }); });
     var first = sum.querySelector('.st-card[data-card="1"]');
-    if (first && first.classList.contains('complete')) showCard(2);
+    var hasNext = !!sum.querySelector('.st-card[data-card="2"] .st-slot[data-sid]'); // 2まいめにクイズのある石が入ってから
+    if (first && first.classList.contains('complete') && hasNext) showCard(2);
     var head = sum.querySelector('.bs-head');
     head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
       '<div class="bs-s">' + (n === 0
