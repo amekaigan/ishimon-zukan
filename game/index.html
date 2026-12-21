@@ -898,7 +898,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.112.1'; // v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.113.0'; // v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -2145,6 +2145,10 @@ const TITLES = [
     check: ({ collection }) => { const s = new Set(); collection.forEach(m => { const p = parsePrefecture(m.location && m.location.name); if (p) s.add(p); }); return s.size >= 47; }},
   { id: 'pref_complete', emoji: '🏆', name: '県マスター', desc: 'ひとつの県の ぜんぶの市区町村を制覇した', rarity: 'legendary',
     check: ({ collection }) => { const byPref = {}; collection.forEach(m => { const p = parsePrefecture(m.location && m.location.name); const mu = parseMunicipality(m.location && m.location.name); if (p && mu) { (byPref[p] = byPref[p] || new Set()).add(mu); } }); return Object.keys(byPref).some(p => ISHIMON_PREF_MUNI_TOTAL[p] && byPref[p].size >= ISHIMON_PREF_MUNI_TOTAL[p]); }},
+
+  // ===== v2.113.0: ログイン記念 =====
+  { id: 'cloud_guard', emoji: '🛡️', name: '石モンの まもりびと', desc: 'おうちの人と ログインして 石モンを まもった', rarity: 'rare',
+    check: ({ player }) => !!(player && player.cloudReward) },
 ];
 
 // 新規獲得した称号IDの配列を返す（未獲得 & 条件達成）
@@ -2920,6 +2924,15 @@ function CollectionView({ collection, collectionFilter, collectionSort, collecti
     return (
       <div className="px-3 pt-4 pb-32" style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <h2 className="text-2xl font-black text-white text-center mb-0.5" style={{ textShadow: '0 3px 0 rgba(0,0,0,0.3)' }}>図鑑</h2>
+        {/* v2.113.0: 未ログインの人に、この端末だけに保存していることを小さく知らせる */}
+        {!window._currentUid && collection.length > 0 && (
+          <button onClick={() => window.dispatchEvent(new CustomEvent('ishimon-login-nudge'))}
+            className="mx-auto mb-2 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black active:scale-95"
+            style={{ background: 'rgba(255,224,102,0.16)', border: '1.5px solid rgba(255,224,102,0.6)', color: '#FFE066' }}>
+            <span>📱 この端末だけに 保存中</span>
+            <span className="rounded-full px-2 py-0.5 text-[10px]" style={{ background: '#FFE066', color: '#4a2a00' }}>まもる</span>
+          </button>
+        )}
         <button onClick={() => setView('placemap')}
           className="w-full mb-2 py-2.5 rounded-2xl text-white font-black active:scale-95 transition-transform"
           style={{ background: 'linear-gradient(135deg, #4CC9F0, #4361EE)', boxShadow: '0 4px 0 #2A3FAE', border: '2px solid white' }}>
@@ -3985,7 +3998,9 @@ function IshimonZukan() {
   const [showProfile, setShowProfile] = useState(false);
   const [showEquip, setShowEquip] = useState(null);
   const [equipTab, setEquipTab] = useState('sword'); // 装備画面のタブ（App側に保持＝再描画で戻らない）
-  const [showQuotaOver, setShowQuotaOver] = useState(false); // 1日の枠オーバー時のやさしい画面
+  const [showQuotaOver, setShowQuotaOver] = useState(false);
+  const [loginNudge, setLoginNudge] = useState(null);     // v2.113.0: ログインのおすすめ（理由: n3/n10/n30/rare/cap/badge）
+  const [pendingNudge, setPendingNudge] = useState(null); // v2.113.0: 誕生の演出が終わってから出すために待たせる // 1日の枠オーバー時のやさしい画面
   const [showShareCard, setShowShareCard] = useState(null); // v2.16.0: シェアカード表示用
   const [showGacha, setShowGacha] = useState(false);
   const [gachaResults, setGachaResults] = useState([]);
@@ -4485,6 +4500,63 @@ function IshimonZukan() {
     const t2 = setTimeout(() => setPendingTick(v => v + 1), Math.min(delay, 60000));
     return () => clearTimeout(t2);
   }, [collection, pendingTick, initialLoading]);
+
+  // ===== v2.113.0: ログインのおすすめ =====
+  //   毎回は出さない。「消えたら悲しい」瞬間（3・10・30体目、★4以上、その日の上限）に、理由ごとに1回きり・1日1回まで。
+  //   子どもはGoogleアカウントを自分で作れないので「おうちの人に たのんでね」の形にする（英語版では出さない）。
+  const LOGIN_NUDGE_KEY = 'ishimon-login-nudge-v1';
+  const maybeNudgeLogin = (reason) => {
+    if (firebaseUser || window._currentUid || !firebaseReady) return;
+    if (reason !== 'badge') {
+      try {
+        const st = JSON.parse(localStorage.getItem(LOGIN_NUDGE_KEY) || '{}');
+        const done = st.done || {};
+        const today = todayKey();
+        if (done[reason] || st.last === today) return;
+        done[reason] = 1;
+        localStorage.setItem(LOGIN_NUDGE_KEY, JSON.stringify({ done, last: today }));
+      } catch (_) { return; }
+    }
+    setLoginNudge(reason);
+  };
+  // 図鑑の「まもる」ボタンから
+  useEffect(() => {
+    const h = () => maybeNudgeLogin('badge');
+    window.addEventListener('ishimon-login-nudge', h);
+    return () => window.removeEventListener('ishimon-login-nudge', h);
+  });
+  // 石モンが増えたとき：★4以上 → 30体 → 10体 → 3体 の順で理由を決めて待たせる
+  const _nudgePrevIds = useRef(null);
+  useEffect(() => {
+    if (initialLoading) return;
+    const prev = _nudgePrevIds.current;
+    _nudgePrevIds.current = new Set(collection.map(m => m && m.id));
+    if (!prev || collection.length <= prev.size) return; // 起動直後・減ったときは何もしない
+    const added = collection.filter(m => m && !prev.has(m.id));
+    const n = collection.length;
+    if (added.some(m => (m.rarity || 0) >= 4 && !m.egg)) setPendingNudge('rare');
+    else if (prev.size < 30 && n >= 30) setPendingNudge('n30');
+    else if (prev.size < 10 && n >= 10) setPendingNudge('n10');
+    else if (prev.size < 3 && n >= 3) setPendingNudge('n3');
+  }, [collection.length, initialLoading]);
+  // 誕生の演出や詳細画面が閉じてから出す
+  useEffect(() => {
+    if (!pendingNudge || newMon || pendingMon || aiGenerating || selected || showQuotaOver || newTitleAlert) return;
+    const t = setTimeout(() => { maybeNudgeLogin(pendingNudge); setPendingNudge(null); }, 900);
+    return () => clearTimeout(t);
+  }, [pendingNudge, newMon, pendingMon, aiGenerating, selected, showQuotaOver, newTitleAlert]);
+  // ログイン記念：はじめてログインした人に、称号「石モンの まもりびと」と「月のお守り」を1回だけ
+  useEffect(() => {
+    if (initialLoading || !firebaseUser || !player || player.cloudReward) return;
+    const updated = { ...player, cloudReward: true, inventory: [...(player.inventory || []), 'charm_3'] };
+    updated.titles = [...new Set([...(player.titles || []), 'cloud_guard'])];
+    setPlayer(updated);
+    savePlayer(updated);
+    const t = getTitleById('cloud_guard');
+    if (t) setNewTitleAlert({ titles: [t] });
+    setToast('🌙 ログイン記念に「月のお守り」を もらったよ！');
+    setTimeout(() => setToast(''), 6000);
+  }, [initialLoading, firebaseUser, player && player.cloudReward]);
 
   // v2.112.0: 今いる石モンの絵（PNG・1体 約2MB）を、裏で1体ずつJPEG（約0.2MB）に縮める。
   //   100体を超えると絵だけで200MB以上になり、削除・保存・アプリの切り替えでiPhoneが落ちていた。
@@ -11517,13 +11589,48 @@ function IshimonZukan() {
               <div className="text-white font-black text-xl mb-2 leading-relaxed" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.4)' }}>きょうは たくさんの<br/>石モンに 会えたね！</div>
               <div className="text-yellow-100 font-bold text-sm mb-1">また あした あそびに きてね</div>
               <div className="text-white/60 text-xs font-bold mb-5">{(player.instantBirths || 0) >= FREE_INSTANT_BIRTHS && window._currentUid !== window.OWNER_UID ? `（タマゴは 1日 ${DAILY_EGG_LIMIT}こ まで もらえるよ）` : `（1日 ${DAILY_FREE_GEN}回まで あそべるよ）`}</div>
-              <button onClick={() => setShowQuotaOver(false)}
+              <button onClick={() => { setShowQuotaOver(false); setPendingNudge('cap'); }}
                 className="w-full text-purple-900 font-black text-base py-3 rounded-full active:scale-95"
                 style={{ background: 'linear-gradient(135deg, #FFE066, #FFD700)' }}>おやすみ 🌟</button>
             </div>
           </div>
         </div>
       )}
+      {/* v2.113.0: ログインのおすすめ */}
+      {loginNudge && (() => {
+        const MSG = {
+          n3:    { icon: '🎉', title: '3体 そろったね！', body: 'いまの 石モンは この端末の中だけに いるよ。' },
+          n10:   { icon: '📖', title: '10体 あつまったね！', body: 'こんなに たくさん、なくしたら かなしいね。' },
+          n30:   { icon: '🏆', title: '30体 あつまったね！', body: 'すごい ずかんに なってきたよ。' },
+          rare:  { icon: '🌟', title: 'レアな 石モンが 生まれた！', body: 'この子を なくさないように まもろう。' },
+          cap:   { icon: '🌙', title: 'また あした 会おうね', body: 'しばらく あそばないと、石モンが きえて しまう ことが あるよ。' },
+          badge: { icon: '🛡️', title: '石モンを まもろう', body: 'いまの 石モンは この端末の中だけに いるよ。' },
+        }[loginNudge] || {};
+        return (
+          <div className="fixed inset-0 z-[85] flex items-center justify-center p-6"
+            style={{ background: 'rgba(18,14,28,0.8)' }}
+            onClick={() => setLoginNudge(null)}>
+            <div className="w-full max-w-xs rounded-3xl p-6 text-center relative overflow-hidden"
+              style={{ background: 'linear-gradient(160deg, #1f5f8b 0%, #3b2f6b 100%)', border: '3px solid #FFE066', boxShadow: '0 14px 44px rgba(0,0,0,0.55)' }}
+              onClick={e => e.stopPropagation()}>
+              <div className="text-6xl mb-2" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }}><Emo e={MSG.icon} size={1} /></div>
+              <div className="text-white font-black text-xl mb-2 leading-relaxed">{MSG.title}</div>
+              <div className="text-white/90 font-bold text-sm mb-3 leading-relaxed">{MSG.body}</div>
+              <div className="rounded-2xl px-3 py-3 mb-4 text-left" style={{ background: 'rgba(255,255,255,0.12)', border: '1.5px solid rgba(255,255,255,0.25)' }}>
+                <div className="text-yellow-200 font-black text-sm mb-1">👨‍👩‍👧 おうちの人に たのんでね</div>
+                <div className="text-white/85 text-xs font-bold leading-relaxed">Googleで ログインすると、石モンが クラウドに 保存されて、端末を かえても きえないよ。</div>
+                <div className="text-white/85 text-xs font-bold leading-relaxed mt-1">ログインの きねんに「月のお守り」と 称号が もらえるよ。</div>
+              </div>
+              <button onClick={() => { setLoginNudge(null); signInWithGoogle(); }}
+                disabled={authLoading || !firebaseReady}
+                className="w-full text-purple-900 font-black text-base py-3 rounded-full active:scale-95 mb-2"
+                style={{ background: 'linear-gradient(135deg, #FFE066, #FFD700)' }}>Googleで ログイン</button>
+              <button onClick={() => setLoginNudge(null)}
+                className="w-full text-white/70 font-black text-sm py-2 active:scale-95">あとで</button>
+            </div>
+          </div>
+        );
+      })()}
       <ConsentModal />
       <OnboardingModal />
       {NewTitleAlert()}
