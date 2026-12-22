@@ -241,7 +241,12 @@
           '<div class="bs-s">' + (n === 0
             ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
             : 'あつめたバッジ <strong>' + n + 'こ</strong><br>' + levelLine(n)) + '</div>' +
-          '<div class="bs-in">✅ ログイン中：ゲームと同じスタンプ帳だよ</div>';
+          '<div class="bs-in">✅ ログイン中：ゲームと同じスタンプ帳だよ <button type="button" class="bs-out">ログアウト</button></div>';
+        head.querySelector('.bs-out').addEventListener('click', function () {
+          // 同じブラウザのゲームもログアウトになる（ログインを共有しているため）
+          if (!window.confirm('ログアウトしますか？\nこのブラウザのゲームも ログアウトになります。スタンプはアカウントに残っているので、また ログインすれば もどります。')) return;
+          fb.A.signOut(fb.auth).then(function () { cloud.user = null; cloud.badges = null; render(); });
+        });
       } else {
         head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
           loginBox('🔒 スタンプ帳は、ログインすると 使えるよ');
