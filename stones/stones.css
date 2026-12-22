@@ -1,4 +1,4 @@
-@import url('/hakase-banner.css?v=2');
+@import url('/hakase-banner.css?v=3');
 /* =============================================
    石の図鑑 - 共通スタイル（/stones/ 配下の全ページ）
    common.css の後に読み込む
@@ -506,3 +506,17 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .st-tabs + .st-card { margin-top: 8px; }
 .st-card[hidden] { display: none; }
 .st-tabs ~ .st-card { margin-top: 8px; }
+
+/* ===== スタンプ帳のログイン（2026-12-22〜：スタンプはGoogleアカウントにつないだ人だけ） ===== */
+.zl-box { margin: 12px 0 4px; padding: 14px; border-radius: 14px; background: #fff; border: 1.5px solid #ffd27a; text-align: left; color: #4a3500; }
+.zl-t { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+.zl-s { font-size: 12.5px; font-weight: 700; line-height: 1.7; color: #6a5520; }
+.zl-btn { display: block; width: 100%; margin: 10px 0 6px; padding: 12px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #ffe066, #ffb347); color: #4a2a00; font: inherit; font-size: 15px; font-weight: 900; cursor: pointer; }
+.zl-btn:disabled { opacity: .55; }
+.zl-err { font-size: 12px; font-weight: 800; color: #c0392b; margin-bottom: 4px; }
+.zl-legal { font-size: 10.5px; font-weight: 600; color: #9a8a60; line-height: 1.6; }
+.zl-legal a { color: inherit; }
+.qz-lock { font-size: 12.5px; font-weight: 800; color: #8a6a10; background: #fff8db; border-radius: 10px; padding: 6px 10px; }
+.bs-in { margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #2d8a4e; }
+.badge-summary.locked .st-board { opacity: .55; }
+.qz-result .zl-box { margin: 12px 0; }

@@ -170,8 +170,8 @@ def himitsu_html(s):
 """
 
 
-# 2026-12-22：博士バッジ（スタンプ帳・告知・お祝い）は、Googleアカウントとつなぐ仕組みができるまで出さない。True で元に戻る
-STAMPS_ON = False
+# 博士バッジ（スタンプ帳・告知・お祝い）。2026-12-22〜 スタンプはGoogleアカウントにつないだ人だけ（stones/quiz.js）。False で隠す
+STAMPS_ON = True
 QZ_LEAD_ON = '''<p class="qz-lead">3問ぜんぶ正解で「<strong>{name}バッジ</strong>」がもらえるよ！ わからなかったら、このページを読み返してみよう。</p>
     <p class="qz-gift">🎁 バッジを集めると、ゲームで<strong>限定「ひらめきシャワー」</strong>の石モンがもらえるよ（<a href="/stones/#hk">くわしく</a>）</p>'''
 QZ_LEAD_OFF = '<p class="qz-lead">3問ぜんぶ正解をめざそう！ わからなかったら、このページを読み返してみよう。</p>'
@@ -438,7 +438,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=6" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=7" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -582,7 +582,7 @@ def build_index():
     <div class="bs-head"></div>
 {stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
   </div>
-  <script src="/stones/quiz.js?v=6" defer></script>
+  <script src="/stones/quiz.js?v=7" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"

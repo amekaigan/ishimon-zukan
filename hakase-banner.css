@@ -26,3 +26,4 @@
 @media (max-width:420px){.hk-banner .hk-title{font-size:15px}.hk-banner .hk-step{font-size:11px}}
 
 .hk-banner[hidden] { display: none !important; }
+.hk-note { font-size: 11px; font-weight: 700; opacity: .85; margin: 0 0 8px; }
