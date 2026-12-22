@@ -24,3 +24,5 @@
 .hk-banner .hk-tag{font-size:10px;line-height:1.4}
 .hk-banner .hk-title{font-size:17px;line-height:1.45}
 @media (max-width:420px){.hk-banner .hk-title{font-size:15px}.hk-banner .hk-step{font-size:11px}}
+
+.hk-banner[hidden] { display: none !important; }

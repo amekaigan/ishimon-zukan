@@ -2,6 +2,8 @@
 // バッジはこの端末の localStorage（ishimon-zukan-badges）に保存する。ゲーム（/game/）も同じキーを読んで称号を出す。
 (function () {
   var KEY = 'ishimon-zukan-badges';
+  // 2026-12-22：バッジの表示は、Googleアカウントとつなぐ仕組みができるまで出さない（合格の記録だけは残す）。true で元に戻る
+  var SHOW = false;
   var LEVELS = [
     { n: 25, name: '大博士', icon: '👑' },
     { n: 12, name: '石博士', icon: '🎓' },
@@ -38,13 +40,19 @@
     var result = quiz.querySelector('.qz-result');
     var answered = 0, correct = 0;
     var already = !!load()[sid];
-    if (already) {
+    if (already && SHOW) {
       var lead = quiz.querySelector('.qz-lead');
       if (lead) lead.innerHTML = '🎖️ <strong>' + name + 'バッジ</strong>は、もう持っているよ！ もう一度ためしてもOK。';
     }
     function finish() {
       result.hidden = false;
-      if (correct === qs.length) {
+      if (correct === qs.length && !SHOW) {
+        var bb = load(); if (!bb[sid]) { bb[sid] = Date.now(); save(bb); }
+        result.className = 'qz-result qz-win';
+        result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎉</div>' +
+          '<div class="qz-win-t">ぜんぶ正解！ さすが博士！</div>' +
+          '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
+      } else if (correct === qs.length) {
         var b = load(), isNew = !b[sid];
         if (isNew) { b[sid] = Date.now(); save(b); }
         var n = count(b);
@@ -100,7 +108,7 @@
   // ===== 一覧ページ：スタンプ帳（台紙ごとに、集めた石・まだの石）と、持っている石のしるし =====
   // 1まいめの台紙（12こ）をぜんぶおすと石博士、2まいめ（13こ）までで大博士（合計25こ）。
   var sum = document.getElementById('badge-summary');
-  if (sum) {
+  if (sum && SHOW) {
     var b = load(), n = count(b);
     sum.querySelectorAll('.st-card').forEach(function (card) {
       var size = +card.getAttribute('data-size'), got = 0;
