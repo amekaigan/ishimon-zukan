@@ -27,3 +27,9 @@
 
 .hk-banner[hidden] { display: none !important; }
 .hk-note { font-size: 11px; font-weight: 700; opacity: .85; margin: 0 0 8px; }
+/* ごほうびの行は折り返してよい（細い画面ではみ出さないように） */
+.hk-banner .hk-step{white-space:normal;align-items:flex-start}
+.hk-banner .hk-step span{margin-top:1px}
+.hk-text{min-width:0}
+.hk-banner .hk-step{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:420px){.hk-banner .hk-art{flex-basis:30%;width:30%}}

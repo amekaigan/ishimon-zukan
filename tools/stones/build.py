@@ -487,10 +487,10 @@ def card_html(sid, desc=None, extra_search="", indent="      "):
 # 博士バッジのスタンプ帳の台紙。1まいめは決まった12の石（あとから順番が変わらないように固定）。
 # 2まいめは、そのあとクイズができた石を図鑑の順に入れ、足りない枠は「じゅんびちゅう」。
 STAMP_CARDS = [
-    {"no": 1, "icon": "🎓", "title": "石博士", "size": 12, "gift": "博士のタマゴ",
+    {"no": 1, "icon": "🎓", "title": "石博士", "size": 12, "gift": "ひらめきシャワーの石モン",
      "ids": ["granite", "andesite", "basalt", "rhyolite", "obsidian", "limestone",
              "slate", "marble", "mica", "magnetite", "pyrite", "garnet"]},
-    {"no": 2, "icon": "👑", "title": "大博士", "size": 13, "gift": "金のひらめきシャワー", "ids": None},
+    {"no": 2, "icon": "👑", "title": "大博士", "size": 13, "gift": "金のひらめきシャワーの石モン＋★4以上かくていガチャ", "ids": None},
 ]
 
 
