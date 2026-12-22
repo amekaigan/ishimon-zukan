@@ -1,9 +1,19 @@
 // 石の図鑑「博士クイズ」とバッジ（tools/stones/build.py が各ページに quiz を出す）
-// バッジはこの端末の localStorage（ishimon-zukan-badges）に保存する。ゲーム（/game/）も同じキーを読んで称号を出す。
+// 2026-12-22〜：バッジ（スタンプ）は Googleアカウントにつないだ人だけ ためられる。
+//   保存先はゲームと同じ Firestore の users/{uid}/data/ishimon-zukan-badges（{ value: JSON, updatedAt, chunks: 0 }）。
+//   ログインしていない間の合格は、この端末の localStorage（ishimon-zukan-badges）に記録だけ残し、ログインしたときにまとめて移す。
+//   ログインはゲームと同じ Firebase なので、同じブラウザならゲームとログイン状態を共有する。
 (function () {
   var KEY = 'ishimon-zukan-badges';
-  // 2026-12-22：バッジの表示は、Googleアカウントとつなぐ仕組みができるまで出さない（合格の記録だけは残す）。true で元に戻る
-  var SHOW = false;
+  var FB = 'https://www.gstatic.com/firebasejs/10.12.0/';
+  var CFG = {
+    apiKey: 'AIzaSyCvKcODF_Ge72avPgVERLGm-lw7ksMQrlg',
+    authDomain: 'ishimonzukan.firebaseapp.com',
+    projectId: 'ishimonzukan',
+    storageBucket: 'ishimonzukan.firebasestorage.app',
+    messagingSenderId: '701083198465',
+    appId: '1:701083198465:web:9f81c6476394ba867d4c00'
+  };
   var LEVELS = [
     { n: 25, name: '大博士', icon: '👑' },
     { n: 12, name: '石博士', icon: '🎓' },
@@ -30,7 +40,83 @@
     if (nx && lv) s += '<br>あと <strong>' + (nx.n - n) + 'こ</strong> で「' + nx.name + '」';
     return s;
   }
+  function merge(a, b) {
+    var m = {}, k;
+    for (k in a) m[k] = a[k];
+    for (k in b) m[k] = m[k] ? Math.min(m[k], b[k]) : b[k];
+    return m;
+  }
   function gtagEv(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
+
+  // ===== クラウド（Googleアカウント） =====
+  var cloud = { ready: false, user: null, badges: null };
+  var fb = null, initP = null;
+  function init() {
+    if (initP) return initP;
+    initP = Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js')])
+      .then(function (m) {
+        var app = m[0].getApps().length ? m[0].getApp() : m[0].initializeApp(CFG);
+        fb = { A: m[1], F: m[2], auth: m[1].getAuth(app), db: m[2].getFirestore(app) };
+        return new Promise(function (res) {
+          var off = fb.A.onAuthStateChanged(fb.auth, function (u) { off(); res(u); });
+        });
+      })
+      .then(function (u) { cloud.user = u || null; return u ? sync() : null; })
+      .catch(function (e) { console.warn('[zukan] cloud', e); })
+      .then(function () { cloud.ready = true; return cloud; });
+    return initP;
+  }
+  function ref() { return fb.F.doc(fb.db, 'users', cloud.user.uid, 'data', KEY); }
+  // この端末の記録（ログインしていない間の合格）をクラウドに移す。移したら端末からは消す
+  // （同じ端末で きょうだいが別のアカウントでログインしても、まざらないように）
+  function clearLocal() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  function sync() {
+    return fb.F.getDoc(ref()).then(function (snap) {
+      var c = {};
+      if (snap.exists()) { try { c = JSON.parse(snap.data().value || '{}') || {}; } catch (e) {} }
+      var m = merge(c, load());
+      cloud.badges = m;
+      if (count(m) === count(c)) { clearLocal(); return; }
+      return fb.F.setDoc(ref(), { value: JSON.stringify(m), updatedAt: Date.now(), chunks: 0 }).then(clearLocal);
+    });
+  }
+  function addBadge(sid) {
+    var b = load(); if (!b[sid]) { b[sid] = Date.now(); save(b); }
+    if (!cloud.user) return Promise.resolve(false);
+    return sync().then(function () { return true; }, function () { return false; });
+  }
+  function login() {
+    if (!fb) return Promise.reject(new Error('not ready'));
+    return fb.A.signInWithPopup(fb.auth, new fb.A.GoogleAuthProvider()).then(function (r) {
+      cloud.user = r.user;
+      gtagEv('zukan_login', {});
+      return sync();
+    });
+  }
+  // ログインのおすすめ（子どもはGoogleアカウントを自分で作れないので「おうちの人に たのんでね」）
+  function loginBox(title) {
+    return '<div class="zl-box">' +
+      '<div class="zl-t">' + title + '</div>' +
+      '<div class="zl-s">👨‍👩‍👧 <strong>おうちの人に たのんでね。</strong>Googleで ログインすると、バッジが スタンプ帳に たまるよ。ゲームと 同じアカウントなので、どの端末でも 同じスタンプ帳になって、ゲームでも ごほうびが もらえるよ。</div>' +
+      '<button type="button" class="zl-btn">Googleで ログイン</button>' +
+      '<div class="zl-err" hidden></div>' +
+      '<div class="zl-legal">ログインすると、<a href="/terms.html">利用規約</a>と<a href="/privacy.html">プライバシーポリシー</a>に同意したことになります。</div>' +
+      '</div>';
+  }
+  function wireLogin(root, done) {
+    var btn = root.querySelector('.zl-btn'), err = root.querySelector('.zl-err');
+    if (!btn) return;
+    if (!fb) { btn.disabled = true; init().then(function () { btn.disabled = !fb; }); }
+    btn.addEventListener('click', function () {
+      btn.disabled = true; err.hidden = true;
+      login().then(done, function (e) {
+        btn.disabled = false;
+        if (e && /popup-closed|cancelled/.test(e.code || '')) return;
+        err.textContent = 'ログインできませんでした。もう一度 ためしてね。';
+        err.hidden = false;
+      });
+    });
+  }
 
   // ===== 石のページ：クイズ =====
   var quiz = document.getElementById('quiz');
@@ -38,32 +124,49 @@
     var sid = quiz.getAttribute('data-sid'), name = quiz.getAttribute('data-name');
     var qs = quiz.querySelectorAll('.qz-q');
     var result = quiz.querySelector('.qz-result');
+    var lead = quiz.querySelector('.qz-lead');
     var answered = 0, correct = 0;
-    var already = !!load()[sid];
-    if (already && SHOW) {
-      var lead = quiz.querySelector('.qz-lead');
-      if (lead) lead.innerHTML = '🎖️ <strong>' + name + 'バッジ</strong>は、もう持っているよ！ もう一度ためしてもOK。';
-    }
-    function finish() {
+    // クイズが近づいたら、裏でログイン状態を調べる（ページを開いた瞬間は読み込まない）
+    var startCloud = function () {
+      init().then(function () {
+        if (cloud.user && cloud.badges && cloud.badges[sid] && lead) {
+          lead.innerHTML = '🎖️ <strong>' + name + 'バッジ</strong>は、もう持っているよ！ もう一度ためしてもOK。';
+        } else if (!cloud.user && lead) {
+          lead.insertAdjacentHTML('afterend', '<p class="qz-lock">🔒 バッジを スタンプ帳に ためるには、おうちの人と ログインしてね。</p>');
+        }
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); startCloud(); }
+      }, { rootMargin: '900px 0px' });
+      io.observe(quiz);
+    } else startCloud();
+
+    var showWin = function () {
+      var b = cloud.badges || {}, n = count(b);
+      result.className = 'qz-result qz-win';
+      result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎖️</div>' +
+        '<div class="qz-win-t">ぜんぶ正解！「' + name + 'バッジ」を スタンプ帳に おしたよ！</div>' +
+        '<div class="qz-win-n">あつめたバッジ：<strong>' + n + 'こ</strong></div>' +
+        '<div class="qz-win-l">' + levelLine(n) + '</div>' +
+        (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ（<a href="/game/">ゲームを開く</a>）</div>' : '') +
+        '<div class="qz-win-a"><a href="/stones/#badge-summary">スタンプ帳を見る・ほかの石もちょうせん →</a></div>';
+    };
+    var finish = function () {
       result.hidden = false;
-      if (correct === qs.length && !SHOW) {
-        var bb = load(); if (!bb[sid]) { bb[sid] = Date.now(); save(bb); }
+      if (correct === qs.length) {
         result.className = 'qz-result qz-win';
-        result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎉</div>' +
-          '<div class="qz-win-t">ぜんぶ正解！ さすが博士！</div>' +
-          '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
-      } else if (correct === qs.length) {
-        var b = load(), isNew = !b[sid];
-        if (isNew) { b[sid] = Date.now(); save(b); }
-        var n = count(b);
-        result.className = 'qz-result qz-win';
-        result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎖️</div>' +
-          '<div class="qz-win-t">ぜんぶ正解！ ' + (isNew ? '「' + name + 'バッジ」をゲット！' : 'さすが博士！') + '</div>' +
-          '<div class="qz-win-n">あつめたバッジ：<strong>' + n + 'こ</strong></div>' +
-          '<div class="qz-win-l">' + levelLine(n) + '</div>' +
-          (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ（<a href="/game/">ゲームを開く</a>）</div>' : '') +
-          '<div class="qz-win-a"><a href="/stones/#badge-summary">スタンプ帳を見る・ほかの石もちょうせん →</a></div>';
-        if (isNew) gtagEv('zukan_badge', { stone: sid, total: n });
+        result.innerHTML = '<div class="qz-win-t">ぜんぶ正解！</div>';
+        init().then(function () { return addBadge(sid); }).then(function (saved) {
+          gtagEv('zukan_quiz_clear', { stone: sid, login: saved ? 1 : 0 });
+          if (saved) { showWin(); return; }
+          result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎉</div>' +
+            '<div class="qz-win-t">ぜんぶ正解！ さすが博士！</div>' +
+            loginBox('🎖️「' + name + 'バッジ」を スタンプ帳に おそう') +
+            '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
+          wireLogin(result, function () { showWin(); var lk = quiz.querySelector('.qz-lock'); if (lk) lk.remove(); });
+        });
       } else {
         result.className = 'qz-result qz-lose';
         result.innerHTML = '<div class="qz-win-t">' + qs.length + '問中 ' + correct + '問 正解！</div>' +
@@ -72,8 +175,8 @@
         result.querySelector('.qz-retry').addEventListener('click', reset);
       }
       result.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    function reset() {
+    };
+    var reset = function () {
       answered = 0; correct = 0; result.hidden = true;
       qs.forEach(function (q) {
         q.removeAttribute('data-done');
@@ -81,7 +184,7 @@
         q.querySelector('.qz-x').hidden = true;
       });
       quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    };
     qs.forEach(function (q) {
       q.querySelectorAll('.qz-c').forEach(function (c) {
         c.addEventListener('click', function () {
@@ -108,35 +211,48 @@
   // ===== 一覧ページ：スタンプ帳（台紙ごとに、集めた石・まだの石）と、持っている石のしるし =====
   // 1まいめの台紙（12こ）をぜんぶおすと石博士、2まいめ（13こ）までで大博士（合計25こ）。
   var sum = document.getElementById('badge-summary');
-  if (sum && SHOW) {
-    var b = load(), n = count(b);
-    sum.querySelectorAll('.st-card').forEach(function (card) {
-      var size = +card.getAttribute('data-size'), got = 0;
-      card.querySelectorAll('.st-slot[data-sid]').forEach(function (s) {
-        if (b[s.getAttribute('data-sid')]) { s.classList.add('got'); got++; }
-      });
-      var done = got >= size;
-      card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
-      if (done) card.classList.add('complete');
-    });
-    // 台紙のタブ。いつもは1まいめ。1まいめをコンプリートし、2まいめに石が入っていたら2まいめを開く
+  if (sum) {
+    var head = sum.querySelector('.bs-head');
     var cards = sum.querySelectorAll('.st-card'), tabs = sum.querySelectorAll('.st-tab');
-    function showCard(no) {
+    var showCard = function (no) {
       cards.forEach(function (c) { c.hidden = c.getAttribute('data-card') !== String(no); });
       tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === String(no)); });
-    }
+    };
     tabs.forEach(function (t) { t.addEventListener('click', function () { showCard(t.getAttribute('data-tab')); }); });
-    var first = sum.querySelector('.st-card[data-card="1"]');
-    var hasNext = !!sum.querySelector('.st-card[data-card="2"] .st-slot[data-sid]'); // 2まいめにクイズのある石が入ってから
-    if (first && first.classList.contains('complete') && hasNext) showCard(2);
-    var head = sum.querySelector('.bs-head');
-    head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
-      '<div class="bs-s">' + (n === 0
-        ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
-        : 'あつめたバッジ <strong>' + n + 'こ</strong><br>' + levelLine(n)) + '</div>';
-    document.querySelectorAll('.stone-card').forEach(function (c) {
-      var m = (c.getAttribute('href') || '').match(/\/stones\/([\w-]+)\.html/);
-      if (m && b[m[1]]) c.classList.add('has-badge');
-    });
+    var render = function () {
+      var b = cloud.user ? (cloud.badges || {}) : {}, n = count(b);
+      sum.classList.toggle('locked', !cloud.user);
+      cards.forEach(function (card) {
+        var size = +card.getAttribute('data-size'), got = 0;
+        card.querySelectorAll('.st-slot[data-sid]').forEach(function (s) {
+          var has = !!b[s.getAttribute('data-sid')];
+          s.classList.toggle('got', has); if (has) got++;
+        });
+        var done = got >= size;
+        card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
+        card.classList.toggle('complete', done);
+      });
+      // 台紙のタブ。いつもは1まいめ。1まいめをコンプリートし、2まいめに石が入っていたら2まいめを開く
+      var first = sum.querySelector('.st-card[data-card="1"]');
+      var hasNext = !!sum.querySelector('.st-card[data-card="2"] .st-slot[data-sid]');
+      showCard(first && first.classList.contains('complete') && hasNext ? 2 : 1);
+      if (cloud.user) {
+        head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
+          '<div class="bs-s">' + (n === 0
+            ? '石のページの「博士クイズ」に3問ぜんぶ正解すると、スタンプがおせるよ。'
+            : 'あつめたバッジ <strong>' + n + 'こ</strong><br>' + levelLine(n)) + '</div>' +
+          '<div class="bs-in">✅ ログイン中：ゲームと同じスタンプ帳だよ</div>';
+      } else {
+        head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div>' +
+          loginBox('🔒 スタンプ帳は、ログインすると 使えるよ');
+        wireLogin(head, render);
+      }
+      document.querySelectorAll('.stone-card').forEach(function (c) {
+        var m = (c.getAttribute('href') || '').match(/\/stones\/([\w-]+)\.html/);
+        c.classList.toggle('has-badge', !!(m && b[m[1]]));
+      });
+    };
+    head.innerHTML = '<div class="bs-t">🎖️ 博士バッジ スタンプ帳</div><div class="bs-s">よみこみ中…</div>';
+    init().then(render);
   }
 })();
