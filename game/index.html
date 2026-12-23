@@ -908,7 +908,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.117.3'; // v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.117.4'; // v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -991,8 +991,14 @@ const buildImageUrl = (prompt, seed) => {
     gid: window._curGid || '',       // v2.68.0: 撮影1回の識別子。リトライでも同じ＝二重消費しない
   });
   if (window._currentUid && window._currentUid === window.OWNER_UID) params.set('owner', '1'); // ログで自分の分を見分ける目印
+  if (window._currentUid && window._currentUid === window.OWNER_UID && _ownerKey()) params.set('ok', _ownerKey()); // v2.117.4: オーナーの合言葉（Worker の OWNER_KEY と同じとき だけオーナー扱い）
   return `https://ishimon-img.ishimonzukan.workers.dev/?${params.toString()}`;
 };
+
+// v2.117.4: オーナーの合言葉（この端末だけに保存）。Worker は uid がオーナーの番号で、しかも合言葉が合うときだけオーナー扱いにする。
+//   オーナーの番号は公開のコードに書いてあるため、番号だけでは誰でも名乗れてしまう。合言葉はコードには書かない。
+const OWNER_KEY_LS = 'ishimon-owner-key';
+const _ownerKey = () => { try { return localStorage.getItem(OWNER_KEY_LS) || ''; } catch (_) { return ''; } };
 
 // ===== 1日の無料生成枠（uid単位・端末ローカル。Step2でWorker厳格化予定） =====
 const DAILY_FREE_GEN = 5; // 1日に無料で生成できる回数
@@ -1046,6 +1052,7 @@ const warmUpIshimon = () => {
       warm: '1', // Worker側で1ステップに軽量化する合図。未対応でも通常生成として温まる
     });
     if (window._currentUid && window._currentUid === window.OWNER_UID) wp.set('owner', '1'); // ログで自分の分を見分ける目印
+    if (window._currentUid && window._currentUid === window.OWNER_UID && _ownerKey()) wp.set('ok', _ownerKey()); // v2.117.4
     const url = 'https://ishimon-img.ishimonzukan.workers.dev/?' + wp.toString();
     fetch(url).catch(() => {});
   } catch (e) {}
@@ -11088,6 +11095,25 @@ function IshimonZukan() {
                   <div>
                     <div className="text-white font-black text-sm">✅ オーナー（{(firebaseUser && firebaseUser.email) || 'ログイン中'}）</div>
                     <div className="text-white/50 text-[11px] mt-0.5">オーナーuidでログイン中。以下の機能が有効です</div>
+                  </div>
+                </div>
+
+                {/* v2.117.4: 合言葉（絵のサーバーでオーナー扱いになるために必要。この端末だけに保存） */}
+                <div className="mb-3 rounded-xl p-3" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <div className="text-white font-black text-sm mb-1">🔐 オーナーの合言葉</div>
+                  <div className="text-white/50 text-[11px] mb-2">Cloudflare の Worker「ishimon-img」に登録した OWNER_KEY と同じものを入れる。入れていない端末は、ふつうの人と同じ上限になる。</div>
+                  <div className="text-[11px] font-bold mb-2" style={{ color: _ownerKey() ? '#7CFFB2' : '#FFC42B' }}>{_ownerKey() ? '✅ この端末には 登録ずみ' : '⚠️ この端末には まだ ない'}</div>
+                  <div className="flex gap-2">
+                    <input type="password" autoComplete="off" placeholder="合言葉" id="owner-key-input"
+                      className="flex-1 rounded-lg px-3 py-2 text-sm text-black" style={{ minWidth: 0 }} />
+                    <button onClick={() => {
+                      const el = document.getElementById('owner-key-input');
+                      const v = (el && el.value || '').trim();
+                      try { if (v) localStorage.setItem(OWNER_KEY_LS, v); else localStorage.removeItem(OWNER_KEY_LS); } catch (_) {}
+                      if (el) el.value = '';
+                      setToast(v ? '🔐 合言葉を この端末に 保存したよ' : '合言葉を 消したよ');
+                      setTimeout(() => setToast(''), 2500);
+                    }} className="rounded-lg px-3 py-2 text-xs font-black" style={{ background: '#FFC42B', color: '#3a2a00' }}>保存</button>
                   </div>
                 </div>
 
