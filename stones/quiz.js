@@ -258,6 +258,23 @@
       tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === String(no)); });
     };
     tabs.forEach(function (t) { t.addEventListener('click', function () { showCard(t.getAttribute('data-tab')); }); });
+    // コンプリートした台紙に、ごほうびを受け取りにゲームへ行くボタンを出す。
+    //   ゲームの中で開いているとき（iframe）は、ゲーム側が /game へのリンクを受け取って図鑑を閉じる。
+    //   iPhoneのブラウザからはホーム画面のアプリを開けないので、アイコンから開く案内を一言そえる。
+    var inGame = window.self !== window.top;
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var rewardBox = function (card, done) {
+      var box = card.querySelector('.st-reward');
+      if (!done) { if (box) box.remove(); return; }
+      if (box) return;
+      box = document.createElement('div');
+      box.className = 'st-reward';
+      box.innerHTML = '<a href="/game/" class="st-reward-btn">🎁 ゲームで ごほうびを受け取る</a>' +
+        (isIOS && !inGame && !window.navigator.standalone
+          ? '<p class="st-reward-note">📱 ホーム画面に「石モン図鑑」がある人は、そのアイコンから開いてね。同じアカウントなら、ごほうびが届くよ。</p>' : '');
+      box.querySelector('a').addEventListener('click', function () { gtagEv('go_game_stamp', { card: card.getAttribute('data-card') }); });
+      card.querySelector('.st-card-g').insertAdjacentElement('afterend', box);
+    };
     var render = function () {
       var b = cloud.user ? (cloud.badges || {}) : {}, n = count(b);
       sum.classList.toggle('locked', !cloud.user);
@@ -270,6 +287,7 @@
         var done = got >= size;
         card.querySelector('.st-card-n').innerHTML = done ? '🏆 コンプリート' : '<strong>' + got + '</strong> / ' + size;
         card.classList.toggle('complete', done);
+        rewardBox(card, done);
       });
       // 台紙のタブ。いつもは1まいめ。1まいめをコンプリートし、2まいめに石が入っていたら2まいめを開く
       var first = sum.querySelector('.st-card[data-card="1"]');
