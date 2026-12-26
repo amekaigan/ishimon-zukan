@@ -5,6 +5,14 @@
 //   ログインはゲームと同じ Firebase なので、同じブラウザならゲームとログイン状態を共有する。
 (function () {
   var KEY = 'ishimon-zukan-badges';
+  // iPhoneのブラウザ（Safariなど）で見ているか。ホーム画面のアプリとは保存場所が別で、ブラウザからアプリは開けないので、
+  // その人にはボタンより先に「ホーム画面のアイコンから開いてね」を大きく出す（ゲームの中の図鑑・ホーム画面のアプリでは出さない）
+  var inGame = window.self !== window.top;
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var iosBrowser = isIOS && !inGame && !window.navigator.standalone;
+  var APP_GO = '<div class="go-app"><div class="go-app-t">📱 ホーム画面の「石モン図鑑」の アイコンを 開いてね</div>' +
+    '<div class="go-app-s">同じアカウントなら、ごほうびが とどいているよ。</div></div>';
+  var BROWSER_GO = '<a href="/game/" class="go-browser">ホーム画面にない人は ブラウザで遊ぶ →</a>';
   var FB = 'https://www.gstatic.com/firebasejs/10.12.0/';
   var CFG = {
     apiKey: 'AIzaSyCvKcODF_Ge72avPgVERLGm-lw7ksMQrlg',
@@ -168,8 +176,8 @@
         '<div class="qz-win-l">' + levelLine(n) + '</div>' +
         (gift ? '<div class="qz-win-gift">' + gift + '</div>' : (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ</div>' : '')) +
         (pending ? '<div class="qz-win-note">スタンプを保存しています…</div>' : '') +
-        '<div class="qz-btns">' + (level(n) ? gameBtn + stampBtn : stampBtn + gameBtn) + '</div>' +
-        (level(n) ? appNote : '') +
+        (iosBrowser && level(n) ? APP_GO + '<div class="qz-btns">' + stampBtn + '</div>' + BROWSER_GO
+          : '<div class="qz-btns">' + (level(n) ? gameBtn + stampBtn : stampBtn + gameBtn) + '</div>' + (level(n) ? appNote : '')) +
         '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズも ちょうせん →</a></div>';
     };
     var finish = function () {
@@ -261,17 +269,13 @@
     // コンプリートした台紙に、ごほうびを受け取りにゲームへ行くボタンを出す。
     //   ゲームの中で開いているとき（iframe）は、ゲーム側が /game へのリンクを受け取って図鑑を閉じる。
     //   iPhoneのブラウザからはホーム画面のアプリを開けないので、アイコンから開く案内を一言そえる。
-    var inGame = window.self !== window.top;
-    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     var rewardBox = function (card, done) {
       var box = card.querySelector('.st-reward');
       if (!done) { if (box) box.remove(); return; }
       if (box) return;
       box = document.createElement('div');
       box.className = 'st-reward';
-      box.innerHTML = '<a href="/game/" class="st-reward-btn">🎁 ゲームで ごほうびを受け取る</a>' +
-        (isIOS && !inGame && !window.navigator.standalone
-          ? '<p class="st-reward-note">📱 ホーム画面に「石モン図鑑」がある人は、そのアイコンから開いてね。同じアカウントなら、ごほうびが届くよ。</p>' : '');
+      box.innerHTML = iosBrowser ? APP_GO + BROWSER_GO : '<a href="/game/" class="st-reward-btn">🎁 ゲームで ごほうびを受け取る</a>';
       box.querySelector('a').addEventListener('click', function () { gtagEv('go_game_stamp', { card: card.getAttribute('data-card') }); });
       card.querySelector('.st-card-g').insertAdjacentElement('afterend', box);
     };
