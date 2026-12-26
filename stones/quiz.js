@@ -148,29 +148,63 @@
       io.observe(quiz);
     } else startCloud();
 
-    var showWin = function () {
-      var b = cloud.badges || {}, n = count(b);
+    // ゲームへ戻るボタン（ゲームの中の図鑑ではゲームが「とじる」に置きかえる）
+    var gameBtn = '<a class="qz-btn qz-btn-game" href="/game/">🎮 ゲームに もどる</a>';
+    var stampBtn = '<a class="qz-btn qz-btn-stamp" href="/stones/#badge-summary">🎖️ スタンプ帳を見る</a>';
+    var appNote = '<div class="qz-win-note">ホーム画面に入れたアプリで遊んでいる人は、そのアプリを開いてね。</div>';
+    // 称号が上がったときのお祝い（ゲームでもらえるもの）
+    var GIFT = {
+      3: '🎁 ゲームを開くと「★3以上かくていガチャ」が1かい ひけるよ！',
+      12: '🥚 ゲームを開くと「博士のタマゴ」がもらえるよ！ そのあと つぎに撮った石が、キラキラの「ひらめきシャワー」の石モンになるよ。',
+      25: '🥚 ゲームを開くと「大博士のタマゴ」と「★4以上かくていガチャ」がもらえるよ！'
+    };
+    var showWin = function (b, pending) {
+      b = b || {};
+      var n = count(b), gift = GIFT[n];
       result.className = 'qz-result qz-win';
       result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎖️</div>' +
         '<div class="qz-win-t">ぜんぶ正解！「' + name + 'バッジ」を スタンプ帳に おしたよ！</div>' +
         '<div class="qz-win-n">あつめたバッジ：<strong>' + n + 'こ</strong></div>' +
         '<div class="qz-win-l">' + levelLine(n) + '</div>' +
-        (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ（<a href="/game/">ゲームを開く</a>）</div>' : '') +
-        '<div class="qz-win-a"><a href="/stones/#badge-summary">スタンプ帳を見る・ほかの石もちょうせん →</a></div>';
+        (gift ? '<div class="qz-win-gift">' + gift + '</div>' : (level(n) ? '<div class="qz-win-g">ゲームでも同じ称号がもらえるよ</div>' : '')) +
+        (pending ? '<div class="qz-win-note">スタンプを保存しています…</div>' : '') +
+        '<div class="qz-btns">' + (level(n) ? gameBtn + stampBtn : stampBtn + gameBtn) + '</div>' +
+        (level(n) ? appNote : '') +
+        '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズも ちょうせん →</a></div>';
     };
     var finish = function () {
       result.hidden = false;
       if (correct === qs.length) {
-        result.className = 'qz-result qz-win';
-        result.innerHTML = '<div class="qz-win-t">ぜんぶ正解！</div>';
+        // ログインしているとわかっていれば、保存を待たずに先にお祝いを出す（通信がおそくても止まって見えないように）
+        var shown = false;
+        if (cloud.user && cloud.badges) {
+          var pre = merge(cloud.badges, {}); if (!pre[sid]) pre[sid] = Date.now();
+          showWin(pre, true); shown = true;
+        } else {
+          result.className = 'qz-result qz-win';
+          result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎉</div><div class="qz-win-t">ぜんぶ正解！</div>' +
+            '<div class="qz-win-note">スタンプを しらべています…</div>' +
+            '<div class="qz-btns">' + stampBtn + gameBtn + '</div>';
+        }
+        var settled = false;
+        // 15秒たっても保存が終わらなければ、待つのをやめてボタンを出したままにする
+        var timer = setTimeout(function () {
+          if (settled) return; settled = true;
+          var note = result.querySelector('.qz-win-note');
+          if (note) note.textContent = 'スタンプの保存に 時間がかかっています。スタンプ帳を開くと たしかめられるよ。';
+        }, 15000);
         init().then(function () { return addBadge(sid); }).then(function (saved) {
           gtagEv('zukan_quiz_clear', { stone: sid, login: saved ? 1 : 0 });
-          if (saved) { showWin(); return; }
+          clearTimeout(timer); settled = true;
+          if (saved) { showWin(cloud.badges); return; }
           result.innerHTML = '<div class="qz-badge" aria-hidden="true">🎉</div>' +
             '<div class="qz-win-t">ぜんぶ正解！ さすが博士！</div>' +
             loginBox('🎖️「' + name + 'バッジ」を スタンプ帳に おそう') +
             '<div class="qz-win-a"><a href="/stones/">ほかの石のクイズもやってみる →</a></div>';
-          wireLogin(result, function () { showWin(); var lk = quiz.querySelector('.qz-lock'); if (lk) lk.remove(); });
+          wireLogin(result, function () { showWin(cloud.badges); var lk = quiz.querySelector('.qz-lock'); if (lk) lk.remove(); });
+        }, function () {
+          clearTimeout(timer); settled = true;
+          if (!shown) showWin(merge(load(), {}), false);
         });
       } else {
         result.className = 'qz-result qz-lose';
