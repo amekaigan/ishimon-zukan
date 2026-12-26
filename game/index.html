@@ -634,6 +634,10 @@ window.storage = {
         if (key === 'ishimon-player-v3') {
           const _p = JSON.parse(value);
           if (!_p || !_p.name) _blockFirestoreWrite = true; // 名前空 = オンボーディング前の初期データ
+          // v2.117.5: クラウドのプレイヤーを読み終わる前は、端末に残っていた古いデータでクラウドを上書きしない。
+          //   （iPhoneのSafariに昔のデータが残っていると、起動直後の称号のお祝いがそれをクラウドに書き、
+          //    ホーム画面のアプリのレベルや名前まで巻き戻っていた）
+          if (window._currentUid && !window._playerLoaded) _blockFirestoreWrite = true;
         } else if (key === 'ishimon-collection-v3') {
           const _c = JSON.parse(value);
           // 空 or 全部デモ(demo-) = サンプルしか無い初期状態
@@ -908,7 +912,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.117.4'; // v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.117.5'; // v2.117.5: 起動直後（クラウドを読む前）に、端末に残っていた古いプレイヤーでクラウドを上書きしてレベルや名前が巻き戻る不具合を修正 / v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -4183,6 +4187,7 @@ function IshimonZukan() {
   const [showEquip, setShowEquip] = useState(null);
   const [equipTab, setEquipTab] = useState('sword'); // 装備画面のタブ（App側に保持＝再描画で戻らない）
   const [showQuotaOver, setShowQuotaOver] = useState(false);
+  const [playerSynced, setPlayerSynced] = useState(false); // v2.117.5: クラウドのプレイヤーを読み終えたか
   const [hakaseGift, setHakaseGift] = useState(null); // v2.115.0: 博士のお祝い（もらったものの一覧）
   const [loginNudge, setLoginNudge] = useState(null);     // v2.113.0: ログインのおすすめ（理由: n3/n10/n30/rare/cap/badge）
   const [pendingNudge, setPendingNudge] = useState(null); // v2.113.0: 誕生の演出が終わってから出すために待たせる // 1日の枠オーバー時のやさしい画面
@@ -4463,6 +4468,8 @@ function IshimonZukan() {
           setShowOnboarding(true);
         }
         setDataReady(true); // v2.17.4: ここまで到達=playerが実データ/新規初期値で確定
+        window._playerLoaded = true; // v2.117.5: クラウドのプレイヤーを読み終えた（ここから先はクラウドに保存してよい）
+        setPlayerSynced(true);
       } catch (e) {
         console.error(e);
         setCollection([]); // v2.22.0: 新規は0体スタート(読込失敗時も空)
@@ -4559,6 +4566,7 @@ function IshimonZukan() {
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
     ]);
     // プレイヤー・設定は軽いので従来通り
+    if (!window._playerLoaded) throw new Error('まだ読み込み中です');
     await withTimeout(_fsSet('ishimon-player-v3', playerJson), 60000);
     await withTimeout(_fsSet('ishimon-settings-v1', localStorage.getItem('ishimon-settings-v1') || '{}'), 60000);
     // コレクション：差分モード未確立なら検証付き移行、確立済みなら差分保存
@@ -4845,7 +4853,7 @@ function IshimonZukan() {
           // v2.112.0: 差分保存のときは石モンは1体ずつ保存済み。画像込みの全体を文字にすると
           //   100体で200MBを超え、アプリを閉じるたびにiPhoneが落ちる原因になっていた。
           if (!window._fsDiffMode) pushFS('ishimon-collection-v3', JSON.stringify(collection));
-          pushFS('ishimon-player-v3', JSON.stringify(player));
+          if (window._playerLoaded) pushFS('ishimon-player-v3', JSON.stringify(player)); // v2.117.5: 読み終える前は送らない
         }
       }
     };
@@ -4925,14 +4933,21 @@ function IshimonZukan() {
   //   v2.117.0: バッジはクラウドから読む（ログインしている人だけ）。読んだらホームの案内も描き直す
   const [, setZukanTick] = useState(0);
   const _grantRef = useRef(null);
-  _grantRef.current = async () => { await loadZukanBadges(); setZukanTick(t => t + 1); grantTitlesIfAny('tick'); };
+  // v2.117.5: バッジを読み終えたあとは「その時点の最新の」プレイヤーで判定する（古いプレイヤーで保存しない）
+  const _latestGrantRef = useRef(null);
+  _latestGrantRef.current = grantTitlesIfAny;
+  _grantRef.current = async () => {
+    await loadZukanBadges();
+    setZukanTick(t => t + 1);
+    if (window._playerLoaded && _latestGrantRef.current) _latestGrantRef.current('tick');
+  };
   useEffect(() => {
-    if (initialLoading) return;
+    if (initialLoading || !playerSynced) return;
     _grantRef.current && _grantRef.current();
     const h = () => { if (document.visibilityState === 'visible' && _grantRef.current) _grantRef.current(); };
     document.addEventListener('visibilitychange', h);
     return () => document.removeEventListener('visibilitychange', h);
-  }, [initialLoading, firebaseUser && firebaseUser.uid]);
+  }, [initialLoading, playerSynced, firebaseUser && firebaseUser.uid]);
 
   const updateSetting = (key, value) => {
     saveSettings({ ...settings, [key]: value });
