@@ -574,3 +574,22 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 .qo-t { display: block; font-size: 19px; font-weight: 900; line-height: 1.4; }
 .qo-s { display: block; font-size: 14px; font-weight: 700; line-height: 1.6; margin-top: 4px; }
 .qo-s a { color: #9a3412; white-space: nowrap; }
+
+/* ---------- スタンプ帳：コンプリートした台紙の、ごほうびボタン ---------- */
+.st-reward { padding: 10px 4px 12px; }
+.st-reward-btn {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #ffd23f, #ff8c42);
+  color: #3a2000;
+  font-size: clamp(14px, 4.4vw, 18px);
+  font-weight: 900;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 13px 8px;
+  box-shadow: 0 4px 0 #c8641e;
+}
+.st-reward-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8641e; }
+.st-reward-note { margin: 14px 0 0; font-size: 13px; font-weight: 700; line-height: 1.7; color: #5c4710; }
