@@ -985,7 +985,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.118.2'; // v2.118.2: 図鑑の一覧で、博士のタマゴの子のカードだけ高くなり、となりとずれるのを直す（札を名前の前の小さな印に） / v2.118.1: 博士クイズ（ひらめきシャワー）の案内をホームの撮影ボタンのすぐ下へ。絵を大きく、次のごほうびまでの棒。石博士なら「タマゴを持っている／ゲットずみ」を表示。消えた博士のタマゴを1回だけ届け直す / v2.118.0: プレイヤーの記録を守る。遊んだ日ごとの控え（直近7回分）と、レベルが下がる上書きの停止 / v2.117.6: 博士のタマゴの使い方を案内（お祝いに「石を撮って タマゴを つかう」、持っているあいだはホームに案内） / v2.117.5: 起動直後（クラウドを読む前）に、端末に残っていた古いプレイヤーでクラウドを上書きしてレベルや名前が巻き戻る不具合を修正 / v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.118.3'; // v2.118.3: 博士のタマゴが撮影後に戻って2回使えた不具合を修正（称号の保存が古いプレイヤーで上書きしていた）。使い終わったタマゴは片づける。ひらめきシャワーのつぶを大きく・5割増し / v2.118.2: 図鑑の一覧で、博士のタマゴの子のカードだけ高くなり、となりとずれるのを直す（札を名前の前の小さな印に） / v2.118.1: 博士クイズ（ひらめきシャワー）の案内をホームの撮影ボタンのすぐ下へ。絵を大きく、次のごほうびまでの棒。石博士なら「タマゴを持っている／ゲットずみ」を表示。消えた博士のタマゴを1回だけ届け直す / v2.118.0: プレイヤーの記録を守る。遊んだ日ごとの控え（直近7回分）と、レベルが下がる上書きの停止 / v2.117.6: 博士のタマゴの使い方を案内（お祝いに「石を撮って タマゴを つかう」、持っているあいだはホームに案内） / v2.117.5: 起動直後（クラウドを読む前）に、端末に残っていた古いプレイヤーでクラウドを上書きしてレベルや名前が巻き戻る不具合を修正 / v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -2135,12 +2135,13 @@ const HiramekiShower = ({ styleId, n = 8 }) => {
       d.style.left = (Math.random() * 94) + '%';
       d.style.animationDuration = (h / SPEED) + 's';
     };
-    for (let i = 0; i < n; i++) {
+    const count = Math.round(n * 1.5); // v2.118.3: つぶの数を5割増し（重くならないよう、倍ではなく大きさで補う）
+    for (let i = 0; i < count; i++) {
       const d = document.createElement('span');
       d.className = 'hirameki-dot';
-      const sz = 4 + Math.random() * 4;
+      const sz = 8 + Math.random() * 6; // v2.118.3: つぶを大きく（4〜8px → 8〜14px）
       d.style.width = d.style.height = sz + 'px';
-      d.style.background = `radial-gradient(circle, #fff 0 30%, rgba(${st.rgb},.9) 45%, rgba(${st.rgb},0) 70%)`;
+      d.style.background = `radial-gradient(circle, #fff 0 14%, rgba(${st.rgb},1) 26%, rgba(${st.rgb},.85) 42%, rgba(${st.rgb},.35) 58%, rgba(${st.rgb},0) 72%)`; // v2.118.3: 白い絵の上でも見えるよう、色のついた芯を大きく
       roll(d);
       d.style.animationDelay = (Math.random() * 7) + 's';
       d.addEventListener('animationiteration', () => roll(d));
@@ -5005,29 +5006,43 @@ function IshimonZukan() {
     const ctx = { player: p, collection: c, event, ...extra };
     const newlyGranted = evaluateTitles(ctx);
     if (newlyGranted.length === 0) return;
+    // v2.118.3: プレイヤーを渡されていないときは、保存の直前に「いちばん新しい」プレイヤーへ称号を足す。
+    //   これまでは撮影の直前の古いプレイヤーをそのまま保存していたので、撮影で使った博士のタマゴや
+    //   直前にふえた経験値・ミッションが巻き戻っていた（タマゴが2回使えた原因）
+    const giftsOut = [];
+    const addTitles = (base) => {
+    // すでに持っている称号のお祝いは二度わたさない（同時に2回判定されたときのため）
+    const fresh = newlyGranted.filter(id => !(base.titles || []).includes(id));
+    const gifts = giftsOut; gifts.length = 0;
+    if (fresh.length === 0) return base;
     const updated = {
-      ...p,
-      titles: [...new Set([...(p.titles || []), ...newlyGranted])],
+      ...base,
+      titles: [...new Set([...(base.titles || []), ...fresh])],
     };
     // v2.115.0: 石の図鑑の博士称号のお祝い（1回だけ）
-    const gifts = [];
-    if (newlyGranted.includes('zukan_hakase_3')) {
+    if (fresh.includes('zukan_hakase_3')) {
       updated.specialGacha = [...(updated.specialGacha || []), 3];
       gifts.push({ icon: '🎁', text: '★3以上の石モン かくていガチャ 1かい' });
     }
-    if (newlyGranted.includes('zukan_hakase_10')) {
+    if (fresh.includes('zukan_hakase_10')) {
       updated.nextStyle = 'hirameki';
       gifts.push({ icon: '🥚', text: '博士のタマゴ（つぎに撮った石から「ひらめきシャワー」の石モンが生まれる）' });
     }
-    if (newlyGranted.includes('zukan_hakase_25')) {
+    if (fresh.includes('zukan_hakase_25')) {
       updated.nextStyle = 'hirameki_gold';
       updated.specialGacha = [...(updated.specialGacha || []), 4];
       gifts.push({ icon: '🥚', text: '大博士のタマゴ（つぎに撮った石から「金のひらめきシャワー」の石モンが生まれる）' });
       gifts.push({ icon: '🎁', text: '★4以上の石モン かくていガチャ 1かい' });
     }
-    if (gifts.length) setTimeout(() => setHakaseGift(gifts), 1200);
-    setPlayer(updated);
-    savePlayer(updated);
+    return updated;
+    };
+    if (playerOverride) {
+      const updated = addTitles(playerOverride);
+      if (updated !== playerOverride) { setPlayer(updated); savePlayer(updated); }
+    } else {
+      setPlayer(prev => { const base = prev || p; const updated = addTitles(base); if (updated !== base) savePlayer(updated); return updated; });
+    }
+    setTimeout(() => { if (giftsOut.length) setHakaseGift(giftsOut.slice()); }, 1200);
     // モーダル表示（新規獲得した称号オブジェクトの配列）
     const titleObjs = newlyGranted.map(id => getTitleById(id)).filter(Boolean);
     setNewTitleAlert({ titles: titleObjs });
@@ -5054,9 +5069,16 @@ function IshimonZukan() {
   const repairHakaseEgg = () => {
     const col = collection || [];
     setPlayer(prev => {
-      if (!prev || prev.nextStyle) return prev;
+      if (!prev) return prev;
       const t = prev.titles || [];
       const has = st => col.some(m => m && m.style === st);
+      // v2.118.3: もう そのタマゴの石モンがいるのに タマゴが残っている（古い保存で戻ってしまった）ときは片づける
+      if (prev.nextStyle) {
+        if (!has(prev.nextStyle)) return prev;
+        const np = { ...prev, nextStyle: null };
+        savePlayer(np);
+        return np;
+      }
       let want = null;
       if (t.includes('zukan_hakase_25') && !has('hirameki_gold')) want = 'hirameki_gold';
       else if (t.includes('zukan_hakase_10') && !has('hirameki') && !has('hirameki_gold')) want = 'hirameki';
