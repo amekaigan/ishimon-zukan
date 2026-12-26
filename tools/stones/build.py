@@ -438,7 +438,7 @@ def page(s):
 
   <div class="meta-footer">石モン図鑑 / ishimonzukan.com</div>
 </div>
-{'<script src="/stones/quiz.js?v=11" defer></script>' if s.get("quiz") else ''}
+{'<script src="/stones/quiz.js?v=12" defer></script>' if s.get("quiz") else ''}
 </body>
 </html>
 """
@@ -582,7 +582,7 @@ def build_index():
     <div class="bs-head"></div>
 {stamp_html([i for i in all_ids if ALL[i].get("quiz")])}
   </div>
-  <script src="/stones/quiz.js?v=11" defer></script>
+  <script src="/stones/quiz.js?v=12" defer></script>
   <script src="/hakase-banner.js?v=2" defer></script>
 """
     body = "<!-- ZUKAN-LIST:BEGIN（tools/stones/build.py が作る） -->\n" + badge + search_html(all_ids) + "\n\n" + "\n\n".join(blocks) + "\n  <!-- ZUKAN-LIST:END -->"

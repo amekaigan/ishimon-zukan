@@ -593,3 +593,9 @@ section[id] { scroll-margin-top: 16px; margin-bottom: 36px; }
 }
 .st-reward-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8641e; }
 .st-reward-note { margin: 14px 0 0; font-size: 13px; font-weight: 700; line-height: 1.7; color: #5c4710; }
+
+/* ---------- iPhoneのブラウザ：ホーム画面のアプリから開く案内（ボタンより先に大きく） ---------- */
+.go-app { margin: 10px 0 0; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #3b2f8f, #7b4bd6); color: #fff; text-align: center; border: 2px solid #ffe066; }
+.go-app-t { font-size: clamp(15px, 4.4vw, 18px); font-weight: 900; line-height: 1.5; }
+.go-app-s { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.6; opacity: .95; }
+.go-browser { display: block; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 800; color: #6a3fc8; }
