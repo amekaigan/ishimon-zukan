@@ -130,7 +130,12 @@
     var startCloud = function () {
       init().then(function () {
         if (cloud.user && cloud.badges && cloud.badges[sid] && lead) {
-          lead.innerHTML = '🎖️ <strong>' + name + 'バッジ</strong>は、もう持っているよ！ もう一度ためしてもOK。';
+          // スタンプ帳と同じ「写真の丸＋メダル」で、持っていることをひと目で伝える
+          lead.className = 'qz-owned';
+          lead.innerHTML = '<span class="qo-stamp" aria-hidden="true"><img src="/images/stones/thumb/' + sid + '.webp" alt="" width="76" height="76"><span class="qo-medal">🎖️</span></span>' +
+            '<span class="qo-body"><span class="qo-tag">ゲットずみ！</span>' +
+            '<span class="qo-t">' + name + 'バッジを<br>もう持っているよ！</span>' +
+            '<span class="qo-s">もう一度ためしてもOK。<a href="/stones/#badge-summary">スタンプ帳を見る</a></span></span>';
         } else if (!cloud.user && lead) {
           lead.insertAdjacentHTML('afterend', '<p class="qz-lock">🔒 バッジを スタンプ帳に ためるには、おうちの人と ログインしてね。</p>');
         }
