@@ -102,6 +102,38 @@ h2,
   margin-top: 6px;
 }
 
+/* ---------- 場所や景色の写真（1枚目を大きく、残りは2列） ---------- */
+.stone-scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 10px;
+  margin: 20px 0 8px;
+}
+.stone-scenes figure { margin: 0; }
+.stone-scenes figure:first-child { grid-column: 1 / -1; }
+.stone-scenes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #eef7ff;
+}
+.stone-scenes figcaption {
+  font-size: 14px;
+  font-weight: 700;
+  color: #444;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+.stone-scenes small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #666;
+  overflow-wrap: anywhere;
+}
+.stone-scenes small a { color: inherit; }
+
 /* ---------- 見分け方チェックリスト ---------- */
 .check-list {
   list-style: none;

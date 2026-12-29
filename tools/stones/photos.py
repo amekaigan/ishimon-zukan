@@ -67,3 +67,21 @@ PHOTOS = {
     "garnet": dict(page="https://commons.wikimedia.org/wiki/File:Almandine_garnet_1.jpg",
                author="James St. John", license="CC BY 2.0", license_url="https://creativecommons.org/licenses/by/2.0", w=1000, h=923),
 }
+
+# 読みもの（stones.py の trivia）の文章のすぐ下に出す、場所や景色の写真。1枚目が大きく、残りは2列で並ぶ。
+# 選び方・ライセンスの決まりは上の PHOTOS と同じ。横1280pxに縮小して /images/stones/scenes/<file>.webp に置く。
+# 画像ファイルがまだない写真は、ページに出ない（build.py が飛ばす）。
+_BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0"
+SCENES = {
+    "tuff": [
+        dict(file="oya-1", page="https://commons.wikimedia.org/wiki/File:Oya-saikutsujo-ato-2.jpg",
+             author="Saigen Jiro", license="CC0", license_url="https://creativecommons.org/publicdomain/zero/1.0/", w=1280, h=849,
+             alt="大谷石を切り出したあとの巨大な地下空間", caption="大谷石を切り出したあとの地下空間。下にいる人とくらべると、大きさがわかる"),
+        dict(file="oya-2", page="https://commons.wikimedia.org/wiki/File:Inside_of_the_Oya_History_Museum_20251012d.jpg",
+             author="掬茶", license="CC BY-SA 4.0", license_url=_BYSA4, w=1280, h=855,
+             alt="青い光に照らされた大谷石の壁", caption="青い光に照らされた石の壁"),
+        dict(file="oya-3", page="https://commons.wikimedia.org/wiki/File:Inside_of_the_Oya_History_Museum_20251012c.jpg",
+             author="掬茶", license="CC BY-SA 4.0", license_url=_BYSA4, w=1280, h=855,
+             alt="奥まで続く大谷石の地下の通路", caption="奥まで続く広い通路"),
+    ],
+}

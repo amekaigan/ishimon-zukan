@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from stones import CATEGORIES, HANDMADE, RIVER_CAUTION, STONES  # noqa: E402
-from photos import PHOTOS  # noqa: E402
+from photos import PHOTOS, SCENES  # noqa: E402
 from colors import build_colors  # noqa: E402
 
 DATE = "2026-10-14"
@@ -87,6 +87,22 @@ def hero_html(sid, name):
   </figure>
   <!-- PHOTO:END -->
 """
+
+
+def scenes_html(sid):
+    """読みもの（trivia）の文章のすぐ下に出す、場所や景色の写真（photos.py の SCENES に登録があるときだけ）。"""
+    items = [ph for ph in SCENES.get(sid, [])
+             if os.path.exists(os.path.join(ROOT, "images", "stones", "scenes", f"{ph['file']}.webp"))]
+    if not items:
+        return ""
+    out = []
+    for ph in items:
+        lic = f'<a href="{ph["license_url"]}" rel="license noopener" target="_blank">{ph["license"]}</a>' if ph.get("license_url") else ph["license"]
+        out.append(f"""      <figure>
+        <img src="/images/stones/scenes/{ph['file']}.webp" alt="{esc(ph['alt'])}" width="{ph['w']}" height="{ph['h']}" loading="lazy" decoding="async">
+        <figcaption>{ph['caption']}<small>写真：{ph['author']}（縮小）／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
+      </figure>""")
+    return '    <div class="stone-scenes">\n' + "\n".join(out) + "\n    </div>\n"
 
 
 def patch_handmade():
@@ -371,7 +387,7 @@ def page(s):
     <div class="prose">
 {paras(t_paras)}
     </div>
-{caution_box(t_caution)}  </section>
+{scenes_html(sid)}{caution_box(t_caution)}  </section>
 
   <section class="zukan-section">
     <h2>どこで見つかる？</h2>
