@@ -100,7 +100,7 @@ def scenes_html(sid):
         lic = f'<a href="{ph["license_url"]}" rel="license noopener" target="_blank">{ph["license"]}</a>' if ph.get("license_url") else ph["license"]
         out.append(f"""      <figure>
         <img src="/images/stones/scenes/{ph['file']}.webp" alt="{esc(ph['alt'])}" width="{ph['w']}" height="{ph['h']}" loading="lazy" decoding="async">
-        <figcaption>{ph['caption']}<small>写真：{ph['author']}／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
+        <figcaption>{ph['caption']}<small>写真：{ph['author']}（縮小）／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
       </figure>""")
     return '    <div class="stone-scenes">\n' + "\n".join(out) + "\n    </div>\n"
 
