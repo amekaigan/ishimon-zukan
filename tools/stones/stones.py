@@ -1122,7 +1122,7 @@ dict(
   related=["gneiss","schist","quartz","feldspar"],
 ),
 dict(
-  id="hornblende", name="角閃石", yomi="かくせんせき", cat="mineral", date="2026-11-18",
+  id="hornblende", name="角閃石", yomi="かくせんせき", cat="mineral", date="2026-11-18", updated="2026-12-31",
   subtitle="岩の中で黒く光る、細長い柱のつぶ",
   title="角閃石の見分け方と見つかる場所｜岩の中で黒く光る細長いつぶ",
   desc="角閃石（かくせんせき）は、閃緑岩や安山岩の中に入っている、黒〜こい緑色の細長いつぶの鉱物。見分け方、輝石や雲母とのちがい、どんな岩の中で見つかるかを紹介します。",
@@ -1153,7 +1153,7 @@ dict(
   related=["pyroxene","mica","diorite","andesite"],
 ),
 dict(
-  id="pyroxene", name="輝石", yomi="きせき", cat="mineral", date="2026-11-18",
+  id="pyroxene", name="輝石", yomi="きせき", cat="mineral", date="2026-11-18", updated="2026-12-31",
   subtitle="玄武岩や安山岩の中の、ずんぐりした黒いつぶ",
   title="輝石の見分け方と見つかる場所｜玄武岩や安山岩の中のずんぐりした黒いつぶ",
   desc="輝石（きせき）は、玄武岩・安山岩・斑れい岩などに入っている、黒〜こい緑色のずんぐりしたつぶの鉱物。ヒスイも輝石のなかまです。見分け方、角閃石とのちがい、見つかる場所を紹介します。",
@@ -1185,7 +1185,7 @@ dict(
   related=["hornblende","jade","basalt","gabbro"],
 ),
 dict(
-  id="shale", name="頁岩", yomi="けつがん", cat="sedimentary", date="2026-11-25",
+  id="shale", name="頁岩", yomi="けつがん", cat="sedimentary", date="2026-11-25", updated="2026-12-31",
   subtitle="泥岩のなかまで、うすくはがれる石",
   title="頁岩の見分け方と拾える場所｜うすくはがれる泥岩のなかま",
   desc="頁岩（けつがん）は、泥が固まった泥岩のうち、とくにうすくはがれやすい石。本のページのように、層にそってはがれます。見分け方、泥岩・粘板岩とのちがい、拾える場所を紹介します。",
@@ -1217,7 +1217,7 @@ dict(
   related=["mudstone","slate","sandstone","schist"],
 ),
 dict(
-  id="greenstone", name="緑色岩", yomi="りょくしょくがん", cat="metamorphic", date="2026-11-25",
+  id="greenstone", name="緑色岩", yomi="りょくしょくがん", cat="metamorphic", date="2026-11-25", updated="2026-12-31",
   subtitle="海の底の溶岩が、緑色に変わった石",
   title="緑色岩の見分け方と拾える場所｜海の底の溶岩が緑色に変わった石",
   desc="緑色岩（りょくしょくがん）は、海の底の火山から出た玄武岩などが、熱い水で変わってできた緑っぽい石。海のプレートに乗って日本まで運ばれてきました。見分け方、結晶片岩・蛇紋岩とのちがい、拾える場所を紹介します。",
@@ -1250,7 +1250,7 @@ dict(
   related=["basalt","schist","serpentinite","limestone","sandstone"],
 ),
 dict(
-  id="granodiorite", name="花崗閃緑岩", yomi="かこうせんりょくがん", cat="igneous", date="2026-12-02",
+  id="granodiorite", name="花崗閃緑岩", yomi="かこうせんりょくがん", cat="igneous", date="2026-12-02", updated="2026-12-31",
   subtitle="花崗岩によく似た、黒いつぶが多めの石",
   title="花崗閃緑岩の見分け方と拾える場所｜花崗岩によく似た白黒のつぶつぶの石",
   desc="花崗閃緑岩（かこうせんりょくがん）は、地下深くでマグマがゆっくり冷えてできた、白と黒のつぶつぶの石。花崗岩によく似ていますが、黒いつぶが多めです。見分け方、花崗岩・閃緑岩とのちがい、拾える場所を紹介します。",
@@ -1315,7 +1315,7 @@ dict(
   related=["tuff","pumice","andesite","basalt"],
 ),
 dict(
-  id="olivine", name="かんらん石", yomi="かんらんせき", cat="mineral", date="2026-12-09",
+  id="olivine", name="かんらん石", yomi="かんらんせき", cat="mineral", date="2026-12-09", updated="2026-12-31",
   subtitle="玄武岩の中の、黄緑〜オリーブ色のつぶ",
   title="かんらん石の見分け方と見つかる場所｜玄武岩の中の黄緑色のつぶ",
   desc="かんらん石（かんらんせき）は、玄武岩やかんらん岩の中に入っている、黄緑〜オリーブ色のつぶの鉱物。宝石のペリドットもかんらん石です。見分け方、輝石とのちがい、色が変わるわけ、見つかる場所を紹介します。",
@@ -1347,7 +1347,7 @@ dict(
   related=["peridotite","pyroxene","basalt","serpentinite"],
 ),
 dict(
-  id="petrified-wood", name="珪化木", yomi="けいかぼく", cat="sedimentary", date="2026-12-09",
+  id="petrified-wood", name="珪化木", yomi="けいかぼく", cat="sedimentary", date="2026-12-09", updated="2026-12-31",
   subtitle="木の年輪が残ったまま石になった、木の化石",
   title="珪化木の見分け方と見つかる場所｜年輪が残ったまま石になった木の化石",
   desc="珪化木（けいかぼく）は、大昔の木が地層にうまり、石英と同じ成分がしみこんで石になった木の化石。年輪や木目が残っているのが特徴です。見分け方、石炭とのちがい、できかた、見られる場所を紹介します。",
@@ -1380,7 +1380,7 @@ dict(
   related=["tuff","chert","quartz","pyrite"],
 ),
 dict(
-  id="quartzite", name="珪岩", yomi="けいがん", cat="metamorphic", date="2026-12-16",
+  id="quartzite", name="珪岩", yomi="けいがん", cat="metamorphic", date="2026-12-16", updated="2026-12-31",
   subtitle="砂岩やチャートが生まれ変わった、白くてとてもかたい石",
   title="珪岩の見分け方と拾える場所｜砂岩やチャートが生まれ変わった白くかたい石",
   desc="珪岩（けいがん）は、砂岩やチャートが地下の熱や力で生まれ変わった、ほとんど石英でできた変成岩。白っぽくて、とてもかたいのが特徴です。見分け方、砂岩・チャート・石英とのちがい、できかたを紹介します。",
@@ -1412,7 +1412,7 @@ dict(
   related=["quartz","chert","sandstone","marble"],
 ),
 dict(
-  id="phyllite", name="千枚岩", yomi="せんまいがん", cat="metamorphic", date="2026-12-16",
+  id="phyllite", name="千枚岩", yomi="せんまいがん", cat="metamorphic", date="2026-12-16", updated="2026-12-31",
   subtitle="絹のようなツヤがある、うすい層の石",
   title="千枚岩の見分け方と拾える場所｜粘板岩と結晶片岩のあいだの、ツヤのある石",
   desc="千枚岩（せんまいがん）は、うすい層が重なり、表面に絹のようなツヤがある変成岩。粘板岩より少し強く変わり、結晶片岩ほどはつぶが大きくない石です。見分け方、粘板岩・結晶片岩とのちがい、できかたを紹介します。",
@@ -1443,7 +1443,7 @@ dict(
   related=["slate","schist","mudstone","mica"],
 ),
 dict(
-  id="chalcedony", name="玉髄", yomi="ぎょくずい", cat="mineral", date="2026-12-23",
+  id="chalcedony", name="玉髄", yomi="ぎょくずい", cat="mineral", date="2026-12-23", updated="2026-12-31",
   subtitle="めのうや碧玉のもとになる、ろうのようなツヤの石",
   title="玉髄の見分け方と拾える場所｜めのうと碧玉は、じつは玉髄のなかま",
   desc="玉髄（ぎょくずい、カルセドニー）は、石英と同じ成分のとても細かい結晶が、ぎっしり集まった石。色や模様によって、めのう・碧玉などと呼び名が変わります。見分け方、めのう・石英とのちがい、できかたを紹介します。",
@@ -1473,7 +1473,7 @@ dict(
   related=["agate","quartz","chert","petrified-wood"],
 ),
 dict(
-  id="dolerite", name="ドレライト", yomi="どれらいと", cat="igneous", date="2026-12-23",
+  id="dolerite", name="ドレライト", yomi="どれらいと", cat="igneous", date="2026-12-23", updated="2026-12-31",
   subtitle="玄武岩と斑れい岩のあいだの、中くらいのつぶの黒い石",
   title="ドレライトの見分け方と拾える場所｜玄武岩と斑れい岩のあいだの、黒っぽい石",
   desc="ドレライトは、斑れい岩と同じ鉱物でできていて、つぶが中くらいの大きさの黒っぽい火成岩。つぶが見えない玄武岩と、つぶの大きい斑れい岩のあいだの石です。見分け方、玄武岩・斑れい岩とのちがいを紹介します。",
