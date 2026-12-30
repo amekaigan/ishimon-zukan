@@ -91,6 +91,9 @@ def hero_html(sid, name):
 """
 
 
+SCENES_STACK = {"basalt"}  # 2枚でも横に並べず、1枚ずつ大きく見せる石
+
+
 def scenes_html(sid):
     """読みもの（trivia）の文章のすぐ下に出す、場所や景色の写真（photos.py の SCENES に登録があるときだけ）。"""
     items = [ph for ph in SCENES.get(sid, [])
@@ -104,7 +107,8 @@ def scenes_html(sid):
         <img src="/images/stones/scenes/{ph['file']}.webp" alt="{esc(ph['alt'])}" width="{ph['w']}" height="{ph['h']}" loading="lazy" decoding="async">
         <figcaption>{ph['caption']}<small>写真：{ph['author']}（縮小）／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
       </figure>""")
-    return '    <div class="stone-scenes">\n' + "\n".join(out) + "\n    </div>\n"
+    cls = "stone-scenes stack" if len(items) == 2 and sid in SCENES_STACK else "stone-scenes"
+    return f'    <div class="{cls}">\n' + "\n".join(out) + "\n    </div>\n"
 
 
 def himitsu_photos(sid):
