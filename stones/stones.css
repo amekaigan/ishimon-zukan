@@ -134,6 +134,37 @@ h2,
 }
 .stone-scenes small a { color: inherit; }
 
+/* 2枚・4枚のときは、すべて同じ大きさで2列 */
+.stone-scenes:has(> figure:nth-child(2):last-child) figure:first-child { grid-column: auto; }
+.himitsu-photos { margin: -20px 0 40px; }
+
+/* ---------- 年表 ---------- */
+.stone-timeline { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+.stone-timeline li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #eef7ff;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.tl-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.tl-when { font-size: 15px; font-weight: 700; color: #1f6fbf; }
+.stone-timeline p { margin: 2px 0 0; font-size: 16px; line-height: 1.6; color: #333; }
+
+/* ---------- 出典と表の中のリンク（ブラウザ標準の濃い青・紫にしない） ---------- */
+.prose + .hm-src { margin-top: 12px; }
+.hm-src a, .compare-table a { color: #1f6fbf; }
+
 /* ---------- 見分け方チェックリスト ---------- */
 .check-list {
   list-style: none;

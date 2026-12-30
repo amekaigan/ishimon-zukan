@@ -69,7 +69,7 @@ PHOTOS = {
 }
 
 # 読みもの（stones.py の trivia）の文章のすぐ下に出す、場所や景色の写真。1枚目が大きく、残りは2列で並ぶ。
-# 選び方・ライセンスの決まりは上の PHOTOS と同じ。横1280pxに縮小して /images/stones/scenes/<file>.webp に置く。
+# 選び方・ライセンスの決まりは上の PHOTOS と同じ。横1280px（2枚並びの写真は900px）に縮小して /images/stones/scenes/<file>.webp に置く。
 # 画像ファイルがまだない写真は、ページに出ない（build.py が飛ばす）。
 _BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0"
 SCENES = {
@@ -83,5 +83,21 @@ SCENES = {
         dict(file="oya-3", page="https://commons.wikimedia.org/wiki/File:Inside_of_the_Oya_History_Museum_20251012c.jpg",
              author="掬茶", license="CC BY-SA 4.0", license_url=_BYSA4, w=1280, h=855,
              alt="奥まで続く大谷石の地下の通路", caption="奥まで続く広い通路"),
+    ],
+    "tuff:where": [
+        dict(file="oya-hotel", page="https://commons.wikimedia.org/wiki/File:Main_Entrance_Hall_and_Lobby,_Imperial_Hotel_in_Meiji_Mura_2022.jpg",
+             author="Tomio344456", license="CC BY-SA 4.0", license_url=_BYSA4, w=900, h=600,
+             alt="明治村に残る帝国ホテルの玄関", caption="大谷石で飾られた帝国ホテルの玄関（愛知県・博物館明治村）"),
+        dict(file="oya-church", page="https://commons.wikimedia.org/wiki/File:Utsunomiya_St._Jone%27s_Church_and_Bell_Tower.jpg",
+             author="Miyuki Meinaka", license="CC BY-SA 4.0", license_url=_BYSA4, w=900, h=675,
+             alt="大谷石でおおわれた宇都宮聖ヨハネ教会", caption="外の壁が大谷石の宇都宮聖ヨハネ教会"),
+    ],
+    "tuff:himitsu": [
+        dict(file="mameishi", page="https://commons.wikimedia.org/wiki/File:%E7%81%AB%E5%B1%B1%E8%B1%86%E7%9F%B3%EF%BC%88%E3%81%B6%E3%81%A9%E3%81%86%E7%9F%B3%EF%BC%89.jpg",
+             author="水乃", license="CC BY-SA 4.0", license_url=_BYSA4, w=900, h=600,
+             alt="火山豆石がびっしり入った岩", caption="火山豆石がつまった大きな岩。「ぶどう石」とも呼ばれる（新潟県・佐渡博物館）"),
+        dict(file="chibanian", page="https://commons.wikimedia.org/wiki/File:Chibanian_Strata_Stake.jpg",
+             author="MaedaAkihiko", license="CC0", license_url="https://creativecommons.org/publicdomain/zero/1.0/", w=900, h=600,
+             alt="チバニアンの地層", caption="チバニアンの地層（千葉県市原市）"),
     ],
 }

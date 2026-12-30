@@ -9,6 +9,8 @@
 - sitemap.xml と sitemap.html の図鑑の部分を作り直す
 手書きページ（chert・quartz）は上書きしない。
 日付は石ごとに stones.py の date="YYYY-MM-DD" で持てる（ない石は DATE）。
+origin_fig（できかたの図）・trivia_after（読みものの写真のあとの年表など）は HTML で足せる（任意）。
+場所の写真は photos.py の SCENES（"<id>"＝読みもの、"<id>:where"＝どこで見つかる、"<id>:himitsu"＝博士のひみつ）。
 あとから書き直した石は updated="YYYY-MM-DD" を足す（公開日はそのまま、更新日だけ変わる）。
 基本データ表のすぐ下に出す特集は feature="…HTML…"（任意）。
 """
@@ -103,6 +105,12 @@ def scenes_html(sid):
         <figcaption>{ph['caption']}<small>写真：{ph['author']}（縮小）／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
       </figure>""")
     return '    <div class="stone-scenes">\n' + "\n".join(out) + "\n    </div>\n"
+
+
+def himitsu_photos(sid):
+    """「博士のひみつ」のカードの下に出す写真（SCENES の "<id>:himitsu"）。"""
+    h = scenes_html(sid + ":himitsu")
+    return f'\n  <div class="himitsu-photos">\n{h}  </div>\n' if h else ""
 
 
 def patch_handmade():
@@ -357,7 +365,7 @@ def page(s):
 {data_rows}
     </tbody>
   </table>
-{s.get("feature", "")}{himitsu_html(s)}
+{s.get("feature", "")}{himitsu_html(s)}{himitsu_photos(sid)}
   <section class="zukan-section">
     <h2>{name}の見分け方</h2>
     <ul class="check-list">
@@ -380,21 +388,21 @@ def page(s):
     <div class="prose">
 {paras(s['origin'])}
     </div>
-  </section>
+{s.get('origin_fig', '')}  </section>
 
   <section class="zukan-section">
     <h2>{t_head}</h2>
     <div class="prose">
 {paras(t_paras)}
     </div>
-{scenes_html(sid)}{caution_box(t_caution)}  </section>
+{scenes_html(sid)}{s.get('trivia_after', '')}{caution_box(t_caution)}  </section>
 
   <section class="zukan-section">
     <h2>どこで見つかる？</h2>
     <div class="prose">
 {paras(s['where'])}
     </div>
-{caution_box(where_c)}  </section>
+{scenes_html(sid + ':where')}{caution_box(where_c)}  </section>
 
   <section class="zukan-section">
     <h2>自由研究にするなら</h2>
