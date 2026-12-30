@@ -32,6 +32,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- 石ってなに？ -->
+  <url>
+    <loc>https://ishimonzukan.com/ishi-toha/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- サイトマップ（HTML版） -->
   <url>
     <loc>https://ishimonzukan.com/sitemap.html</loc>
