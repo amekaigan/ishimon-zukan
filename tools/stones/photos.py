@@ -147,4 +147,27 @@ SCENES = {
              author="TANAKA Juuyoh（田中十洋）", license="CC BY 2.0", license_url="https://creativecommons.org/licenses/by/2.0", w=1100, h=774,
              alt="溶結凝灰岩の崖にはさまれた高千穂峡", caption="高千穂峡。ボートとくらべると、崖の高さがわかる（宮崎県）"),
     ],
+    "basalt": [
+        dict(file="genbudo", page="https://commons.wikimedia.org/wiki/File:Genbudo_Park_in_Toyooka_Hyogo.JPG",
+             author="Hashi photo", license="CC BY-SA 3.0", license_url="https://creativecommons.org/licenses/by-sa/3.0", w=1100, h=736,
+             alt="玄武岩の柱がならぶ玄武洞の崖", caption="「玄武岩」の名前のもとになった玄武洞（兵庫県豊岡市）"),
+        dict(file="seiryudo", page="https://commons.wikimedia.org/wiki/File:Seiryudo_in_Genbudo_Park_Toyooka_Hyogo.JPG",
+             author="Hashi photo", license="CC BY-SA 3.0", license_url="https://creativecommons.org/licenses/by-sa/3.0", w=1100, h=736,
+             alt="長い柱のような割れ目がならぶ青龍洞", caption="となりの青龍洞。長い柱がカーブしてならぶ。右下の人とくらべると、大きさがわかる"),
+    ],
+    "limestone": [
+        dict(file="akiyoshido", page="https://commons.wikimedia.org/wiki/File:Hundred_Saucers_in_Akiyoshi_Cave_4.jpg",
+             author="そらみみ", license="CC BY-SA 4.0", license_url="https://creativecommons.org/licenses/by-sa/4.0", w=1100, h=825,
+             alt="段々のお皿のような秋芳洞の百枚皿", caption="秋芳洞の「百枚皿」。水にとけた石灰分がかたまって、お皿のふちになった（山口県美祢市）"),
+    ],
+    "schist": [
+        dict(file="nagatoro", page="https://commons.wikimedia.org/wiki/File:Nagatoro_gorge_2019_01.jpg",
+             author="Suikotei", license="CC BY-SA 4.0", license_url="https://creativecommons.org/licenses/by-sa/4.0", w=1100, h=825,
+             alt="川の横に平らな岩が広がる長瀞の岩畳", caption="長瀞の岩畳。うすい層が重なった岩が、畳のように平らに広がる（埼玉県長瀞町）"),
+    ],
+    "granite:where": [
+        dict(file="nezame", page="https://commons.wikimedia.org/wiki/File:%E5%AF%9D%E8%A6%9A%E3%81%AE%E5%BA%8A_(51428533802).jpg",
+             author="m-louis", license="CC BY-SA 2.0", license_url="https://creativecommons.org/licenses/by-sa/2.0", w=1100, h=733,
+             alt="四角く割れた白い岩がならぶ寝覚の床", caption="寝覚の床。四角い箱をならべたような、白い花崗岩（長野県上松町）"),
+    ],
 }
