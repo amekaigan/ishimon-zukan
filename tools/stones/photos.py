@@ -26,6 +26,9 @@ PHOTOS = {
                author="Nessa Eull", license="CC0", license_url="https://creativecommons.org/publicdomain/zero/1.0/", w=860, h=570),
     "tuff": dict(page="https://commons.wikimedia.org/wiki/File:Volcanic_tuff_(near_Cripple_Creek,_Colorado,_USA)_1.jpg",
                author="James St. John", license="CC BY 2.0", license_url="https://creativecommons.org/licenses/by/2.0", w=1000, h=801),
+    "welded-tuff": dict(page="https://commons.wikimedia.org/wiki/File:Welded_Tuff_from_Western_USA.jpg",
+               author="James St. John", license="CC BY 2.0", license_url="https://creativecommons.org/licenses/by/2.0", w=1000, h=941,
+               alt="平たくつぶれた軽石の黒いすじが見える溶結凝灰岩"),
     "sandstone": dict(page="https://commons.wikimedia.org/wiki/File:Berea_Sandstone_(GeoDIL_number_-_236).jpg",
                author="Darla Sondrol", license="CC0", license_url="https://creativecommons.org/publicdomain/zero/1.0/", w=1000, h=663),
     "mudstone": dict(page="https://commons.wikimedia.org/wiki/File:Mudstone_(Graneros_Formation,_Upper_Cretaceous;_Ponca_State_Park,_Nebraska,_USA).jpg",
@@ -99,5 +102,15 @@ SCENES = {
         dict(file="chibanian", page="https://commons.wikimedia.org/wiki/File:Chibanian_Strata_Stake.jpg",
              author="MaedaAkihiko", license="CC0", license_url="https://creativecommons.org/publicdomain/zero/1.0/", w=900, h=600,
              alt="チバニアンの地層", caption="チバニアンの地層（千葉県市原市）"),
+    ],
+    "welded-tuff": [
+        dict(file="sounkyo", page="https://commons.wikimedia.org/wiki/File:%E7%A7%8B%E5%87%BD%EF%BC%88Autumn_in_valley%EF%BC%89_-_panoramio.jpg",
+             author="pakku", license="CC BY 3.0", license_url="https://creativecommons.org/licenses/by/3.0", w=1100, h=823,
+             alt="柱がならんだような層雲峡の崖", caption="層雲峡の大函（おおばこ）。たてにのびる柱のような割れ目が見える（北海道）"),
+    ],
+    "welded-tuff:where": [
+        dict(file="takachiho", page="https://commons.wikimedia.org/wiki/File:Takachiho-kyo(Gorge)_-_River_-_%E5%B7%9D.jpg",
+             author="TANAKA Juuyoh（田中十洋）", license="CC BY 2.0", license_url="https://creativecommons.org/licenses/by/2.0", w=1100, h=774,
+             alt="溶結凝灰岩の崖にはさまれた高千穂峡", caption="高千穂峡。ボートとくらべると、崖の高さがわかる（宮崎県）"),
     ],
 }
