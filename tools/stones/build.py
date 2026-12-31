@@ -9,7 +9,7 @@
 - sitemap.xml と sitemap.html の図鑑の部分を作り直す
 手書きページ（chert・quartz）は上書きしない。
 日付は石ごとに stones.py の date="YYYY-MM-DD" で持てる（ない石は DATE）。
-origin_fig（できかたの図）・trivia_after（読みものの写真のあとの年表など）は HTML で足せる（任意）。
+origin_fig（できかたの図）・trivia_after（読みものの写真のあとの年表など）・where_after（どこで見つかる の写真のあとの出典など）は HTML で足せる（任意）。
 場所の写真は photos.py の SCENES（"<id>"＝読みもの、"<id>:where"＝どこで見つかる、"<id>:himitsu"＝博士のひみつ）。
 あとから書き直した石は updated="YYYY-MM-DD" を足す（公開日はそのまま、更新日だけ変わる）。
 基本データ表のすぐ下に出す特集は feature="…HTML…"（任意）。
@@ -91,6 +91,9 @@ def hero_html(sid, name):
 """
 
 
+SCENES_STACK = {"basalt"}  # 2枚でも横に並べず、1枚ずつ大きく見せる石
+
+
 def scenes_html(sid):
     """読みもの（trivia）の文章のすぐ下に出す、場所や景色の写真（photos.py の SCENES に登録があるときだけ）。"""
     items = [ph for ph in SCENES.get(sid, [])
@@ -104,7 +107,8 @@ def scenes_html(sid):
         <img src="/images/stones/scenes/{ph['file']}.webp" alt="{esc(ph['alt'])}" width="{ph['w']}" height="{ph['h']}" loading="lazy" decoding="async">
         <figcaption>{ph['caption']}<small>写真：{ph['author']}（縮小）／{lic}／<a href="{ph['page']}" rel="noopener" target="_blank">ウィキメディア・コモンズ</a></small></figcaption>
       </figure>""")
-    return '    <div class="stone-scenes">\n' + "\n".join(out) + "\n    </div>\n"
+    cls = "stone-scenes stack" if len(items) == 2 and sid in SCENES_STACK else "stone-scenes"
+    return f'    <div class="{cls}">\n' + "\n".join(out) + "\n    </div>\n"
 
 
 def himitsu_photos(sid):
@@ -402,7 +406,7 @@ def page(s):
     <div class="prose">
 {paras(s['where'])}
     </div>
-{scenes_html(sid + ':where')}{caution_box(where_c)}  </section>
+{scenes_html(sid + ':where')}{s.get('where_after', '')}{caution_box(where_c)}  </section>
 
   <section class="zukan-section">
     <h2>自由研究にするなら</h2>

@@ -136,6 +136,7 @@ h2,
 
 /* 2枚・4枚のときは、すべて同じ大きさで2列 */
 .stone-scenes:has(> figure:nth-child(2):last-child) figure:first-child { grid-column: auto; }
+.stone-scenes.stack { grid-template-columns: minmax(0, 1fr); }
 .himitsu-photos { margin: -20px 0 40px; }
 
 /* ---------- 年表 ---------- */
