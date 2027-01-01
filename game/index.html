@@ -360,29 +360,85 @@ const _playerDailyBackup = () => {
   return window._playerBakP;
 };
 
-// Firestoreへの保存（1MB超えの場合は分割）
-const CHUNK_SIZE = 700000; // 700KB per chunk（余裕を持たせる）
-const _fsSet = async (key, value) => {
-  // v2.30.0: 差分モード中はコレクションを1体ずつ保存（全体再送しない）
-  if (key === 'ishimon-collection-v3' && window._fsDiffMode) {
-    return await _fsSaveCollectionDiff(value);
-  }
-  // v2.118.0: プレイヤーは、レベルが下がる上書きを止め、その日はじめての保存の前に控えをとる
-  if (key === PLAYER_KEY) {
-    if (_playerDownBlocked(value)) {
+// ===== v2.119.0: 別の画面・別の端末の記録を、古い記録で上書きしない =====
+// 端末の記録が「クラウドのどの版をもとにしているか」（土台＝クラウドの updatedAt）を覚えておき、
+// 保存の直前にクラウドを読んで、土台と違えば（＝ほかの画面で進んでいる）保存せずに読み込み直す。
+// クラウドを読めないとき（通信が悪いなど）も上書きしない。時計や「新しさ」だけでは決めない。
+const _PLAYER_BASE_KEY = 'ishimon-player-v3__base';
+const _readPlayerBase = () => {
+  if (window._playerBase && window._playerBase.uid === window._currentUid) return window._playerBase;
+  try { const b = JSON.parse(localStorage.getItem(_PLAYER_BASE_KEY) || 'null'); if (b && b.uid === window._currentUid) return b; } catch (_) {}
+  return null;
+};
+const _writePlayerBase = (b) => {
+  window._playerBase = b;
+  try { localStorage.setItem(_PLAYER_BASE_KEY, JSON.stringify(b)); } catch (_) {}
+};
+const _playerBaseMatches = (updatedAt) => {
+  const b = _readPlayerBase();
+  return !!b && (b.at === updatedAt || (!!b.pending && b.pending === updatedAt));
+};
+const _playerConflict = () => {
+  if (window._playerConflicted) return;
+  window._playerConflicted = true;
+  console.warn('[保存] 別の画面の新しい記録を見つけたので、上書きせずに読み込み直します');
+  if (window._onPlayerConflict) window._onPlayerConflict();
+};
+// 起動時のプレイヤーの突き合わせが終わるまで待つための合図
+window._playerSyncP = new Promise(r => { window._playerSyncDone = r; });
+// 続けて保存されたときは順番に、途中のものは飛ばして最新だけを書く
+let _playerQ = Promise.resolve(), _playerSeq = 0;
+const _fsSetPlayer = (value) => {
+  const force = !!window._allowPlayerDown, seq = ++_playerSeq, uid = window._currentUid;
+  const run = async () => {
+    if (!uid || window._currentUid !== uid || (!force && seq !== _playerSeq)) return;
+    if (window._playerConflicted) throw new Error('別の画面の新しい記録があります。読み込み直してください');
+    const { getDoc, doc, db } = window._firebase;
+    const snap = await getDoc(doc(db, 'users', uid, 'data', PLAYER_KEY)); // 読めなければここで止まる＝上書きしない
+    const cur = snap.exists() ? snap.data() : null;
+    if (cur) {
+      _notePlayerFloor(cur.value);
+      if (!force && !_playerBaseMatches(cur.updatedAt || 0)) {
+        _playerConflict();
+        throw new Error('別の画面の新しい記録があります。読み込み直してください');
+      }
+    }
+    if (!force && _playerDownBlocked(value)) {
       console.warn('[保存] レベルが下がる上書きを止めました（クラウドの記録を守る）', _playerLevelOf(value), '<', window._playerFloor && window._playerFloor.lv);
       return;
     }
     await _playerDailyBackup();
+    const t = Math.max(Date.now(), ((cur && cur.updatedAt) || 0) + 1);
+    _writePlayerBase({ uid, at: cur ? (cur.updatedAt || 0) : 0, pending: t });
+    await _fsWriteDoc(PLAYER_KEY, value, t);
+    _writePlayerBase({ uid, at: t });
+    _notePlayerFloor(value);
+  };
+  const p = _playerQ.then(run);
+  _playerQ = p.catch(() => {});
+  return p;
+};
+
+// Firestoreへの保存（1MB超えの場合は分割）
+const CHUNK_SIZE = 700000; // 700KB per chunk（余裕を持たせる）
+const _fsSet = async (key, value) => {
+  // v2.30.0: 差分モード中はコレクションを1体ずつ保存（全体再送しない）
+  if (key === 'ishimon-collection-v3') {
+    if (!window._colReady) throw new Error('まだ読み込み中です'); // v2.119.0
+    if (window._fsDiffMode) return await _fsSaveCollectionDiff(value);
   }
+  // v2.119.0: プレイヤーは、土台の照合・レベルの見張り・毎日の控えを通してから書く
+  if (key === PLAYER_KEY) return await _fsSetPlayer(value);
+  return await _fsWriteDoc(key, value, Date.now());
+};
+const _fsWriteDoc = async (key, value, now) => {
   const { setDoc, deleteDoc, doc, db } = window._firebase;
   const uid = window._currentUid;
   const safeKey = key.replace(/[/.]/g, '_');
-  if (key === PLAYER_KEY) _notePlayerFloor(value);
   if (value.length <= CHUNK_SIZE) {
     // 通常サイズ：1ドキュメントに保存
     const ref = doc(db, 'users', uid, 'data', safeKey);
-    await setDoc(ref, { value, updatedAt: Date.now(), chunks: 0 });
+    await setDoc(ref, { value, updatedAt: now, chunks: 0 });
     // 古い分割データがあれば削除
     for (let i = 0; i < 10; i++) {
       try { await deleteDoc(doc(db, 'users', uid, 'data', `${safeKey}_chunk_${i}`)); } catch (_) {}
@@ -395,11 +451,11 @@ const _fsSet = async (key, value) => {
     }
     // メタドキュメント（チャンク数を記録）
     const metaRef = doc(db, 'users', uid, 'data', safeKey);
-    await setDoc(metaRef, { value: '', updatedAt: Date.now(), chunks: chunks.length });
+    await setDoc(metaRef, { value: '', updatedAt: now, chunks: chunks.length });
     // 各チャンクを保存
     for (let i = 0; i < chunks.length; i++) {
       const chunkRef = doc(db, 'users', uid, 'data', `${safeKey}_chunk_${i}`);
-      await setDoc(chunkRef, { value: chunks[i], updatedAt: Date.now() });
+      await setDoc(chunkRef, { value: chunks[i], updatedAt: now });
     }
     console.log(`[Firestore] ${key}を${chunks.length}分割して保存`);
   }
@@ -524,8 +580,49 @@ const _fsLoadCollectionDiffWithMeta = async () => {
   return { value: JSON.stringify(mons), updatedAt };
 };
 
-// 差分保存：変更された石モンだけ書く → 最後にインデックス更新
-const _fsSaveCollectionDiff = async (collectionJson, onProgress) => {
+// ===== v2.119.0: 石モンを、消した覚えがないのに消さない =====
+// 以前は「この端末の一覧にいない石モン」をクラウドから消していたため、古い一覧が残ったブラウザで
+// 開いたりログインしたりすると、ほかの画面で増えた石モンが消えた。
+//  ・クラウドから消すのは、プレイヤーが自分で「削除」した石モンだけ（_markMonDeleted の印があるもの）
+//  ・保存の直前にクラウドの一覧を読み直し、この端末が知らない石モンは一覧に残す
+//  ・起動時の突き合わせ（_mergeCloudCollection）が終わるまで、石モンはクラウドに書かない
+const _MON_DEL_KEY = 'ishimon-mon-deleted', _MON_BASE_KEY = 'ishimon-mon-base';
+const _readMonDeleted = () => {
+  if (window._monDeleted) return window._monDeleted;
+  let a = []; try { a = JSON.parse(localStorage.getItem(_MON_DEL_KEY) || '[]'); } catch (_) {}
+  return (window._monDeleted = new Set(Array.isArray(a) ? a : []));
+};
+const _saveMonDeleted = () => { try { localStorage.setItem(_MON_DEL_KEY, JSON.stringify([..._readMonDeleted()])); } catch (_) {} };
+window._markMonDeleted = (ids) => { const d = _readMonDeleted(); ids.forEach(i => d.add(String(i))); _saveMonDeleted(); };
+window._unmarkMonDeleted = (ids) => { const d = _readMonDeleted(); ids.forEach(i => d.delete(String(i))); _saveMonDeleted(); };
+// この端末が最後にクラウドとそろえたときの各石モンの印（どちらが変わったかを見分ける）
+const _readMonBase = () => {
+  if (window._monBase && window._monBase.uid === window._currentUid) return window._monBase.hashes;
+  try { const b = JSON.parse(localStorage.getItem(_MON_BASE_KEY) || 'null'); if (b && b.uid === window._currentUid && b.hashes) { window._monBase = b; return b.hashes; } } catch (_) {}
+  return {};
+};
+const _writeMonBase = (hashes) => {
+  window._monBase = { uid: window._currentUid, hashes };
+  try { localStorage.setItem(_MON_BASE_KEY, JSON.stringify(window._monBase)); } catch (_) {}
+};
+const _monHashOf = (m) => _monHash(JSON.stringify(_monLite(m)));
+// クラウドの一覧を読む。無ければ null、読めなければ例外（「無い」と取り違えない）
+const _fsReadMonIndexStrict = async () => {
+  const meta = await _fsGetWithMeta('monindex');
+  if (!meta || !meta.value) return null;
+  const idx = JSON.parse(meta.value);
+  if (!idx || !Array.isArray(idx.ids)) throw new Error('石モンの一覧が読めません');
+  return idx;
+};
+// 差分保存：変更された石モンだけ書く → 最後にインデックス更新（同時に走らないよう順番に）
+let _monQ = Promise.resolve();
+const _fsSaveCollectionDiff = (collectionJson, onProgress) => {
+  if (!window._colReady) return Promise.reject(new Error('まだ読み込み中です'));
+  const p = _monQ.then(() => _fsSaveCollectionDiffRun(collectionJson, onProgress));
+  _monQ = p.catch(() => {});
+  return p;
+};
+const _fsSaveCollectionDiffRun = async (collectionJson, onProgress) => {
   const { deleteDoc, doc, db } = window._firebase;
   const uid = window._currentUid;
   let arr;
@@ -533,20 +630,32 @@ const _fsSaveCollectionDiff = async (collectionJson, onProgress) => {
   if (Array.isArray(collectionJson)) arr = collectionJson;
   else { try { arr = JSON.parse(collectionJson); } catch (_) { return; } }
   if (!Array.isArray(arr)) return;
-  // v2.86.0: ハッシュは画像を除いた軽量版から取る（全件の画像走査をやめる）
-  const prevIdx = window._monIndex || null;
+  const deleted = _readMonDeleted();
+  const prevIdx = await _fsReadMonIndexStrict(); // いまのクラウドの一覧（ほかの画面で増えた分も見える）
   const prev = (prevIdx && prevIdx.hashes) || {};
+  const base = _readMonBase();
   // 旧ハッシュ方式(v指定なし)からの移行時は、既存分は書き込み済みとみなして再送しない
   const migrating = !!prevIdx && prevIdx.v !== 2;
   const newIdx = { v: 2, ids: [], hashes: {} };
+  const newBase = {};
   const toWrite = [];
   for (const m of arr) {
-    if (!m || m.id == null) continue;
-    const h = _monHash(JSON.stringify(_monLite(m)));
+    if (!m || m.id == null || (m.id in newIdx.hashes) || deleted.has(String(m.id))) continue;
+    const h = _monHashOf(m);
     newIdx.ids.push(m.id);
-    newIdx.hashes[m.id] = h;
+    // この端末では変わっていないのに、クラウドだけ変わっている → ほかの画面で育った。上書きしない
+    if (!migrating && (m.id in prev) && prev[m.id] !== h && base[m.id] === h) {
+      newIdx.hashes[m.id] = prev[m.id]; newBase[m.id] = h; continue;
+    }
+    newIdx.hashes[m.id] = h; newBase[m.id] = h;
     const changed = migrating ? !(m.id in prev) : (prev[m.id] !== h);
     if (changed) toWrite.push(m); // 巨大文字列は書き込み直前まで作らない
+  }
+  const toDelete = [];
+  for (const id of (prevIdx ? prevIdx.ids : [])) {
+    if (id in newIdx.hashes) continue;
+    if (deleted.has(String(id))) { toDelete.push(id); continue; }
+    newIdx.ids.push(id); newIdx.hashes[id] = prev[id]; // この端末が知らない石モン → 残す
   }
   let done = 0;
   for (const w of toWrite) {
@@ -555,20 +664,66 @@ const _fsSaveCollectionDiff = async (collectionJson, onProgress) => {
     if (onProgress) onProgress(done, toWrite.length);
     await new Promise(r => setTimeout(r, 150));
   }
-  // 削除された石モンのドキュメントを掃除
-  for (const oldId of Object.keys(prev)) {
-    if (!(oldId in newIdx.hashes)) {
-      const k = _monDocKey(oldId);
-      try { await deleteDoc(doc(db, 'users', uid, 'data', k)); } catch (_) {}
-      for (let i = 0; i < 10; i++) {
-        try { await deleteDoc(doc(db, 'users', uid, 'data', `${k}_chunk_${i}`)); } catch (_) {}
-      }
+  if (!prevIdx || migrating || toWrite.length || toDelete.length || newIdx.ids.length !== prevIdx.ids.length) {
+    await _fsSet('monindex', JSON.stringify(newIdx));
+  }
+  // 自分で削除した石モンのドキュメントを掃除（一覧から外したあとで）
+  for (const oldId of toDelete) {
+    const k = _monDocKey(oldId);
+    try { await deleteDoc(doc(db, 'users', uid, 'data', k)); } catch (_) {}
+    for (let i = 0; i < 10; i++) {
+      try { await deleteDoc(doc(db, 'users', uid, 'data', `${k}_chunk_${i}`)); } catch (_) {}
     }
   }
-  await _fsSet('monindex', JSON.stringify(newIdx));
   window._monIndex = newIdx;
   window._fsDiffMode = true;
-  console.log(`[Firestore差分] 書き込み${toWrite.length}体 / 全${arr.length}体`);
+  _writeMonBase(newBase);
+  console.log(`[Firestore差分] 書き込み${toWrite.length}体 / 削除${toDelete.length}体 / 全${newIdx.ids.length}体`);
+};
+// 起動時の突き合わせ：この端末の石モンと、クラウドの石モンを合わせる（どちらも消さない）。
+//   getLocal は「いまの一覧」を返す関数。クラウドから読むのは、足りない子と、クラウド側だけ変わった子だけ。
+const _monProgress = (m) => (Array.isArray(m.evolutionHistory) ? m.evolutionHistory.length : 0) * 1e13 + (Number(m.level) || 0) * 1e9 + (Number(m.exp) || 0) * 1e3 + (Number(m.wins) || 0) + (Number(m.losses) || 0);
+window._mergeCloudCollection = async (getLocal) => {
+  const deleted = _readMonDeleted();
+  const idx = await _fsReadMonIndexStrict();
+  const got = new Map();
+  if (!idx) {
+    const old = await _fsGetWithMeta('ishimon-collection-v3'); // 旧方式（丸ごと1つ）の人
+    const a = old && old.value ? JSON.parse(old.value) : [];
+    (Array.isArray(a) ? a : []).forEach(m => { if (m && m.id != null) got.set(m.id, m); });
+  } else {
+    window._monIndex = idx; window._fsDiffMode = true;
+    const base = _readMonBase(), hashes = idx.hashes || {};
+    const local = new Map(getLocal().filter(m => m && m.id != null).map(m => [m.id, m]));
+    const need = idx.ids.filter(id => {
+      if (deleted.has(String(id))) return false;
+      const m = local.get(id);
+      if (!m) return true;
+      if (idx.v !== 2 || hashes[id] === _monHashOf(m)) return false;
+      return !(id in base) || base[id] !== hashes[id];
+    });
+    for (let i = 0; i < need.length; i += 4) {
+      const part = await Promise.all(need.slice(i, i + 4).map(id => _fsGet(_monDocKey(id)).catch(() => null)));
+      for (const r of part) { if (!r) continue; try { const m = JSON.parse(r); if (m && m.id != null) got.set(m.id, m); } catch (_) {} }
+    }
+  }
+  return (cur) => { // いまの一覧に重ねる
+    const base = _readMonBase();
+    let changed = false;
+    const out = cur.map(m => {
+      const c = m && got.get(m.id);
+      if (!c) return m;
+      got.delete(m.id);
+      const h = _monHashOf(m);
+      if (h === _monHashOf(c)) return m;
+      const cloudWins = base[m.id] === h || _monProgress(c) >= _monProgress(m);
+      changed = true;
+      if (cloudWins) return c;
+      return { ...m, ...(m.imageDataUrl ? {} : c.imageDataUrl ? { imageDataUrl: c.imageDataUrl } : {}), ...(m.originalPhoto ? {} : c.originalPhoto ? { originalPhoto: c.originalPhoto } : {}) };
+    });
+    got.forEach((m, id) => { if (!deleted.has(String(id))) { out.push(m); changed = true; } });
+    return changed ? out : cur;
+  };
 };
 
 // 検証付き移行：全体を1体ずつ書く → 読み戻して照合 → 全一致なら index を書いて切替
@@ -656,7 +811,14 @@ window.storage = {
       }
       // Firestore優先（ログイン済みの場合）
       if (window._currentUid && window._firebase) {
-        const v = await _fsGet(key);
+        // v2.119.0: プレイヤーは起動時の突き合わせを待ってから読み、どの版を読んだか（土台）を覚える
+        let v;
+        if (key === PLAYER_KEY) {
+          await Promise.race([window._playerSyncP, new Promise(r => setTimeout(r, 15000))]);
+          const _r = await _fsGetWithMeta(key);
+          v = _r ? _r.value : null;
+          if (_r) _writePlayerBase({ uid: window._currentUid, at: _r.updatedAt });
+        } else v = await _fsGet(key);
         if (v !== null) {
           if (key.startsWith('aiimg:')) {
             window._imgMemCache = window._imgMemCache || {};
@@ -759,13 +921,11 @@ window.storage = {
     const keys = ['ishimon-player-v3', 'ishimon-collection-v3', 'ishimon-settings-v1'];
     for (const key of keys) {
       try {
+        // v2.119.0: 見張りを通さずに直接書いていたのをやめる。石モンは1体ずつ保存済みなので送らない
+        if (key === 'ishimon-collection-v3') continue;
+        if (key === PLAYER_KEY && !window._playerLoaded) continue;
         const v = localStorage.getItem(key);
-        if (v) {
-          const { setDoc, doc } = window._firebase;
-          const { db } = window._firebase;
-          const ref = doc(db, 'users', window._currentUid, 'data', key.replace(/[\/\.]/g, '_'));
-          await setDoc(ref, { value: v, updatedAt: Date.now() });
-        }
+        if (v) await _fsSet(key, v);
       } catch (_) {}
     }
   },
@@ -985,7 +1145,7 @@ const formatPlace = (name) => {
   if (pref && muni) return pref + ' ' + muni;
   return pref || name || '';
 };
-const APP_VERSION = '2.118.4'; // v2.118.4: オリジナルアート変換の確認文を、今の絵が消えて戻せないことが分かる文に / v2.118.3: 博士のタマゴが撮影後に戻って2回使えた不具合を修正（称号の保存が古いプレイヤーで上書きしていた）。使い終わったタマゴは片づける。ひらめきシャワーのつぶを大きく・5割増し / v2.118.2: 図鑑の一覧で、博士のタマゴの子のカードだけ高くなり、となりとずれるのを直す（札を名前の前の小さな印に） / v2.118.1: 博士クイズ（ひらめきシャワー）の案内をホームの撮影ボタンのすぐ下へ。絵を大きく、次のごほうびまでの棒。石博士なら「タマゴを持っている／ゲットずみ」を表示。消えた博士のタマゴを1回だけ届け直す / v2.118.0: プレイヤーの記録を守る。遊んだ日ごとの控え（直近7回分）と、レベルが下がる上書きの停止 / v2.117.6: 博士のタマゴの使い方を案内（お祝いに「石を撮って タマゴを つかう」、持っているあいだはホームに案内） / v2.117.5: 起動直後（クラウドを読む前）に、端末に残っていた古いプレイヤーでクラウドを上書きしてレベルや名前が巻き戻る不具合を修正 / v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
+const APP_VERSION = '2.119.0'; // v2.119.0: 別のブラウザや端末に古い記録が残っていても、石モンが消えたりレベル・名前が戻ったりしないように（クラウドの版を確かめてから保存・自分で削除した石モンだけを消す） / v2.118.4: オリジナルアート変換の確認文を、今の絵が消えて戻せないことが分かる文に / v2.118.3: 博士のタマゴが撮影後に戻って2回使えた不具合を修正（称号の保存が古いプレイヤーで上書きしていた）。使い終わったタマゴは片づける。ひらめきシャワーのつぶを大きく・5割増し / v2.118.2: 図鑑の一覧で、博士のタマゴの子のカードだけ高くなり、となりとずれるのを直す（札を名前の前の小さな印に） / v2.118.1: 博士クイズ（ひらめきシャワー）の案内をホームの撮影ボタンのすぐ下へ。絵を大きく、次のごほうびまでの棒。石博士なら「タマゴを持っている／ゲットずみ」を表示。消えた博士のタマゴを1回だけ届け直す / v2.118.0: プレイヤーの記録を守る。遊んだ日ごとの控え（直近7回分）と、レベルが下がる上書きの停止 / v2.117.6: 博士のタマゴの使い方を案内（お祝いに「石を撮って タマゴを つかう」、持っているあいだはホームに案内） / v2.117.5: 起動直後（クラウドを読む前）に、端末に残っていた古いプレイヤーでクラウドを上書きしてレベルや名前が巻き戻る不具合を修正 / v2.117.4: オーナーの見分けに合言葉（Worker の OWNER_KEY）を使う。オーナーモードに合言葉の入力欄 / v2.117.3: 図鑑の絵が黒くなる不具合（絵の軽量化の失敗）を止め、黒くなった絵を同じseedで描き直す / v2.117.2: ごほうびの書き方をそろえる（12こ＝ひらめきシャワーの石モン） / v2.117.1: ホームの博士クイズ案内の下にすき間 / v2.117.0: 石の図鑑の博士バッジを再開。Googleログインしている人だけ、クラウドのバッジで称号・お祝い・ホームの案内。案内から図鑑へは、未ログインなら先にログイン、ホーム画面のアプリならゲームの中で開く / v2.116.2: 石の図鑑の博士バッジ（称号・お祝い・ホームの案内・称号一覧）をいったん止める / v2.116.1: 石博士を10こ→12こ（スタンプ帳の1まいめの台紙と同じ数に） / v2.116.0: ホームに博士クイズ×ひらめきシャワーの案内（バッジ数と次のお祝いまでの数） / v2.115.0: 博士のお祝い（見習い=★3以上確定ガチャ、石博士=博士のタマゴ、大博士=大博士のタマゴ＋★4以上確定ガチャ）。限定スタイル「ひらめきシャワー」 / v2.114.0: 石の図鑑の博士クイズのバッジで称号（石博士 見習い・石博士・石の大博士） / v2.113.0: ログインしていない人に、3・10・30体目／★4以上／その日の上限のときだけ「おうちの人に たのんでね」とログインをすすめる。図鑑の上に「この端末だけに保存中」。ログイン記念に称号と月のお守り / v2.112.1: Googleログインが必ず失敗していたのを修正（v2.67.0で処理の1行が消えていた） / v2.112.0: 石モンの絵をJPEGに縮めて軽くする（100体前後で削除・保存のたびに落ちるのを修正）。アプリを閉じるたびの全体送信をやめる / v2.111.0: AIの1日の予算（全員で30円）を使い切ったら、翌朝 生まれるタマゴにする / v2.110.0: はじめの3体はその場で生まれ、そのあとはタマゴ（1日3こ・翌朝に生まれる） / v2.109.1: 図鑑・地図・バトルのステージ選びで最下部のボタンが下のメニューに隠れるのを修正 / v2.109.0: ゲーム本体の変換をGitHub側で済ませ、更新直後にページが落ちないように / v2.108.2: ミッションの+20ボーナス獲得済みを金色の枠で表示 / v2.108.1: バトル回数・タイプ別バトルのミッションが数えられない不具合を修正 / v2.108.0: 背景ぼかし（17か所）をやめて軽量化。下部メニューなどは少し濃くして見た目を保つ
 const IS_BETA = true; // §3: ベータ版フラグ
 
 // ===== ポリシー・規約のバージョン管理 (v2.13.0で追加) =====
@@ -4137,7 +4297,8 @@ function IshimonZukan() {
           if (!authResolved) {
             authResolved = true;
             try {
-              const keys = ['ishimon-player-v3', 'ishimon-collection-v3', 'ishimon-settings-v1'];
+              // v2.119.0: 石モンはここでは触らない（古い一覧で上書きして消していた）。突き合わせは _mergeCloudCollection で行う
+              const keys = ['ishimon-player-v3', 'ishimon-settings-v1'];
               for (const key of keys) {
                 try {
                   // v2.7.4 STEP1.5: 無条件上書きをやめ、新旧比較で「新しい方」を採用する。
@@ -4149,7 +4310,23 @@ function IshimonZukan() {
 
                   if (fsRes !== null && fsRes.value != null) {
                     const fsAt = fsRes.updatedAt || 0;
-                    if (!localVal) {
+                    // v2.119.0: プレイヤーは、この端末の記録が「いまのクラウド」をもとにしているときだけ端末側を採用する。
+                    //   それ以外（古いブラウザ・未ログインで遊んだ記録など）は、印が新しくてもクラウドを採用する
+                    if (key === 'ishimon-player-v3') {
+                      const mine = localVal && localAt > fsAt && _playerBaseMatches(fsAt);
+                      if (mine) {
+                        await _fsSet(key, localVal);
+                        console.log('[Auth] この端末の続きをクラウドに保存:', key);
+                      } else if (!_playerBaseMatches(fsAt) || !localVal) {
+                        if (localVal && localVal !== fsRes.value) { try { localStorage.setItem(`${key}-prev`, localVal); } catch (_) {} }
+                        localStorage.setItem(key, fsRes.value);
+                        _markLocalSaved(key, fsAt);
+                        _writePlayerBase({ uid: user.uid, at: fsAt });
+                        console.log('[Auth] クラウドの記録を採用:', key);
+                        // ログインの確認が遅れて、古い記録のまま始まっていたら読み込み直す
+                        if (window._playerLoaded) { window._playerConflicted = true; location.reload(); return; }
+                      }
+                    } else if (!localVal) {
                       // ローカルが空 → Firestoreを採用
                       localStorage.setItem(key, fsRes.value);
                       _markLocalSaved(key, fsAt);
@@ -4178,6 +4355,7 @@ function IshimonZukan() {
                 } catch (e) {
                   console.error('[Auth] 同期失敗:', key, e);
                 }
+                if (key === 'ishimon-player-v3') window._playerSyncDone();
               }
             } catch (e) {
               console.error('Firestore prefetch error:', e);
@@ -4190,6 +4368,7 @@ function IshimonZukan() {
         } else {
           window._currentUid = null;
           setFirebaseUser(null);
+          window._playerSyncDone();
           if (!authResolved) {
             authResolved = true;
             if (window._authReadyResolve) {
@@ -4645,6 +4824,33 @@ function IshimonZukan() {
     try { await window.storage.set('ishimon-player-v3', JSON.stringify(p)); }
     catch (e) { console.error(e); }
   };
+  // v2.119.0: 起動後、クラウドの石モンと突き合わせる。終わるまで石モンはクラウドに書かない
+  const _colRef = useRef([]); _colRef.current = collection;
+  window._onPlayerConflict = () => {
+    setToast('🔄 べつの画面で遊んだ 新しい記録があるよ。読み込み直すね');
+    setTimeout(() => location.reload(), 1800);
+  };
+  useEffect(() => {
+    if (!firebaseUser || !playerSynced || window._colReady) return;
+    let stop = false;
+    (async () => {
+      for (let n = 0; n < 5 && !stop; n++) {
+        try {
+          const apply = await window._mergeCloudCollection(() => _colRef.current);
+          if (stop) return;
+          const merged = apply(_colRef.current);
+          window._colReady = true;
+          if (merged !== _colRef.current) { _colRef.current = merged; setCollection(merged); }
+          saveCollection(merged);
+          return;
+        } catch (e) {
+          console.warn('[石モン] クラウドとの突き合わせに失敗。クラウドには書かずに待ちます', e);
+          await new Promise(r => setTimeout(r, 4000 * (n + 1)));
+        }
+      }
+    })();
+    return () => { stop = true; };
+  }, [firebaseUser && firebaseUser.uid, playerSynced]);
   const saveCollection = async (c) => {
     // v2.72.0: 1回の保存で巨大JSONを4回作っていたのを1回に削減。
     //   旧: stringify → localStorageへ15MB書き込み(必ず失敗) → 空判定でparse → 差分保存でまたparse。
@@ -4654,7 +4860,7 @@ function IshimonZukan() {
     const isEmpty = !Array.isArray(c) || c.length === 0 ||
       c.every(m => typeof m?.id === 'string' && m.id.startsWith('demo-'));
     try { if (window._idb) window._idb.saveDiffSoon(c); } catch (_) {} // v2.81.0: 差分方式(1体1レコード)で間引き保存
-    if (isEmpty || !window._currentUid || !window._firebase) return;
+    if (isEmpty || !window._currentUid || !window._firebase || !window._colReady) return;
     try {
       if (window._fsDiffMode) await _fsSaveCollectionDiff(c); // 配列のまま渡す＝parseなし
       else await _fsSet('ishimon-collection-v3', JSON.stringify(c));
@@ -4679,7 +4885,7 @@ function IshimonZukan() {
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
     ]);
     // プレイヤー・設定は軽いので従来通り
-    if (!window._playerLoaded) throw new Error('まだ読み込み中です');
+    if (!window._playerLoaded || !window._colReady) throw new Error('まだ読み込み中です');
     await withTimeout(_fsSet('ishimon-player-v3', playerJson), 60000);
     await withTimeout(_fsSet('ishimon-settings-v1', localStorage.getItem('ishimon-settings-v1') || '{}'), 60000);
     // コレクション：差分モード未確立なら検証付き移行、確立済みなら差分保存
@@ -4965,7 +5171,7 @@ function IshimonZukan() {
           };
           // v2.112.0: 差分保存のときは石モンは1体ずつ保存済み。画像込みの全体を文字にすると
           //   100体で200MBを超え、アプリを閉じるたびにiPhoneが落ちる原因になっていた。
-          if (!window._fsDiffMode) pushFS('ishimon-collection-v3', JSON.stringify(collection));
+          if (!window._fsDiffMode && window._colReady) pushFS('ishimon-collection-v3', JSON.stringify(collection));
           // v2.117.5: 読み終える前は送らない / v2.118.0: 控えとレベルの見張りを通すため _fsSet で送る
           if (window._playerLoaded) _fsSet('ishimon-player-v3', JSON.stringify(player)).catch(() => {});
         }
@@ -6035,6 +6241,7 @@ function IshimonZukan() {
   // 2段階目: 確認モーダル → 削除ボタンは2秒間ロック
   const deleteMon = async (mon) => {
     if (!mon || !mon.id) return;
+    window._markMonDeleted([mon.id]); // v2.119.0: クラウドから消してよいのは、この印がある子だけ
     const updated = collection.filter(c => c.id !== mon.id);
     setCollection(updated);
     setSelected(null);  // 詳細画面が開いていたら閉じる
@@ -10822,6 +11029,11 @@ function IshimonZukan() {
           `プレイヤー: ${data.player.name || 'トレーナー'} (Lv.${data.player.level || 1})`
         );
         if (!ok) return;
+        { // v2.119.0: 「すべて上書き」なので、バックアップにいない子は削除した扱いにする
+          const keep = new Set(data.collection.map(m => m && m.id));
+          window._markMonDeleted(collection.filter(m => m && !keep.has(m.id)).map(m => m.id));
+          window._unmarkMonDeleted([...keep]);
+        }
         setCollection(data.collection);
         setPlayer(data.player);
         if (data.settings) setSettings(prev => ({ ...prev, ...data.settings }));
