@@ -139,6 +139,7 @@ def main():
     # GA4 を外す（Cloudflare の計測は残す）
     s = re.sub(r'<script async src="https://www.googletagmanager.com/gtag/js[^"]*"></script>\s*<script>\s*window.dataLayer.*?</script>', '', s, flags=re.S)
     s = re.sub(r'<!-- Google tag \(gtag.js\) -->\s*', '', s)
+    s = s.replace('<script src="/cta-track.js" defer></script>\n', '')
     # --- 本文 ---
     for k in sorted(TR, key=len, reverse=True):
         if k not in s:

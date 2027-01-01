@@ -57,8 +57,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-J4CZ7ZZST3');
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/game"]');if(a)gtag('event','go_game',{from_page:location.pathname});});
 </script>
+<script src="/cta-track.js" defer></script>
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -179,7 +179,7 @@ h2 { font-size: 23px; color: var(--ink); margin: 40px 0 16px; line-height: 1.4; 
   <section class="cta">
     <h2>見つけた石を、石モンにしよう</h2>
     <p>スマホで石を撮るだけで、AIが世界に1体だけの石モンを生み出します。</p>
-    <a class="btn main" href="/game/?from=ishisagashi">今すぐ石モンをつくる</a>
+    <a class="btn main" href="/game/?from=ishisagashi" data-place="bottom">今すぐ石モンをつくる</a>
     <small>完全無料・アプリも登録も不要</small>
   </section>
 
