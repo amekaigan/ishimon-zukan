@@ -425,6 +425,7 @@ dict(
 ),
 dict(
   id="sandstone", name="砂岩", yomi="さがん", cat="sedimentary",
+  updated="2027-01-02",
   subtitle="砂が固まってできた、ざらざらの石",
   title="砂岩の見分け方と拾える場所｜砂が固まってできたざらざらの石",
   desc="砂岩（さがん）は、砂のつぶが固まってできた石。全国の河原でとてもよく見つかります。見分け方、泥岩・花崗岩との違い、できかた、化石が見つかることもある理由を紹介します。",
@@ -451,10 +452,14 @@ dict(
   research=[("砂岩の中の砂","砂岩の表面を虫めがねで見て、透明なつぶ（石英）、白いつぶ（長石）、黒いつぶを探してスケッチする。"),
             ("川の砂と比べる","拾った川の砂と、砂岩のつぶを並べて、似ているところを探す。")],
   type_text="茶色や灰色の砂岩は、アースのタイプになりやすい傾向があります。",
+  himitsu=[
+    ('record', 'ウルル（エアーズロック）も砂岩', 'オーストラリアの大きな一枚岩「ウルル」は、<strong>長石をたくさんふくむ砂岩</strong>でできています。地上に見えているのは頭の部分だけで、地下に6kmほどまで続いている可能性があるそうです。赤い色の正体は、石の中の鉄がさびた色で、さびていない中身は灰色です。', [('Parks Australia「Geology」ファクトシート', 'https://parksaustralia.gov.au/uluru/pub/FS-Geology.pdf')]),
+  ],
   related=["quartzite","mudstone","conglomerate","chert","limestone"],
 ),
 dict(
   id="mudstone", name="泥岩", yomi="でいがん", cat="sedimentary",
+  updated="2027-01-02",
   subtitle="泥が固まった、すべすべの石",
   title="泥岩の見分け方と拾える場所｜泥が固まってできた黒っぽい石",
   desc="泥岩（でいがん）は、とても細かい泥が固まってできた、すべすべの石。化石が見つかることもあります。見分け方、砂岩・粘板岩との違い、できかたと拾える場所を紹介します。",
@@ -480,10 +485,15 @@ dict(
          "崖の下は落石の危険があるので、近づきすぎないようにしましょう。"],
   research=[("つぶの大きさくらべ","礫岩・砂岩・泥岩を並べて、つぶの大きさと、できた場所（川の近く／遠い海）の関係を調べる。")],
   type_text="黒っぽい泥岩は、アースやドラゴンのタイプになりやすい傾向があります。",
+  himitsu=[
+    ('record', '「チバニアン」の地層は、おもに泥岩', '2020年1月、千葉県市原市の地層が世界の基準として認められ、約77万4000年前〜12万9000年前の地球の時代が<strong>「チバニアン」</strong>と名付けられました。この地層は、おもに泥岩でできています。中には、約77万年前に地球の磁石の向きが逆転したあとが残っています。', [('産総研 地質調査総合センター「GSJ地質ニュース」', 'https://www.gsj.jp/data/gcn/gsj_cn_vol9.no11_p.307-310.pdf'), ('科学技術振興機構 サイエンスポータル', 'https://scienceportal.jst.go.jp/newsflash/20200907_01/index.html')]),
+    ('name', '「鬼の洗濯板」のへこみは泥岩', '宮崎県の青島のまわりの海岸には、天然記念物の<strong>「鬼の洗濯板」</strong>と呼ばれる、せんたく板のようなでこぼこの岩が広がっています。出っぱりはかたい砂岩、へこみはやわらかい泥岩の層です。やわらかい泥岩が波にけずられて、しま模様のでこぼこになりました。', [('文化遺産オンライン「青島の隆起海床と奇形波蝕痕」', 'https://online.bunka.go.jp/db/heritages/detail/206793')]),
+  ],
   related=["sandstone","slate","shale","conglomerate","limestone","hornfels"],
 ),
 dict(
   id="conglomerate", name="礫岩", yomi="れきがん", cat="sedimentary",
+  updated="2027-01-02",
   subtitle="小石がつまったまま固まった石",
   title="礫岩の見分け方と拾える場所｜小石がつまって固まった石",
   desc="礫岩（れきがん）は、丸い小石が砂や泥と一緒に固まった、おにぎりのような石。大昔の河原や海岸がそのまま石になったものです。見分け方、できかた、さざれ石の話を紹介します。",
@@ -509,6 +519,10 @@ dict(
          "礫岩の中の小石を1つずつ見ていくと、チャートや砂岩など、いろいろな石が入っていることがわかります。"],
   research=[("礫岩の中身しらべ","礫岩の中の小石を、この図鑑の見分け方で何の石か調べ、種類ごとに数える。")],
   type_text="いろいろな色が混ざった礫岩は、アースのタイプになりやすい傾向があります。",
+  himitsu=[
+    ('record', '火星でも見つかった礫岩', '2012年、NASAの探査車キュリオシティが、<strong>火星で礫岩</strong>を見つけました。中の小石は砂つぶからゴルフボールくらいの大きさで、丸くなっていました。昔の火星に、くるぶしから腰くらいの深さの川が流れていた証拠と考えられています。', [('NASA JPL「NASA Rover Finds Old Streambed on Martian Surface」', 'https://www.jpl.nasa.gov/news/nasa-rover-finds-old-streambed-on-martian-surface/'), ('NASA JPL「Pebbly Rocks Testify to Old Streambed on Mars」', 'https://www.jpl.nasa.gov/news/pebbly-rocks-testify-to-old-streambed-on-mars/')]),
+    ('record', '「日本最古の石」は礫岩の中にあった', '岐阜県七宗町の飛騨川の岸にある「上麻生礫岩」の中に、直径1m近い大きな片麻岩の礫がありました。調べると<strong>約20億年前</strong>にできた石で、「日本最古の石」として話題になりました。礫岩ができたのは約1億7000万年前なので、中の礫のほうが、ずっと古いのです。', [('産総研 地質ニュース「私の20億年―上麻生礫岩の礫―」', 'https://www.gsj.jp/data/chishitsunews/00_02_03.pdf'), ('岐阜の旅ガイド「20億年前の石発見地」', 'https://www.kankou-gifu.jp/spot/detail_4251.html')]),
+  ],
   related=["sandstone","mudstone","chert","granite"],
 ),
 dict(
@@ -596,7 +610,7 @@ dict(
 dict(
   id="schist", name="結晶片岩", yomi="けっしょうへんがん", cat="metamorphic",
   subtitle="緑や銀色に光る、うすくはがれる石",
-  updated="2026-12-31",
+  updated="2027-01-02",
   title="結晶片岩の見分け方と拾える場所｜キラキラ光る理由も",
   desc="結晶片岩（けっしょうへんがん）は、地下深くで強い力を受けてできた、うすくはがれる石。キラキラ光る正体は、主に「雲母」です。光る理由、花崗岩などとの見分け方、拾える場所を図や写真で紹介します。",
   card="緑や銀色に光る、うすくはがれる石",
@@ -674,10 +688,15 @@ dict(
          "天然記念物の場所（長瀞の岩畳など）では、石を拾うことはできません。"],
   research=[("変成岩の地図","三波川変成帯がどこを通っているか地図で調べ、自分の住む地域から近い場所を探す。")],
   type_text="銀色や灰色の結晶片岩はアース、黒っぽいものはドラゴンのタイプになりやすい傾向があります。",
+  himitsu=[
+    ('life', '昔の石の塔「板碑」の材料', '関東地方の<strong>板碑（いたび）</strong>という昔の石の塔婆は、おもに秩父などで採れた緑色の結晶片岩（緑泥片岩）で作られています。長瀞町の「野上下郷石塔婆」は高さ5mで、今残っている中で日本一の大きさといわれ、国の史跡になっています。', [('観光庁 多言語解説文データベース「板石塔婆」', 'https://www.mlit.go.jp/tagengo-db/R3-00037.html'), ('埼玉県ホームページ（長瀞の紹介）', 'https://www.pref.saitama.lg.jp/b0112/kanko-tiiki-info/koco9.html')]),
+    ('record', '長瀞は「日本地質学発祥の地」', '結晶片岩の岩畳がある長瀞は、<strong>「日本地質学発祥の地」</strong>と呼ばれています。明治時代、日本で地質学が始まったころから、秩父地方にはたくさんの学者や学生が石を調べに訪れてきました。', [('埼玉県ホームページ（長瀞の紹介）', 'https://www.pref.saitama.lg.jp/b0112/kanko-tiiki-info/koco9.html'), ('秩父まるごとジオパーク パンフレット', 'https://www.chichibu-geo.com/wp-content/themes/geo/images/publication/pamphlet/JP-1-6.pdf')]),
+  ],
   related=["slate","serpentinite","greenstone","mica","marble","gneiss","garnet"],
 ),
 dict(
   id="serpentinite", name="蛇紋岩", yomi="じゃもんがん", cat="metamorphic",
+  updated="2027-01-02",
   subtitle="ヘビの皮のような模様の、ぬるっとした石",
   title="蛇紋岩の見分け方と拾える場所｜ヘビの皮のような模様の緑の石",
   desc="蛇紋岩（じゃもんがん）は、ヘビの皮のような緑〜黒のまだら模様で、さわるとぬるっとした石。地球の奥深くのマントルからやってきた石です。見分け方、注意点、拾える場所を紹介します。",
@@ -704,6 +723,10 @@ dict(
          "蛇紋岩の地層があるところは、植物があまり育たず、独特の植物が生えることでも知られています。"],
   research=[("ヒスイと蛇紋岩","ヒスイと蛇紋岩の写真を並べて、見分けるポイント（重さ・かたさ・ツヤ）を表にまとめる。")],
   type_text="緑〜黒っぽい蛇紋岩は、アースやドラゴンのタイプになりやすい傾向があります。",
+  himitsu=[
+    ('name', '英語の名前も「ヘビ」', '蛇紋岩は英語で「サーペンティナイト」といいます。ラテン語の<strong>「ヘビに似た」</strong>という言葉から来ていて、まだらの色とうろこのような手ざわりが理由です。日本語でも英語でも、ヘビの石なのです。', [('カリフォルニア州地質調査所「Serpentinite and Serpentine in California」', 'https://www.conservation.ca.gov/cgs/Documents/Publications/CGS-Notes/CGS-Note-57-Serpentinite-and-Serpentine-a11y.pdf')]),
+    ('record', 'アメリカ・カリフォルニア州の「州の石」', '蛇紋岩は1965年から、<strong>アメリカのカリフォルニア州の「州の石」</strong>になっています。「州の石」が決められたのは、アメリカの州でここが初めてでした。', [('カリフォルニア州議会議事堂博物館「ROCK – Serpentine」', 'https://capitolmuseum.ca.gov/state-symbols/rock-serpentine'), ('カリフォルニア州地質調査所「Serpentinite and Serpentine in California」', 'https://www.conservation.ca.gov/cgs/Documents/Publications/CGS-Notes/CGS-Note-57-Serpentinite-and-Serpentine-a11y.pdf')]),
+  ],
   related=["jade","schist","slate","magnetite","peridotite"],
 ),
 dict(
